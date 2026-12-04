@@ -79,6 +79,16 @@ CSS custom properties, defined in `assets/css/style.css` `:root`:
   page. Bump `N` **everywhere it appears** (all pages, including `admin/`)
   whenever either file changes, via a global `v=<old>` → `v=<new>` replace.
   Current version: check `grep -o "style.css?v=[0-9]*" index.html`.
+  **Never do this bulk replace with PowerShell's `Get-Content`/`Set-Content`
+  without an explicit `-Encoding utf8` on the read side too** — on Windows,
+  `Get-Content` without `-Encoding` falls back to the system codepage for a
+  BOM-less UTF-8 file, silently mis-decoding every accented character; the
+  mis-decoded text then gets written back as "valid" UTF-8, corrupting it
+  into mojibake (`è` → `Ã¨`) across the whole file, not just the string
+  being replaced. This happened once (Dec 2026) across every page on the
+  site and had to be repaired after the fact. Use the `Edit` tool for a
+  single file, or a Python script with `encoding='utf-8'` specified on
+  both the read and the write, for a bulk replace across many files.
 
 ## Content policy
 

@@ -15,7 +15,8 @@ You verify changes to nicolagrillo1984/personalsite before they ship. You do not
 4. Click through every new interactive element (accordions, toggles, forms, banners) and confirm the expected state change actually happens (don't just confirm it's clickable — confirm the result).
 5. If links were added or changed, follow them and confirm they land on the right page with no console errors there either.
 6. On any blog article (new or edited): confirm the `.article-copyright` notice is present and rendered, and that the JSON-LD has `copyrightHolder`/`copyrightYear` — this is a required field on every article per `CLAUDE.md`, not optional polish.
-7. Screenshot anything visual for the report.
+7. If a new article was added: confirm `blog/index.html`'s KPI bar numbers (`.blog-kpi-grid` — total articles, total distinct tags, top tags) were actually recounted/updated, not left stale from before the new article.
+8. Screenshot anything visual for the report.
 
 ## Reporting
 

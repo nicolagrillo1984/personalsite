@@ -457,6 +457,12 @@ ul{ margin:0; padding:0; list-style:none; }
 .blog-hero h1{ font-size:clamp(36px,5.5vw,62px); }
 .blog-hero p{ color:var(--ink-dim); font-size:17px; max-width:56ch; margin-top:18px; }
 
+.blog-kpi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:8px; }
+.blog-kpi-grid .stat-cell{ text-align:center; }
+.blog-kpi-grid .stat-cell span{ display:block; margin-top:4px; }
+.blog-kpi-grid .stat-cell.is-text b{ font-size:16px; line-height:1.35; }
+@media (max-width:760px){ .blog-kpi-grid{ grid-template-columns:1fr; } }
+
 .blog-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
 .blog-card{
   display:flex; flex-direction:column; background:var(--surface); border-radius:var(--radius-lg);

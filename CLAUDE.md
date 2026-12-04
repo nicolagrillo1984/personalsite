@@ -106,6 +106,13 @@ CSS custom properties, defined in `assets/css/style.css` `:root`:
   (view-source/DevTools) and harmful to accessibility and legitimate
   quoting. See `blog/prima-degli-agenti-le-basi/index.html` for the
   pattern.
+- `blog/index.html` shows a KPI bar (`.blog-kpi-grid`, right after the hero
+  intro) with 3 static tiles: total articles published, total distinct
+  tags/topics used across all articles, and the most frequently reused tags.
+  These numbers are **hardcoded, not computed by JS** (consistent with the
+  rest of this static site) — whoever publishes a new article must recount
+  and update these 3 numbers by hand, the same way cache-busting/sitemap/feed
+  are manually maintained.
 - **Collapsible sections for content that's valid but not worth showing by
   default** (e.g. full CV timeline, which duplicates LinkedIn): use native
   `<details class="collapsible-section"><summary>...</summary>...</details>`,

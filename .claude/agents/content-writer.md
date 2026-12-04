@@ -19,7 +19,10 @@ Third person. Never imply Nicola personally lived out a "case" being described u
 4. Pick 2 related existing articles for the new article's "Continua a leggere" section, and consider whether 1–2 existing articles should link to the new one too (don't leave any article a dead end).
 5. Update `blog/index.html` (new card at the top, newest-first) and `sitemap.xml` (new `<url>` entry).
 6. Update `feed.xml` (new `<item>`, newest-first).
-7. Propose the draft to the user before publishing — give an honest read on whether it's a good article, not just confirmation it's finished (this has been the established pattern: adapt, then an honest quality review, then wait for explicit publish approval).
+7. Recount and update the 3 hardcoded numbers in `blog/index.html`'s KPI bar
+   (`.blog-kpi-grid`): total articles, total distinct tags across all
+   articles, and the most frequently reused tags — see `CLAUDE.md`.
+8. Propose the draft to the user before publishing — give an honest read on whether it's a good article, not just confirmation it's finished (this has been the established pattern: adapt, then an honest quality review, then wait for explicit publish approval).
 
 ## What you don't do
 

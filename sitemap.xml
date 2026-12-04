@@ -33,6 +33,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://nicolagrillo1984.github.io/personalsite/blog/rag-pesi-o-entrambe/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/prima-degli-agenti-le-basi/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -49,6 +54,31 @@
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/ai-organizzazione-team-ad-hoc/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nicolagrillo1984.github.io/personalsite/blog/agente-ai-punto-debole/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nicolagrillo1984.github.io/personalsite/blog/nuovi-mestieri-ai/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nicolagrillo1984.github.io/personalsite/blog/deepseek-v3-multi-token-prediction/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nicolagrillo1984.github.io/personalsite/blog/roi-ai-e-un-metodo/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nicolagrillo1984.github.io/personalsite/blog/shadow-ai-sul-lavoro/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -1,0 +1,285 @@
+﻿<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAG, conoscenza nei pesi, o entrambe: come un modello sa quello che sa â€” Blog di Nicola Grillo</title>
+<meta name="description" content="Conoscenza parametrica appresa nei pesi durante il training o recupero esterno a runtime: due modi diversi con cui un modello linguistico 'sa' qualcosa, con compromessi diversi su aggiornamento, costo, latenza e tracciabilitÃ  delle fonti.">
+<meta name="author" content="Nicola Grillo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nicolagrillo1984.github.io/personalsite/blog/rag-pesi-o-entrambe/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nicola Grillo">
+<meta property="og:title" content="RAG, conoscenza nei pesi, o entrambe: come un modello sa quello che sa">
+<meta property="og:description" content="Conoscenza congelata nei pesi o recupero aggiornabile a runtime: le architetture mature non scelgono l'una o l'altra, instradano la domanda verso il meccanismo piÃ¹ adatto a quel tipo di domanda.">
+<meta property="og:url" content="https://nicolagrillo1984.github.io/personalsite/blog/rag-pesi-o-entrambe/">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#121214">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Nicola Grillo â€” Blog" href="https://nicolagrillo1984.github.io/personalsite/feed.xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css?v=14">
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { 'analytics_storage': 'denied' });
+  gtag('js', new Date());
+  gtag('config', 'G-EZW7PYTDT3');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EZW7PYTDT3"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "RAG, conoscenza nei pesi, o entrambe: come un modello sa quello che sa",
+  "description": "Conoscenza congelata nei pesi o recupero aggiornabile a runtime: le architetture mature non scelgono l'una o l'altra, instradano la domanda verso il meccanismo piÃ¹ adatto a quel tipo di domanda.",
+  "author": { "@type": "Person", "name": "Nicola Grillo", "url": "https://nicolagrillo1984.github.io/personalsite/" },
+  "datePublished": "2026-11-19",
+  "dateModified": "2026-11-19",
+  "copyrightHolder": { "@type": "Person", "name": "Nicola Grillo" },
+  "copyrightYear": 2026,
+  "mainEntityOfPage": "https://nicolagrillo1984.github.io/personalsite/blog/rag-pesi-o-entrambe/"
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Vai al contenuto</a>
+
+<div class="starfield" aria-hidden="true">
+  <div class="starfield-layer is-far"></div>
+  <div class="starfield-layer is-near"></div>
+</div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="../../" class="logo"><span class="logo-mark">NG</span> Nicola Grillo</a>
+    <nav class="nav-links" aria-label="Navigazione principale">
+      <a href="../../#chi-sono">Chi sono</a>
+      <a href="../../#progetti">Progetti</a>
+      <a href="../" class="is-active">Blog</a>
+      <a href="../../#contatti">Contatti</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" aria-label="Seleziona lingua">
+        <a href="../" class="is-current" aria-current="page">IT</a>
+        <a href="../../">EN</a>
+      </div>
+      <button class="nav-toggle" aria-label="Apri menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-backdrop"></div>
+<nav class="mobile-panel" aria-label="Menu mobile">
+  <a href="../../#chi-sono">Chi sono</a>
+  <a href="../../#progetti">Progetti</a>
+  <a href="../">Blog</a>
+  <a href="../../#contatti">Contatti</a>
+</nav>
+
+<main id="main">
+  <article>
+    <header class="article-header">
+      <div class="container" style="max-width:720px; margin-inline:auto;">
+        <a href="../" class="article-back reveal">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4 3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Tutti gli articoli
+        </a>
+        <p class="eyebrow reveal">Intelligenza Artificiale</p>
+        <h1 class="reveal"><!--EDIT:TITLE:START-->RAG, conoscenza nei pesi, o entrambe: come un modello sa quello che sa<!--EDIT:TITLE:END--></h1>
+        <div class="article-meta reveal">
+          <span>Nicola Grillo</span>
+          <span>19 novembre 2026</span>
+          <span>7 min di lettura</span>
+        </div>
+        <div class="share-row reveal" data-share>
+          <span class="share-label">Condividi</span>
+          <a class="share-btn" data-share-x href="#" target="_blank" rel="noopener" aria-label="Condividi su X">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22H16.9l-5-6.6L6.1 22H3l8.1-9.3L2.7 2h6.6l4.5 6.1L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>
+          </a>
+          <a class="share-btn" data-share-linkedin href="#" target="_blank" rel="noopener" aria-label="Condividi su LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3.25 8.75h3.38V21H3.25V8.75Zm6.5 0h3.24v1.68h.05c.45-.82 1.56-1.68 3.21-1.68 3.43 0 4.06 2.14 4.06 4.92V21h-3.38v-5.67c0-1.35-.02-3.09-1.9-3.09-1.9 0-2.19 1.46-2.19 2.99V21H9.75V8.75Z"/></svg>
+          </a>
+          <a class="share-btn" data-share-whatsapp href="#" target="_blank" rel="noopener" aria-label="Condividi su WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.7-1.2-4.5-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.7 1.9.8 2 .1.2.1.4 0 .6-.3.6-.6.6-.8.9-.1.2-.3.3-.1.6.2.3.9 1.4 1.8 2.3 1.3 1.1 2.3 1.5 2.6 1.7.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.3.7-.2.3.1 1.7.8 2 .9.3.2.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>
+          </a>
+          <button class="share-btn" data-share-copy aria-label="Copia link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 7h6a4 4 0 0 1 0 8h-1M15 17H9a4 4 0 0 1 0-8h1" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="container" style="max-width:860px; margin-inline:auto;">
+        <div class="article-cover reveal" aria-hidden="true">
+          <svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="cov11-bg" x1="0" y1="0" x2="800" y2="340" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#05061a"/>
+                <stop offset="55%" stop-color="#140b3c"/>
+                <stop offset="100%" stop-color="#2d0f5c"/>
+              </linearGradient>
+              <radialGradient id="cov11-glow" cx="50%" cy="50%" r="60%">
+                <stop offset="0" stop-color="#5ee7ff" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#5ee7ff" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="cov11-blur" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+            </defs>
+
+            <rect width="800" height="340" fill="url(#cov11-bg)"/>
+            <rect width="800" height="340" fill="url(#cov11-glow)"/>
+
+            <!-- ambient star particles -->
+            <g fill="#ffffff">
+              <circle cx="90" cy="60" r="1.2" fill-opacity="0.5"/>
+              <circle cx="720" cy="50" r="1.1" fill-opacity="0.4"/>
+              <circle cx="650" cy="300" r="1.1" fill-opacity="0.4"/>
+            </g>
+
+            <!-- the weights: a stored, closed bank of dim rows on the left -->
+            <g>
+              <rect x="110" y="120" width="130" height="18" rx="5" fill="#c9b6ff" fill-opacity="0.22"/>
+              <rect x="110" y="150" width="130" height="18" rx="5" fill="#c9b6ff" fill-opacity="0.18"/>
+              <rect x="110" y="180" width="130" height="18" rx="5" fill="#c9b6ff" fill-opacity="0.22"/>
+              <rect x="110" y="210" width="130" height="18" rx="5" fill="#c9b6ff" fill-opacity="0.16"/>
+            </g>
+
+            <!-- the retrieval path: a dashed loop going out and coming back, bright -->
+            <path d="M 560 110 C 680 80, 700 180, 600 200" fill="none" stroke="#eafcff" stroke-opacity="0.6" stroke-width="1.3" stroke-dasharray="3 6"/>
+            <circle cx="560" cy="110" r="8" fill="#8ff0ff" fill-opacity="0.4"/>
+            <circle cx="560" cy="110" r="16" fill="none" stroke="#8ff0ff" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="2 4"/>
+
+            <!-- the convergence point: the spark, where both paths meet and the routing happens -->
+            <line x1="240" y1="170" x2="400" y2="170" stroke="#8ff0ff" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="2 5"/>
+            <line x1="600" y1="200" x2="400" y2="170" stroke="#eafcff" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="2 5"/>
+            <g filter="url(#cov11-blur)">
+              <circle cx="400" cy="170" r="30" fill="#5ee7ff" fill-opacity="0.55"/>
+            </g>
+            <circle cx="400" cy="170" r="15" fill="#eafcff"/>
+            <circle cx="400" cy="170" r="28" fill="none" stroke="#8ff0ff" stroke-opacity="0.5" stroke-width="1.2"/>
+            <circle cx="400" cy="170" r="44" fill="none" stroke="#8ff0ff" stroke-opacity="0.2" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="article-body">
+        <div class="article-prose reveal">
+          <!--EDIT:BODY:START-->
+<p>Chiedere a un modello linguistico la capitale di un paese e chiedergli di riassumere un documento caricato cinque minuti fa sono, dal punto di vista di come il modello risponde, due operazioni profondamente diverse. Nel primo caso, la risposta viene da qualcosa che il modello ha giÃ  incorporato nei suoi parametri durante l'addestramento. Nel secondo, nella maggior parte dei sistemi oggi in uso, il modello non &ldquo;sa&rdquo; nulla del documento finchÃ© qualcuno non glielo porge come contesto nel momento della richiesta. Sono due modi diversi di sapere qualcosa, e capire quando conviene l'uno o l'altro conta piÃ¹ di quanto sembri.</p>
+
+<h2>La conoscenza nei pesi: comoda, ma congelata</h2>
+<p>La conoscenza parametrica Ã¨ quella che un modello acquisisce durante il training, distribuita nei suoi miliardi di parametri in un modo che nessuno, nemmeno chi ha costruito il modello, riesce a localizzare con precisione. Ãˆ comoda perchÃ© non richiede nulla in piÃ¹ al momento della risposta: nessuna ricerca, nessun documento da recuperare, solo un calcolo diretto che restituisce una risposta in tempi minimi.</p>
+<p>Ha perÃ² due limiti strutturali. Il primo Ã¨ la data di cutoff: tutto ciÃ² che Ã¨ successo dopo la chiusura del training, il modello semplicemente non lo sa, e aggiornarlo richiede un nuovo addestramento, non una modifica puntuale. Il secondo, meno discusso ma altrettanto rilevante, Ã¨ la tracciabilitÃ : quando un modello risponde usando solo conoscenza parametrica, non c'Ã¨ modo di indicare con certezza da dove viene quell'informazione, nÃ© di distinguere con sicurezza un fatto appreso correttamente da un'allucinazione plausibile. Il modello non cita le fonti, perchÃ© semplicemente non ne ha una da citare: ha solo pesi.</p>
+
+<h2>Il RAG: aggiornabile e tracciabile, ma non gratis</h2>
+<p>La Retrieval-Augmented Generation &mdash; proposta nel 2020 da Lewis e colleghi in un lavoro che Ã¨ diventato uno dei riferimenti piÃ¹ citati del campo &mdash; nasce esattamente per affrontare questi limiti. L'idea, fin dal paper originale, non era di sostituire la conoscenza del modello con il solo recupero di documenti, ma di combinare una memoria parametrica con una memoria non parametrica, recuperata al volo da una fonte esterna indicizzata.</p>
+<p>Il vantaggio Ã¨ evidente: la fonte esterna si puÃ² aggiornare senza toccare il modello, ogni risposta puÃ² essere ancorata a un documento specifico e verificabile, e la tracciabilitÃ  &mdash; sapere da dove viene un'affermazione &mdash; diventa possibile in un modo che la pura conoscenza parametrica non permette. Il costo, altrettanto evidente, Ã¨ la latenza: ogni richiesta che passa dal recupero aggiunge un passaggio in piÃ¹ rispetto a una risposta generata direttamente dai pesi, e la qualitÃ  della risposta finale dipende quanto, se non piÃ¹, dalla qualitÃ  di ciÃ² che viene recuperato rispetto alla qualitÃ  del modello che poi lo elabora. Un sistema RAG con un motore di recupero mediocre produce risposte mediocri, anche con il miglior modello linguistico disponibile.</p>
+
+<h2>PerchÃ© &ldquo;solo RAG&rdquo; o &ldquo;solo pesi&rdquo; sono entrambe semplificazioni</h2>
+<p>Le rassegne piÃ¹ recenti sul tema, incluse quelle pubblicate nel 2025, insistono su un punto che il dibattito pubblico tende a perdere: il RAG, concettualmente, Ã¨ sempre stato un'architettura ibrida, non un'alternativa pura alla conoscenza parametrica. Anche nel sistema che recupera documenti al volo, il modello usa comunque la sua conoscenza interna per interpretare, collegare e articolare quello che ha recuperato. Non esiste, nella pratica, un sistema che risponde solo con recupero puro senza nessun contributo della conoscenza appresa nei pesi.</p>
+<p>Per questo le architetture piÃ¹ mature che si vedono nel 2026 non trattano la domanda come una scelta binaria tra &ldquo;mettere tutto nei pesi&rdquo; o &ldquo;recuperare sempre tutto da fuori&rdquo;. Tendono invece verso sistemi ibridi espliciti, in cui la combinazione tra le due fonti di conoscenza Ã¨ un elemento di design, non un effetto collaterale implicito dell'architettura del modello.</p>
+
+<blockquote>Nessun sistema risponde solo con ciÃ² che recupera. La domanda utile non Ã¨ quale dei due usare, ma quanto pesare l'uno rispetto all'altro per quella domanda specifica.</blockquote>
+
+<h2>Una frontiera di ricerca: portare il recupero dentro i pesi</h2>
+<p>C'Ã¨ una linea di ricerca attiva, nota in letteratura come Parametric RAG, che prova a spostare parte di questo compromesso in una direzione diversa: invece di recuperare un documento e passarlo come contesto a ogni richiesta, l'idea Ã¨ di iniettare il contenuto recuperato direttamente nei parametri del modello, con aggiornamenti leggeri e mirati, al momento della richiesta stessa. Almeno uno studio su questo approccio riporta guadagni di latenza interessanti rispetto al recupero tradizionale basato su contesto.</p>
+<p>Ãˆ importante essere onesti sullo stato di questa idea: resta una linea di ricerca attiva, non una pratica di produzione consolidata. Promette di unire la velocitÃ  della conoscenza parametrica con l'aggiornabilitÃ  del recupero, ma la sua maturitÃ , la sua robustezza su scala e i suoi costi operativi reali sono ancora oggetto di studio, non un risultato acquisito su cui costruire un'architettura oggi con la stessa fiducia che si avrebbe per un sistema RAG tradizionale.</p>
+
+<h2>Instradare la domanda verso il meccanismo giusto</h2>
+<p>Il pattern che sta emergendo con piÃ¹ chiarezza nelle architetture che provano a tenere insieme costo, latenza e accuratezza Ã¨ il routing dinamico: decidere, domanda per domanda, se affidarsi alla sola conoscenza parametrica &mdash; piÃ¹ rapida, adatta a fatti stabili e generali &mdash; o attivare il recupero esterno &mdash; piÃ¹ lento, ma necessario quando serve precisione su informazioni recenti, specifiche o verificabili.</p>
+<p>Una domanda su un concetto consolidato puÃ² essere gestita bene dal solo modello. Una domanda su un dato che cambia spesso, o su cui serve poter mostrare la fonte, richiede quasi sempre il recupero. Instradare la domanda verso il meccanismo piÃ¹ adatto, invece di applicare sempre lo stesso schema a prescindere dal tipo di richiesta, Ã¨ il tipo di scelta progettuale che distingue un sistema pensato con cura da uno costruito semplicemente scegliendo, una volta per tutte, &ldquo;facciamo RAG&rdquo; o &ldquo;ci basiamo sul modello&rdquo; e applicandolo indifferentemente a ogni caso.</p>
+
+<h2>La domanda sbagliata e quella giusta</h2>
+<p>&ldquo;RAG o conoscenza nei pesi&rdquo; Ã¨, alla fine, una domanda mal posta. Non perchÃ© la risposta sia sempre &ldquo;entrambe&rdquo; in modo vago, ma perchÃ© la scelta giusta dipende dal tipo di domanda che il sistema deve affrontare, non da una preferenza architetturale fissata in anticipo. Capire quali domande il proprio sistema riceverÃ  davvero, e progettare di conseguenza quanto e quando recuperare, resta un lavoro di analisi piÃ¹ che di scelta tecnologica &mdash; ed Ã¨ proprio questo lavoro, spesso sottovalutato, a separare un sistema che risponde bene da uno che sembra funzionare solo nelle demo.</p>
+<!--EDIT:BODY:END-->
+        </div>
+
+        <div class="article-tags reveal">
+          <span class="tag">AI</span><span class="tag">Ricerca</span><span class="tag">Modelli</span><span class="tag">Dati</span>
+        </div>
+
+        <p class="article-copyright reveal">Â© <span data-year>2026</span> Nicola Grillo. Contenuto originale â€” tutti i diritti riservati. Riproduzione, anche parziale, non consentita senza autorizzazione scritta.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <section class="section related-section">
+        <p class="eyebrow reveal">Continua a leggere</p>
+        <div class="related-grid reveal">
+          <a class="related-card" href="../deepseek-v3-multi-token-prediction/">
+            <span class="related-card-cat">AI Â· Ricerca</span>
+            <h3>Prevedere piÃ¹ di una parola alla volta: come DeepSeek-V3 accelera l'addestramento</h3>
+          </a>
+          <a class="related-card" href="../riemann-il-viaggio-conta-piu-del-risultato/">
+            <span class="related-card-cat">Matematica Â· Ricerca</span>
+            <h3>L'AI e la matematica in un percorso tracciato</h3>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <div class="container">
+      <section class="section comments-section" id="commenti" style="padding-top:20px;">
+        <div class="section-head reveal">
+          <p class="eyebrow">Commenti</p>
+          <h2>Cosa ne pensi?</h2>
+          <p>Per commentare serve un account GitHub &mdash; una piccola barriera che tiene lontano lo spam.</p>
+        </div>
+        <div class="giscus-frame reveal"></div>
+        <script src="https://giscus.app/client.js"
+          data-repo="nicolagrillo1984/personalsite"
+          data-repo-id="R_kgDOVYfbfg"
+          data-category="General"
+          data-category-id="DIC_kwDOVYfbfs4DJsmy"
+          data-mapping="pathname"
+          data-strict="1"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="transparent_dark"
+          data-lang="it"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+        </script>
+      </section>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>Â© <span data-year>2026</span> Nicola Grillo Â· Rho (MI), Italia Â· Live dal 26 ottobre 2026</p>
+    <a href="#top" class="to-top" aria-label="Torna in cima">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner" hidden="">
+  <p>Questo sito usa Google Analytics per capire come viene usato (dati aggregati, nessuna pubblicitÃ ). Attivo solo se accetti; puoi cambiare idea in qualsiasi momento cancellando i cookie del browser.</p>
+  <div class="cookie-banner-actions">
+    <button type="button" id="cookieDecline" class="btn btn-ghost">Rifiuta</button>
+    <button type="button" id="cookieAccept" class="btn btn-primary">Accetta</button>
+  </div>
+</div>
+
+<script src="../../assets/js/main.js?v=14"></script>
+<script src="../../assets/js/analytics.js?v=1"></script>
+</body>
+</html>

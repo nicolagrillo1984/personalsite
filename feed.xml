@@ -17,6 +17,14 @@
   </item>
 
   <item>
+    <title>RAG, conoscenza nei pesi, o entrambe: come un modello sa quello che sa</title>
+    <link>https://nicolagrillo1984.github.io/personalsite/blog/rag-pesi-o-entrambe/</link>
+    <guid>https://nicolagrillo1984.github.io/personalsite/blog/rag-pesi-o-entrambe/</guid>
+    <description>Conoscenza congelata nei pesi o recupero aggiornabile a runtime: le architetture mature non scelgono l'una o l'altra, instradano la domanda verso il meccanismo più adatto a quel tipo di domanda.</description>
+    <pubDate>Thu, 19 Nov 2026 09:00:00 +0100</pubDate>
+  </item>
+
+  <item>
     <title>Prima degli agenti, le basi</title>
     <link>https://nicolagrillo1984.github.io/personalsite/blog/prima-degli-agenti-le-basi/</link>
     <guid>https://nicolagrillo1984.github.io/personalsite/blog/prima-degli-agenti-le-basi/</guid>
@@ -46,6 +54,46 @@
     <guid>https://nicolagrillo1984.github.io/personalsite/blog/ai-organizzazione-team-ad-hoc/</guid>
     <description>Non sarà il tool a fare la differenza. Sarà come ridisegniamo i team intorno all'AI: dalle business unit stabili alle squadre ad hoc che nascono e si sciolgono con i problemi.</description>
     <pubDate>Mon, 26 Oct 2026 09:00:00 +0100</pubDate>
+  </item>
+
+  <item>
+    <title>Un agente AI può essere il tuo punto debole</title>
+    <link>https://nicolagrillo1984.github.io/personalsite/blog/agente-ai-punto-debole/</link>
+    <guid>https://nicolagrillo1984.github.io/personalsite/blog/agente-ai-punto-debole/</guid>
+    <description>Prompt injection, esfiltrazione di dati tramite tool con permessi eccessivi, manipolazione degli output a valle: i rischi concreti degli agenti AI collegati ai sistemi aziendali, e come progettare per ridurli.</description>
+    <pubDate>Sat, 05 Sep 2026 09:00:00 +0200</pubDate>
+  </item>
+
+  <item>
+    <title>I nuovi mestieri che l'AI sta creando (non solo quelli che toglie)</title>
+    <link>https://nicolagrillo1984.github.io/personalsite/blog/nuovi-mestieri-ai/</link>
+    <guid>https://nicolagrillo1984.github.io/personalsite/blog/nuovi-mestieri-ai/</guid>
+    <description>Dentro le organizzazioni che adottano l'AI sul serio stanno emergendo profili nuovi: chi gestisce il ciclo di vita degli agenti, chi verifica gli output, chi traduce i processi in flussi automatizzabili.</description>
+    <pubDate>Sat, 29 Aug 2026 09:00:00 +0200</pubDate>
+  </item>
+
+  <item>
+    <title>Prevedere più di una parola alla volta: come DeepSeek-V3 accelera l'addestramento</title>
+    <link>https://nicolagrillo1984.github.io/personalsite/blog/deepseek-v3-multi-token-prediction/</link>
+    <guid>https://nicolagrillo1984.github.io/personalsite/blog/deepseek-v3-multi-token-prediction/</guid>
+    <description>Il Multi-Token Prediction di DeepSeek-V3 nasce per rendere più efficiente l'addestramento. Il report misura anche un guadagno di velocità in inferenza — un effetto reale, ma secondario.</description>
+    <pubDate>Mon, 03 Aug 2026 09:00:00 +0200</pubDate>
+  </item>
+
+  <item>
+    <title>Il ROI dell'AI non è un numero, è un metodo</title>
+    <link>https://nicolagrillo1984.github.io/personalsite/blog/roi-ai-e-un-metodo/</link>
+    <guid>https://nicolagrillo1984.github.io/personalsite/blog/roi-ai-e-un-metodo/</guid>
+    <description>&quot;Risparmiamo il 30% del tempo con l'AI&quot; non dice quasi nulla, se nessuno specifica su cosa. Un metodo più onesto distingue l'adozione reale dall'entusiasmo da demo.</description>
+    <pubDate>Wed, 22 Jul 2026 09:00:00 +0200</pubDate>
+  </item>
+
+  <item>
+    <title>L'AI che usano di nascosto i tuoi colleghi</title>
+    <link>https://nicolagrillo1984.github.io/personalsite/blog/shadow-ai-sul-lavoro/</link>
+    <guid>https://nicolagrillo1984.github.io/personalsite/blog/shadow-ai-sul-lavoro/</guid>
+    <description>Nonostante le policy aziendali, molti dipendenti usano strumenti AI personali fuori dai canali ufficiali. Vietarlo quasi mai funziona: la strada più efficace è incanalare quell'iniziativa, non spegnerla.</description>
+    <pubDate>Wed, 08 Jul 2026 09:00:00 +0200</pubDate>
   </item>
 
 </channel>

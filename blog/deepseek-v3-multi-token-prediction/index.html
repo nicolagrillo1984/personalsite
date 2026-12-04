@@ -1,0 +1,280 @@
+﻿<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prevedere piÃ¹ di una parola alla volta: come DeepSeek-V3 accelera l'addestramento â€” Blog di Nicola Grillo</title>
+<meta name="description" content="Il Multi-Token Prediction di DeepSeek-V3: durante l'addestramento il modello impara a prevedere una catena di piÃ¹ token futuri a ogni passo, non solo il prossimo. Il report misura anche un guadagno di velocitÃ  in inferenza, ma resta un effetto secondario, non il punto della tecnica.">
+<meta name="author" content="Nicola Grillo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nicolagrillo1984.github.io/personalsite/blog/deepseek-v3-multi-token-prediction/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nicola Grillo">
+<meta property="og:title" content="Prevedere piÃ¹ di una parola alla volta: come DeepSeek-V3 accelera l'addestramento">
+<meta property="og:description" content="Il Multi-Token Prediction di DeepSeek-V3 nasce per rendere piÃ¹ efficiente l'addestramento. Il report misura anche un guadagno di velocitÃ  in inferenza via speculative decoding â€” un effetto reale, ma secondario.">
+<meta property="og:url" content="https://nicolagrillo1984.github.io/personalsite/blog/deepseek-v3-multi-token-prediction/">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#121214">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Nicola Grillo â€” Blog" href="https://nicolagrillo1984.github.io/personalsite/feed.xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css?v=14">
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { 'analytics_storage': 'denied' });
+  gtag('js', new Date());
+  gtag('config', 'G-EZW7PYTDT3');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EZW7PYTDT3"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Prevedere piÃ¹ di una parola alla volta: come DeepSeek-V3 accelera l'addestramento",
+  "description": "Il Multi-Token Prediction di DeepSeek-V3 nasce per rendere piÃ¹ efficiente l'addestramento. Il report misura anche un guadagno di velocitÃ  in inferenza via speculative decoding â€” un effetto reale, ma secondario.",
+  "author": { "@type": "Person", "name": "Nicola Grillo", "url": "https://nicolagrillo1984.github.io/personalsite/" },
+  "datePublished": "2026-08-03",
+  "dateModified": "2026-08-03",
+  "copyrightHolder": { "@type": "Person", "name": "Nicola Grillo" },
+  "copyrightYear": 2026,
+  "mainEntityOfPage": "https://nicolagrillo1984.github.io/personalsite/blog/deepseek-v3-multi-token-prediction/"
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Vai al contenuto</a>
+
+<div class="starfield" aria-hidden="true">
+  <div class="starfield-layer is-far"></div>
+  <div class="starfield-layer is-near"></div>
+</div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="../../" class="logo"><span class="logo-mark">NG</span> Nicola Grillo</a>
+    <nav class="nav-links" aria-label="Navigazione principale">
+      <a href="../../#chi-sono">Chi sono</a>
+      <a href="../../#progetti">Progetti</a>
+      <a href="../" class="is-active">Blog</a>
+      <a href="../../#contatti">Contatti</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" aria-label="Seleziona lingua">
+        <a href="../" class="is-current" aria-current="page">IT</a>
+        <a href="../../">EN</a>
+      </div>
+      <button class="nav-toggle" aria-label="Apri menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-backdrop"></div>
+<nav class="mobile-panel" aria-label="Menu mobile">
+  <a href="../../#chi-sono">Chi sono</a>
+  <a href="../../#progetti">Progetti</a>
+  <a href="../">Blog</a>
+  <a href="../../#contatti">Contatti</a>
+</nav>
+
+<main id="main">
+  <article>
+    <header class="article-header">
+      <div class="container" style="max-width:720px; margin-inline:auto;">
+        <a href="../" class="article-back reveal">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4 3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Tutti gli articoli
+        </a>
+        <p class="eyebrow reveal">Intelligenza Artificiale</p>
+        <h1 class="reveal"><!--EDIT:TITLE:START-->Prevedere piÃ¹ di una parola alla volta: come DeepSeek-V3 accelera l'addestramento<!--EDIT:TITLE:END--></h1>
+        <div class="article-meta reveal">
+          <span>Nicola Grillo</span>
+          <span>3 agosto 2026</span>
+          <span>6 min di lettura</span>
+        </div>
+        <div class="share-row reveal" data-share>
+          <span class="share-label">Condividi</span>
+          <a class="share-btn" data-share-x href="#" target="_blank" rel="noopener" aria-label="Condividi su X">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22H16.9l-5-6.6L6.1 22H3l8.1-9.3L2.7 2h6.6l4.5 6.1L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>
+          </a>
+          <a class="share-btn" data-share-linkedin href="#" target="_blank" rel="noopener" aria-label="Condividi su LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3.25 8.75h3.38V21H3.25V8.75Zm6.5 0h3.24v1.68h.05c.45-.82 1.56-1.68 3.21-1.68 3.43 0 4.06 2.14 4.06 4.92V21h-3.38v-5.67c0-1.35-.02-3.09-1.9-3.09-1.9 0-2.19 1.46-2.19 2.99V21H9.75V8.75Z"/></svg>
+          </a>
+          <a class="share-btn" data-share-whatsapp href="#" target="_blank" rel="noopener" aria-label="Condividi su WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.7-1.2-4.5-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.7 1.9.8 2 .1.2.1.4 0 .6-.3.6-.6.6-.8.9-.1.2-.3.3-.1.6.2.3.9 1.4 1.8 2.3 1.3 1.1 2.3 1.5 2.6 1.7.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.3.7-.2.3.1 1.7.8 2 .9.3.2.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>
+          </a>
+          <button class="share-btn" data-share-copy aria-label="Copia link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 7h6a4 4 0 0 1 0 8h-1M15 17H9a4 4 0 0 1 0-8h1" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="container" style="max-width:860px; margin-inline:auto;">
+        <div class="article-cover reveal" aria-hidden="true">
+          <svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="cov10-bg" x1="0" y1="0" x2="800" y2="340" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#05061a"/>
+                <stop offset="55%" stop-color="#140b3c"/>
+                <stop offset="100%" stop-color="#2d0f5c"/>
+              </linearGradient>
+              <radialGradient id="cov10-glow" cx="50%" cy="50%" r="60%">
+                <stop offset="0" stop-color="#5ee7ff" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#5ee7ff" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="cov10-blur" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+            </defs>
+
+            <rect width="800" height="340" fill="url(#cov10-bg)"/>
+            <rect width="800" height="340" fill="url(#cov10-glow)"/>
+
+            <!-- ambient star particles -->
+            <g fill="#ffffff">
+              <circle cx="100" cy="50" r="1.2" fill-opacity="0.5"/>
+              <circle cx="710" cy="290" r="1.1" fill-opacity="0.4"/>
+              <circle cx="650" cy="50" r="1.1" fill-opacity="0.45"/>
+            </g>
+
+            <!-- a causal chain of prediction depths, each one step further ahead -->
+            <line x1="160" y1="170" x2="640" y2="170" stroke="#8ff0ff" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="2 6"/>
+
+            <!-- depth 0: the shared embedding/head, the spark -->
+            <g filter="url(#cov10-blur)">
+              <circle cx="160" cy="170" r="28" fill="#5ee7ff" fill-opacity="0.55"/>
+            </g>
+            <circle cx="160" cy="170" r="14" fill="#eafcff"/>
+            <circle cx="160" cy="170" r="26" fill="none" stroke="#8ff0ff" stroke-opacity="0.5" stroke-width="1.1"/>
+
+            <!-- depths 1..4: sequential modules, progressively dimmer, each predicting further ahead -->
+            <circle cx="320" cy="170" r="16" fill="#eafcff" fill-opacity="0.6"/>
+            <circle cx="320" cy="170" r="24" fill="none" stroke="#8ff0ff" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="2 4"/>
+            <circle cx="460" cy="170" r="13" fill="#8ff0ff" fill-opacity="0.4"/>
+            <circle cx="460" cy="170" r="21" fill="none" stroke="#8ff0ff" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="2 4"/>
+            <circle cx="580" cy="170" r="10" fill="#c9b6ff" fill-opacity="0.3"/>
+            <circle cx="580" cy="170" r="18" fill="none" stroke="#c9b6ff" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 4"/>
+            <circle cx="680" cy="170" r="7" fill="#ffffff" fill-opacity="0.22"/>
+            <circle cx="680" cy="170" r="14" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="2 4"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="article-body">
+        <div class="article-prose reveal">
+          <!--EDIT:BODY:START-->
+<p>I modelli linguistici, nella loro versione piÃ¹ diffusa, imparano in un modo sorprendentemente limitato: a ogni passo di addestramento, guardano una sequenza di testo e provano a indovinare un solo token, quello immediatamente successivo. Ãˆ il paradigma del next-token prediction, ed Ã¨ il motore dietro quasi tutti i grandi modelli pubblicati finora. Funziona, ma lascia sul tavolo qualcosa: ogni passo produce informazione su un solo passo futuro, non su quello che succede un po' piÃ¹ in lÃ  nella frase.</p>
+
+<h2>Un'idea semplice da descrivere, meno semplice da realizzare</h2>
+<p>Il report tecnico di DeepSeek-V3 descrive un'estensione di questo schema chiamata Multi-Token Prediction, o MTP. L'idea di fondo si puÃ² riassumere in una frase: invece di prevedere solo il token successivo, il modello viene addestrato a prevedere una catena di piÃ¹ token futuri contemporaneamente, organizzata in diverse &ldquo;profonditÃ &rdquo; di previsione.</p>
+<p>In pratica, oltre al modulo principale che predice il token immediatamente successivo, DeepSeek-V3 aggiunge moduli sequenziali aggiuntivi, ciascuno responsabile di prevedere un token un po' piÃ¹ lontano nella catena causale &mdash; il secondo token dopo quello corrente, poi il terzo, e cosÃ¬ via. Questi moduli non sono indipendenti: condividono il layer di embedding e l'output head con il modello principale, e si susseguono in una catena in cui ciascuna profonditÃ  si appoggia sulla rappresentazione prodotta da quella precedente. Ãˆ una struttura pensata per restare leggera, non per raddoppiare il costo del modello.</p>
+
+<h2>PerchÃ© infittire il segnale conta</h2>
+<p>Il beneficio documentato di questo meccanismo riguarda soprattutto l'addestramento, non la generazione finale di testo. Quando il modello deve rendere conto non solo del token immediatamente successivo ma di una piccola sequenza di token futuri, il segnale che riceve a ogni passo diventa piÃ¹ denso: per ogni posizione nel testo, ci sono piÃ¹ gradienti informativi che spingono le rappresentazioni interne a incorporare struttura su un orizzonte piÃ¹ lungo, non solo sul passo immediatamente successivo.</p>
+<p>Questo si traduce, secondo quanto riportato, in una migliore efficienza nell'uso dei dati di addestramento: lo stesso corpus di testo produce un segnale di apprendimento piÃ¹ ricco rispetto al solo next-token prediction. Anche la documentazione di NVIDIA Megatron-Core, che implementa questa tecnica tra i moduli disponibili per l'addestramento di modelli su larga scala, la descrive negli stessi termini: una tecnica che punta primariamente a rendere piÃ¹ efficiente il processo di training.</p>
+
+<h2>Un effetto secondario, non il punto della tecnica</h2>
+<p>Vale la pena essere precisi su un punto che si presta facilmente a un fraintendimento, in entrambe le direzioni. Il fatto che il modello, durante l'addestramento, impari a prevedere piÃ¹ token in una catena Ã¨, nella sostanza, lo stesso principio dietro le tecniche di speculative decoding usate per accelerare la generazione di testo in fase di inferenza &mdash; dove piÃ¹ token proposti in anticipo vengono verificati in blocco, risparmiando passaggi.</p>
+<p>E qui il report tecnico di DeepSeek-V3 Ã¨ piÃ¹ generoso di quanto una lettura superficiale lascerebbe credere: descrive esplicitamente un riutilizzo dei moduli di MTP &mdash; lo chiama proprio cosÃ¬, un repurposing &mdash; per la generazione speculativa in fase di inferenza, e misura un guadagno concreto: un aumento di circa 1,8 volte nei token prodotti al secondo, con un tasso di accettazione dell'85-90% sulla previsione del secondo token, riportato nelle sezioni del documento dedicate all'inferenza. Non Ã¨ un effetto collaterale ipotizzato da terzi: Ã¨ un risultato misurato nel report originale, tanto quanto il beneficio sui dati di addestramento.</p>
+<p>Quello che resta vero, perÃ², Ã¨ la gerarchia tra i due risultati. Il report presenta e discute l'efficienza di addestramento come il contributo centrale di MTP; il guadagno di velocitÃ  in inferenza vi compare come un riutilizzo intelligente della stessa struttura, non come lo scopo per cui la tecnica Ã¨ stata progettata. Sono entrambi reali. Non hanno lo stesso peso nel racconto che il paper fa di sÃ© stesso.</p>
+
+<blockquote>MTP non nasce per rendere il modello piÃ¹ veloce a rispondere. Nasce per renderlo piÃ¹ efficiente a imparare &mdash; anche se, riciclati in inferenza, gli stessi moduli si sono rivelati utili anche per quello.</blockquote>
+
+<h2>Un dettaglio che conta quando si parla di scala</h2>
+<p>C'Ã¨ un motivo pratico, oltre a quello teorico, per cui un'azienda che addestra modelli di grandi dimensioni presta attenzione a tecniche come questa. Ogni punto percentuale di efficienza guadagnato nell'uso dei dati di addestramento si traduce, su cluster che restano occupati per settimane o mesi, in un risparmio di calcolo che si misura in energia, tempo macchina e, in ultima analisi, costo. Non Ã¨ un dettaglio da addetti ai lavori: Ã¨ parte del motivo per cui, nel 2026, la discussione sui modelli linguistici si Ã¨ spostata sempre piÃ¹ spesso dal &ldquo;quanto Ã¨ grande il modello&rdquo; al &ldquo;quanto efficientemente viene addestrato&rdquo;, con tecniche come MTP che trovano spazio proprio in quella seconda domanda.</p>
+<p>Va anche detto che condividere l'embedding e l'output head tra il modulo principale e i moduli aggiuntivi di previsione non Ã¨ un dettaglio implementativo marginale: Ã¨ ciÃ² che permette alla tecnica di restare relativamente economica in termini di parametri aggiuntivi, invece di richiedere, di fatto, piÃ¹ modelli indipendenti addestrati in parallelo.</p>
+
+<h2>Cosa resta interessante, al di lÃ  dei dettagli tecnici</h2>
+<p>Quello che rende MTP un caso degno di nota, al di lÃ  dei dettagli implementativi, Ã¨ l'idea di fondo: molte delle tecniche che stanno spingendo avanti i modelli linguistici in questa fase non riguardano architetture radicalmente nuove, ma modi piÃ¹ intelligenti di estrarre segnale dagli stessi dati e dalla stessa struttura di base. Infittire il segnale di apprendimento, condividere componenti tra moduli diversi, far lavorare insieme piÃ¹ obiettivi di previsione nello stesso passo di addestramento: sono mosse incrementali, ciascuna piccola, che messe insieme spiegano buona parte del progresso osservato negli ultimi anni.</p>
+<p>Distinguere il contributo centrale di una tecnica dai suoi effetti secondari &mdash; per quanto reali, misurati e documentati nello stesso report &mdash; non Ã¨ un dettaglio da specialisti. Ãˆ esattamente il tipo di lettura accurata che separa un report tecnico letto con attenzione da un titolo acchiappaclic che trasforma un riutilizzo ben descritto, ma collaterale, nel punto centrale della scoperta.</p>
+<!--EDIT:BODY:END-->
+        </div>
+
+        <div class="article-tags reveal">
+          <span class="tag">AI</span><span class="tag">Ricerca</span><span class="tag">Modelli</span><span class="tag">Training</span>
+        </div>
+
+        <p class="article-copyright reveal">Â© <span data-year>2026</span> Nicola Grillo. Contenuto originale â€” tutti i diritti riservati. Riproduzione, anche parziale, non consentita senza autorizzazione scritta.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <section class="section related-section">
+        <p class="eyebrow reveal">Continua a leggere</p>
+        <div class="related-grid reveal">
+          <a class="related-card" href="../riemann-il-viaggio-conta-piu-del-risultato/">
+            <span class="related-card-cat">Matematica Â· Ricerca</span>
+            <h3>L'AI e la matematica in un percorso tracciato</h3>
+          </a>
+          <a class="related-card" href="../rag-pesi-o-entrambe/">
+            <span class="related-card-cat">AI Â· Ricerca</span>
+            <h3>RAG, conoscenza nei pesi, o entrambe: come un modello sa quello che sa</h3>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <div class="container">
+      <section class="section comments-section" id="commenti" style="padding-top:20px;">
+        <div class="section-head reveal">
+          <p class="eyebrow">Commenti</p>
+          <h2>Cosa ne pensi?</h2>
+          <p>Per commentare serve un account GitHub &mdash; una piccola barriera che tiene lontano lo spam.</p>
+        </div>
+        <div class="giscus-frame reveal"></div>
+        <script src="https://giscus.app/client.js"
+          data-repo="nicolagrillo1984/personalsite"
+          data-repo-id="R_kgDOVYfbfg"
+          data-category="General"
+          data-category-id="DIC_kwDOVYfbfs4DJsmy"
+          data-mapping="pathname"
+          data-strict="1"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="transparent_dark"
+          data-lang="it"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+        </script>
+      </section>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>Â© <span data-year>2026</span> Nicola Grillo Â· Rho (MI), Italia Â· Live dal 26 ottobre 2026</p>
+    <a href="#top" class="to-top" aria-label="Torna in cima">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner" hidden="">
+  <p>Questo sito usa Google Analytics per capire come viene usato (dati aggregati, nessuna pubblicitÃ ). Attivo solo se accetti; puoi cambiare idea in qualsiasi momento cancellando i cookie del browser.</p>
+  <div class="cookie-banner-actions">
+    <button type="button" id="cookieDecline" class="btn btn-ghost">Rifiuta</button>
+    <button type="button" id="cookieAccept" class="btn btn-primary">Accetta</button>
+  </div>
+</div>
+
+<script src="../../assets/js/main.js?v=14"></script>
+<script src="../../assets/js/analytics.js?v=1"></script>
+</body>
+</html>

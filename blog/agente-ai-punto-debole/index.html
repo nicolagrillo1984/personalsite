@@ -1,9 +1,9 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Un agente AI puÃ² essere il tuo punto debole â€” Blog di Nicola Grillo</title>
+<title>Un agente AI può essere il tuo punto debole — Blog di Nicola Grillo</title>
 <meta name="description" content="Prompt injection, esfiltrazione di dati tramite tool con permessi eccessivi, manipolazione degli output a valle: i rischi di sicurezza concreti degli agenti AI collegati ai sistemi aziendali, e i principi di design che li riducono.">
 <meta name="author" content="Nicola Grillo">
 <meta name="robots" content="index, follow">
@@ -11,8 +11,8 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nicola Grillo">
-<meta property="og:title" content="Un agente AI puÃ² essere il tuo punto debole">
-<meta property="og:description" content="Un agente collegato ai sistemi aziendali non Ã¨ solo un chatbot con piÃ¹ permessi: Ã¨ una superficie di attacco nuova, che va progettata con permessi minimi, sandboxing e un audit trail completo.">
+<meta property="og:title" content="Un agente AI può essere il tuo punto debole">
+<meta property="og:description" content="Un agente collegato ai sistemi aziendali non è solo un chatbot con più permessi: è una superficie di attacco nuova, che va progettata con permessi minimi, sandboxing e un audit trail completo.">
 <meta property="og:url" content="https://nicolagrillo1984.github.io/personalsite/blog/agente-ai-punto-debole/">
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#121214">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../../site.webmanifest">
-<link rel="alternate" type="application/rss+xml" title="Nicola Grillo â€” Blog" href="https://nicolagrillo1984.github.io/personalsite/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Nicola Grillo — Blog" href="https://nicolagrillo1984.github.io/personalsite/feed.xml">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,8 +40,8 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Un agente AI puÃ² essere il tuo punto debole",
-  "description": "Un agente collegato ai sistemi aziendali non Ã¨ solo un chatbot con piÃ¹ permessi: Ã¨ una superficie di attacco nuova, che va progettata con permessi minimi, sandboxing e un audit trail completo.",
+  "headline": "Un agente AI può essere il tuo punto debole",
+  "description": "Un agente collegato ai sistemi aziendali non è solo un chatbot con più permessi: è una superficie di attacco nuova, che va progettata con permessi minimi, sandboxing e un audit trail completo.",
   "author": { "@type": "Person", "name": "Nicola Grillo", "url": "https://nicolagrillo1984.github.io/personalsite/" },
   "datePublished": "2026-09-05",
   "dateModified": "2026-09-05",
@@ -99,7 +99,7 @@
           Tutti gli articoli
         </a>
         <p class="eyebrow reveal">Intelligenza Artificiale</p>
-        <h1 class="reveal"><!--EDIT:TITLE:START-->Un agente AI puÃ² essere il tuo punto debole<!--EDIT:TITLE:END--></h1>
+        <h1 class="reveal"><!--EDIT:TITLE:START-->Un agente AI può essere il tuo punto debole<!--EDIT:TITLE:END--></h1>
         <div class="article-meta reveal">
           <span>Nicola Grillo</span>
           <span>5 settembre 2026</span>
@@ -181,34 +181,34 @@
       <div class="article-body">
         <div class="article-prose reveal">
           <!--EDIT:BODY:START-->
-<p>Un agente AI collegato ai sistemi aziendali non Ã¨ un chatbot con qualche permesso in piÃ¹. Ãˆ qualcosa di diverso nella sostanza: un software che legge contenuti arbitrari, decide cosa fare sulla base di quei contenuti, e agisce usando strumenti reali &mdash; mandare email, aggiornare record, muovere file. Ogni volta che si aggiunge un tool a un agente, si aggiunge anche una porta, e ogni porta va pensata come un punto da cui qualcosa puÃ² entrare o uscire senza che nessuno l'abbia previsto.</p>
+<p>Un agente AI collegato ai sistemi aziendali non è un chatbot con qualche permesso in più. È qualcosa di diverso nella sostanza: un software che legge contenuti arbitrari, decide cosa fare sulla base di quei contenuti, e agisce usando strumenti reali &mdash; mandare email, aggiornare record, muovere file. Ogni volta che si aggiunge un tool a un agente, si aggiunge anche una porta, e ogni porta va pensata come un punto da cui qualcosa può entrare o uscire senza che nessuno l'abbia previsto.</p>
 
-<h2>Il confine che non esiste piÃ¹</h2>
-<p>Nei software tradizionali, codice e dati sono due cose separate: un documento di testo non puÃ², da solo, far eseguire comandi al programma che lo apre. Un modello linguistico non ha questa separazione. Tutto quello che legge &mdash; l'istruzione dell'utente, ma anche il contenuto di un'email, di una pagina web, di un documento recuperato da un sistema interno &mdash; entra nello stesso flusso di testo, ed Ã¨ da quel flusso che il modello decide come comportarsi.</p>
-<p>Questa Ã¨ la radice del rischio piÃ¹ discusso in questo momento attorno agli agenti: la prompt injection. Un testo scritto apposta, nascosto dentro un documento o una pagina che l'agente leggerÃ  come parte del suo lavoro, puÃ² contenere istruzioni che il modello interpreta come comandi legittimi. Non serve violare nulla dal punto di vista tecnico: basta che l'agente legga quel contenuto e scambi un'istruzione malevola per parte del compito che gli Ã¨ stato affidato.</p>
+<h2>Il confine che non esiste più</h2>
+<p>Nei software tradizionali, codice e dati sono due cose separate: un documento di testo non può, da solo, far eseguire comandi al programma che lo apre. Un modello linguistico non ha questa separazione. Tutto quello che legge &mdash; l'istruzione dell'utente, ma anche il contenuto di un'email, di una pagina web, di un documento recuperato da un sistema interno &mdash; entra nello stesso flusso di testo, ed è da quel flusso che il modello decide come comportarsi.</p>
+<p>Questa è la radice del rischio più discusso in questo momento attorno agli agenti: la prompt injection. Un testo scritto apposta, nascosto dentro un documento o una pagina che l'agente leggerà come parte del suo lavoro, può contenere istruzioni che il modello interpreta come comandi legittimi. Non serve violare nulla dal punto di vista tecnico: basta che l'agente legga quel contenuto e scambi un'istruzione malevola per parte del compito che gli è stato affidato.</p>
 
 <h2>Il vero moltiplicatore di rischio: i permessi</h2>
-<p>Un modello che si lascia ingannare da un'istruzione nascosta Ã¨ un problema. Un modello che si lascia ingannare e ha anche accesso in scrittura alla posta, al CRM o ai file aziendali Ã¨ un incidente. La differenza tra i due scenari non sta nel modello, ma nei permessi che gli sono stati assegnati per fargli svolgere il suo compito.</p>
-<p>Ãˆ un errore facile da commettere, soprattutto nelle prime implementazioni: dare all'agente un'utenza tecnica con accesso ampio, &ldquo;per non doverci pensare ogni volta che serve un nuovo dato&rdquo;. Il problema Ã¨ che quell'ampiezza di accesso diventa disponibile anche a chiunque riesca a manipolare l'agente, non solo a chi lo usa in modo legittimo. PiÃ¹ ampio Ã¨ il raggio d'azione concesso, piÃ¹ ampio Ã¨ il danno che un singolo contenuto malevolo puÃ² innescare.</p>
+<p>Un modello che si lascia ingannare da un'istruzione nascosta è un problema. Un modello che si lascia ingannare e ha anche accesso in scrittura alla posta, al CRM o ai file aziendali è un incidente. La differenza tra i due scenari non sta nel modello, ma nei permessi che gli sono stati assegnati per fargli svolgere il suo compito.</p>
+<p>È un errore facile da commettere, soprattutto nelle prime implementazioni: dare all'agente un'utenza tecnica con accesso ampio, &ldquo;per non doverci pensare ogni volta che serve un nuovo dato&rdquo;. Il problema è che quell'ampiezza di accesso diventa disponibile anche a chiunque riesca a manipolare l'agente, non solo a chi lo usa in modo legittimo. Più ampio è il raggio d'azione concesso, più ampio è il danno che un singolo contenuto malevolo può innescare.</p>
 
 <h2>Dati che escono senza un testimone</h2>
-<p>L'esfiltrazione tramite agente raramente assomiglia a un attacco informatico classico. PiÃ¹ spesso somiglia a un agente che, eseguendo istruzioni che crede legittime, include dati riservati in un riepilogo, li incolla in un messaggio destinato all'esterno, o li scrive in un campo che altri sistemi sincronizzano altrove. Nessun allarme si attiva, perchÃ© dal punto di vista del sistema l'agente stava semplicemente facendo il suo lavoro con gli strumenti che gli erano stati dati.</p>
-<p>C'Ã¨ poi un rischio piÃ¹ sottile, e meno raccontato: la manipolazione dell'output a valle. Un agente che prepara un'analisi, una raccomandazione, una bozza di decisione, puÃ² essere indotto &mdash; da un contenuto malevolo letto lungo il percorso &mdash; a distorcere quell'output in modo plausibile, senza errori evidenti che un revisore distratto noterebbe. Se quell'output alimenta una decisione automatizzata o viene approvato senza verifica indipendente, l'effetto si propaga ben oltre l'agente stesso.</p>
+<p>L'esfiltrazione tramite agente raramente assomiglia a un attacco informatico classico. Più spesso somiglia a un agente che, eseguendo istruzioni che crede legittime, include dati riservati in un riepilogo, li incolla in un messaggio destinato all'esterno, o li scrive in un campo che altri sistemi sincronizzano altrove. Nessun allarme si attiva, perché dal punto di vista del sistema l'agente stava semplicemente facendo il suo lavoro con gli strumenti che gli erano stati dati.</p>
+<p>C'è poi un rischio più sottile, e meno raccontato: la manipolazione dell'output a valle. Un agente che prepara un'analisi, una raccomandazione, una bozza di decisione, può essere indotto &mdash; da un contenuto malevolo letto lungo il percorso &mdash; a distorcere quell'output in modo plausibile, senza errori evidenti che un revisore distratto noterebbe. Se quell'output alimenta una decisione automatizzata o viene approvato senza verifica indipendente, l'effetto si propaga ben oltre l'agente stesso.</p>
 
-<blockquote>Un agente con troppi permessi non Ã¨ piÃ¹ capace. Ãˆ solo una superficie piÃ¹ ampia per lo stesso errore.</blockquote>
+<blockquote>Un agente con troppi permessi non è più capace. È solo una superficie più ampia per lo stesso errore.</blockquote>
 
 <h2>Principi di design, non promesse di modello</h2>
-<p>Nessun modello, per quanto ben allenato, elimina da solo questi rischi: sono proprietÃ  del sistema in cui l'agente opera, non del modello isolato. Quattro principi tornano, con nomi diversi, in quasi tutte le implementazioni che li affrontano sul serio.</p>
+<p>Nessun modello, per quanto ben allenato, elimina da solo questi rischi: sono proprietà del sistema in cui l'agente opera, non del modello isolato. Quattro principi tornano, con nomi diversi, in quasi tutte le implementazioni che li affrontano sul serio.</p>
 <ul>
-  <li><strong>Permessi minimi.</strong> L'agente deve poter fare esattamente ciÃ² che il suo compito richiede, non un sottoinsieme comodo di &ldquo;tutto quello che potrebbe servire un giorno&rdquo;. Accesso in lettura dove basta leggere, scrittura solo dove Ã¨ davvero necessario, mai un'utenza tecnica con privilegi piÃ¹ ampi di quelli della persona per cui l'agente lavora.</li>
+  <li><strong>Permessi minimi.</strong> L'agente deve poter fare esattamente ciò che il suo compito richiede, non un sottoinsieme comodo di &ldquo;tutto quello che potrebbe servire un giorno&rdquo;. Accesso in lettura dove basta leggere, scrittura solo dove è davvero necessario, mai un'utenza tecnica con privilegi più ampi di quelli della persona per cui l'agente lavora.</li>
   <li><strong>Sandboxing.</strong> L'esecuzione degli strumenti va isolata dai sistemi di produzione critici: un ambiente separato, con accesso filtrato, in cui un comportamento inatteso resta contenuto invece di propagarsi.</li>
   <li><strong>Approvazione umana sulle azioni irreversibili.</strong> Inviare un messaggio, cancellare un record, muovere fondi: qualsiasi azione difficile da annullare dovrebbe passare da un punto di conferma umana, non dalla sola iniziativa dell'agente, indipendentemente da quanto l'agente sia stato convincente nel motivarla.</li>
   <li><strong>Audit trail completo.</strong> Ogni chiamata a uno strumento, ogni contenuto letto, ogni decisione presa deve restare tracciata e consultabile. Senza un log, un incidente non si scopre: si subisce, e si scopre troppo tardi, se va bene.</li>
 </ul>
-<p>Vale anche la pena trattare, per principio, ogni contenuto che l'agente recupera da fuori &mdash; email, pagine web, documenti esterni &mdash; come dato da valutare con sospetto, non come istruzione da eseguire. Ãˆ una distinzione che nei sistemi tradizionali viene data per scontata, e che negli agenti va invece progettata esplicitamente, perchÃ© il modello da solo non la fa.</p>
+<p>Vale anche la pena trattare, per principio, ogni contenuto che l'agente recupera da fuori &mdash; email, pagine web, documenti esterni &mdash; come dato da valutare con sospetto, non come istruzione da eseguire. È una distinzione che nei sistemi tradizionali viene data per scontata, e che negli agenti va invece progettata esplicitamente, perché il modello da solo non la fa.</p>
 
-<h2>La sicurezza come segno di maturitÃ , non come freno</h2>
-<p>Molte organizzazioni trattano ancora questi temi come un ostacolo alla velocitÃ  con cui vogliono portare gli agenti in produzione. Ãˆ una lettura che si rivela sbagliata quasi sempre al primo incidente serio. Le organizzazioni che stanno ottenendo risultati duraturi con gli agenti sono quelle che hanno trattato permessi minimi, sandboxing, approvazione umana e audit trail come parte del disegno fin dal primo giorno, non come una lista di controlli da aggiungere dopo che qualcosa Ã¨ giÃ  andato storto. La differenza, con gli agenti, non si misura in quanto sono capaci. Si misura in quanto Ã¨ stato pensato, prima, il modo in cui possono sbagliare.</p>
+<h2>La sicurezza come segno di maturità, non come freno</h2>
+<p>Molte organizzazioni trattano ancora questi temi come un ostacolo alla velocità con cui vogliono portare gli agenti in produzione. È una lettura che si rivela sbagliata quasi sempre al primo incidente serio. Le organizzazioni che stanno ottenendo risultati duraturi con gli agenti sono quelle che hanno trattato permessi minimi, sandboxing, approvazione umana e audit trail come parte del disegno fin dal primo giorno, non come una lista di controlli da aggiungere dopo che qualcosa è già andato storto. La differenza, con gli agenti, non si misura in quanto sono capaci. Si misura in quanto è stato pensato, prima, il modo in cui possono sbagliare.</p>
 <!--EDIT:BODY:END-->
         </div>
 
@@ -216,7 +216,7 @@
           <span class="tag">AI</span><span class="tag">Sicurezza</span><span class="tag">Agenti</span><span class="tag">Governance</span>
         </div>
 
-        <p class="article-copyright reveal">Â© <span data-year>2026</span> Nicola Grillo. Contenuto originale â€” tutti i diritti riservati. Riproduzione, anche parziale, non consentita senza autorizzazione scritta.</p>
+        <p class="article-copyright reveal">© <span data-year>2026</span> Nicola Grillo. Contenuto originale — tutti i diritti riservati. Riproduzione, anche parziale, non consentita senza autorizzazione scritta.</p>
       </div>
     </div>
 
@@ -225,11 +225,11 @@
         <p class="eyebrow reveal">Continua a leggere</p>
         <div class="related-grid reveal">
           <a class="related-card" href="../agente-ai-responsabilita-produzione/">
-            <span class="related-card-cat">AI Â· Governance</span>
-            <h3>Un agente AI in produzione Ã¨ una risorsa. E deve avere un responsabile</h3>
+            <span class="related-card-cat">AI · Governance</span>
+            <h3>Un agente AI in produzione è una risorsa. E deve avere un responsabile</h3>
           </a>
           <a class="related-card" href="../prima-degli-agenti-le-basi/">
-            <span class="related-card-cat">AI Â· Strategia</span>
+            <span class="related-card-cat">AI · Strategia</span>
             <h3>Prima degli agenti, le basi</h3>
           </a>
         </div>
@@ -267,7 +267,7 @@
 
 <footer class="footer">
   <div class="container footer-inner">
-    <p>Â© <span data-year>2026</span> Nicola Grillo Â· Rho (MI), Italia Â· Live dal 26 ottobre 2026</p>
+    <p>© <span data-year>2026</span> Nicola Grillo · Rho (MI), Italia · Live dal 26 ottobre 2026</p>
     <a href="#top" class="to-top" aria-label="Torna in cima">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
@@ -275,7 +275,7 @@
 </footer>
 
 <div class="cookie-banner" id="cookieBanner" hidden="">
-  <p>Questo sito usa Google Analytics per capire come viene usato (dati aggregati, nessuna pubblicitÃ ). Attivo solo se accetti; puoi cambiare idea in qualsiasi momento cancellando i cookie del browser.</p>
+  <p>Questo sito usa Google Analytics per capire come viene usato (dati aggregati, nessuna pubblicità). Attivo solo se accetti; puoi cambiare idea in qualsiasi momento cancellando i cookie del browser.</p>
   <div class="cookie-banner-actions">
     <button type="button" id="cookieDecline" class="btn btn-ghost">Rifiuta</button>
     <button type="button" id="cookieAccept" class="btn btn-primary">Accetta</button>

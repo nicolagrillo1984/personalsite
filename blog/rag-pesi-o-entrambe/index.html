@@ -1,10 +1,10 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RAG, conoscenza nei pesi, o entrambe: come un modello sa quello che sa â€” Blog di Nicola Grillo</title>
-<meta name="description" content="Conoscenza parametrica appresa nei pesi durante il training o recupero esterno a runtime: due modi diversi con cui un modello linguistico 'sa' qualcosa, con compromessi diversi su aggiornamento, costo, latenza e tracciabilitÃ  delle fonti.">
+<title>RAG, conoscenza nei pesi, o entrambe: come un modello sa quello che sa — Blog di Nicola Grillo</title>
+<meta name="description" content="Conoscenza parametrica appresa nei pesi durante il training o recupero esterno a runtime: due modi diversi con cui un modello linguistico 'sa' qualcosa, con compromessi diversi su aggiornamento, costo, latenza e tracciabilità delle fonti.">
 <meta name="author" content="Nicola Grillo">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nicolagrillo1984.github.io/personalsite/blog/rag-pesi-o-entrambe/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nicola Grillo">
 <meta property="og:title" content="RAG, conoscenza nei pesi, o entrambe: come un modello sa quello che sa">
-<meta property="og:description" content="Conoscenza congelata nei pesi o recupero aggiornabile a runtime: le architetture mature non scelgono l'una o l'altra, instradano la domanda verso il meccanismo piÃ¹ adatto a quel tipo di domanda.">
+<meta property="og:description" content="Conoscenza congelata nei pesi o recupero aggiornabile a runtime: le architetture mature non scelgono l'una o l'altra, instradano la domanda verso il meccanismo più adatto a quel tipo di domanda.">
 <meta property="og:url" content="https://nicolagrillo1984.github.io/personalsite/blog/rag-pesi-o-entrambe/">
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#121214">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../../site.webmanifest">
-<link rel="alternate" type="application/rss+xml" title="Nicola Grillo â€” Blog" href="https://nicolagrillo1984.github.io/personalsite/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Nicola Grillo — Blog" href="https://nicolagrillo1984.github.io/personalsite/feed.xml">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +41,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "RAG, conoscenza nei pesi, o entrambe: come un modello sa quello che sa",
-  "description": "Conoscenza congelata nei pesi o recupero aggiornabile a runtime: le architetture mature non scelgono l'una o l'altra, instradano la domanda verso il meccanismo piÃ¹ adatto a quel tipo di domanda.",
+  "description": "Conoscenza congelata nei pesi o recupero aggiornabile a runtime: le architetture mature non scelgono l'una o l'altra, instradano la domanda verso il meccanismo più adatto a quel tipo di domanda.",
   "author": { "@type": "Person", "name": "Nicola Grillo", "url": "https://nicolagrillo1984.github.io/personalsite/" },
   "datePublished": "2026-11-19",
   "dateModified": "2026-11-19",
@@ -180,32 +180,32 @@
       <div class="article-body">
         <div class="article-prose reveal">
           <!--EDIT:BODY:START-->
-<p>Chiedere a un modello linguistico la capitale di un paese e chiedergli di riassumere un documento caricato cinque minuti fa sono, dal punto di vista di come il modello risponde, due operazioni profondamente diverse. Nel primo caso, la risposta viene da qualcosa che il modello ha giÃ  incorporato nei suoi parametri durante l'addestramento. Nel secondo, nella maggior parte dei sistemi oggi in uso, il modello non &ldquo;sa&rdquo; nulla del documento finchÃ© qualcuno non glielo porge come contesto nel momento della richiesta. Sono due modi diversi di sapere qualcosa, e capire quando conviene l'uno o l'altro conta piÃ¹ di quanto sembri.</p>
+<p>Chiedere a un modello linguistico la capitale di un paese e chiedergli di riassumere un documento caricato cinque minuti fa sono, dal punto di vista di come il modello risponde, due operazioni profondamente diverse. Nel primo caso, la risposta viene da qualcosa che il modello ha già incorporato nei suoi parametri durante l'addestramento. Nel secondo, nella maggior parte dei sistemi oggi in uso, il modello non &ldquo;sa&rdquo; nulla del documento finché qualcuno non glielo porge come contesto nel momento della richiesta. Sono due modi diversi di sapere qualcosa, e capire quando conviene l'uno o l'altro conta più di quanto sembri.</p>
 
 <h2>La conoscenza nei pesi: comoda, ma congelata</h2>
-<p>La conoscenza parametrica Ã¨ quella che un modello acquisisce durante il training, distribuita nei suoi miliardi di parametri in un modo che nessuno, nemmeno chi ha costruito il modello, riesce a localizzare con precisione. Ãˆ comoda perchÃ© non richiede nulla in piÃ¹ al momento della risposta: nessuna ricerca, nessun documento da recuperare, solo un calcolo diretto che restituisce una risposta in tempi minimi.</p>
-<p>Ha perÃ² due limiti strutturali. Il primo Ã¨ la data di cutoff: tutto ciÃ² che Ã¨ successo dopo la chiusura del training, il modello semplicemente non lo sa, e aggiornarlo richiede un nuovo addestramento, non una modifica puntuale. Il secondo, meno discusso ma altrettanto rilevante, Ã¨ la tracciabilitÃ : quando un modello risponde usando solo conoscenza parametrica, non c'Ã¨ modo di indicare con certezza da dove viene quell'informazione, nÃ© di distinguere con sicurezza un fatto appreso correttamente da un'allucinazione plausibile. Il modello non cita le fonti, perchÃ© semplicemente non ne ha una da citare: ha solo pesi.</p>
+<p>La conoscenza parametrica è quella che un modello acquisisce durante il training, distribuita nei suoi miliardi di parametri in un modo che nessuno, nemmeno chi ha costruito il modello, riesce a localizzare con precisione. È comoda perché non richiede nulla in più al momento della risposta: nessuna ricerca, nessun documento da recuperare, solo un calcolo diretto che restituisce una risposta in tempi minimi.</p>
+<p>Ha però due limiti strutturali. Il primo è la data di cutoff: tutto ciò che è successo dopo la chiusura del training, il modello semplicemente non lo sa, e aggiornarlo richiede un nuovo addestramento, non una modifica puntuale. Il secondo, meno discusso ma altrettanto rilevante, è la tracciabilità: quando un modello risponde usando solo conoscenza parametrica, non c'è modo di indicare con certezza da dove viene quell'informazione, né di distinguere con sicurezza un fatto appreso correttamente da un'allucinazione plausibile. Il modello non cita le fonti, perché semplicemente non ne ha una da citare: ha solo pesi.</p>
 
 <h2>Il RAG: aggiornabile e tracciabile, ma non gratis</h2>
-<p>La Retrieval-Augmented Generation &mdash; proposta nel 2020 da Lewis e colleghi in un lavoro che Ã¨ diventato uno dei riferimenti piÃ¹ citati del campo &mdash; nasce esattamente per affrontare questi limiti. L'idea, fin dal paper originale, non era di sostituire la conoscenza del modello con il solo recupero di documenti, ma di combinare una memoria parametrica con una memoria non parametrica, recuperata al volo da una fonte esterna indicizzata.</p>
-<p>Il vantaggio Ã¨ evidente: la fonte esterna si puÃ² aggiornare senza toccare il modello, ogni risposta puÃ² essere ancorata a un documento specifico e verificabile, e la tracciabilitÃ  &mdash; sapere da dove viene un'affermazione &mdash; diventa possibile in un modo che la pura conoscenza parametrica non permette. Il costo, altrettanto evidente, Ã¨ la latenza: ogni richiesta che passa dal recupero aggiunge un passaggio in piÃ¹ rispetto a una risposta generata direttamente dai pesi, e la qualitÃ  della risposta finale dipende quanto, se non piÃ¹, dalla qualitÃ  di ciÃ² che viene recuperato rispetto alla qualitÃ  del modello che poi lo elabora. Un sistema RAG con un motore di recupero mediocre produce risposte mediocri, anche con il miglior modello linguistico disponibile.</p>
+<p>La Retrieval-Augmented Generation &mdash; proposta nel 2020 da Lewis e colleghi in un lavoro che è diventato uno dei riferimenti più citati del campo &mdash; nasce esattamente per affrontare questi limiti. L'idea, fin dal paper originale, non era di sostituire la conoscenza del modello con il solo recupero di documenti, ma di combinare una memoria parametrica con una memoria non parametrica, recuperata al volo da una fonte esterna indicizzata.</p>
+<p>Il vantaggio è evidente: la fonte esterna si può aggiornare senza toccare il modello, ogni risposta può essere ancorata a un documento specifico e verificabile, e la tracciabilità &mdash; sapere da dove viene un'affermazione &mdash; diventa possibile in un modo che la pura conoscenza parametrica non permette. Il costo, altrettanto evidente, è la latenza: ogni richiesta che passa dal recupero aggiunge un passaggio in più rispetto a una risposta generata direttamente dai pesi, e la qualità della risposta finale dipende quanto, se non più, dalla qualità di ciò che viene recuperato rispetto alla qualità del modello che poi lo elabora. Un sistema RAG con un motore di recupero mediocre produce risposte mediocri, anche con il miglior modello linguistico disponibile.</p>
 
-<h2>PerchÃ© &ldquo;solo RAG&rdquo; o &ldquo;solo pesi&rdquo; sono entrambe semplificazioni</h2>
-<p>Le rassegne piÃ¹ recenti sul tema, incluse quelle pubblicate nel 2025, insistono su un punto che il dibattito pubblico tende a perdere: il RAG, concettualmente, Ã¨ sempre stato un'architettura ibrida, non un'alternativa pura alla conoscenza parametrica. Anche nel sistema che recupera documenti al volo, il modello usa comunque la sua conoscenza interna per interpretare, collegare e articolare quello che ha recuperato. Non esiste, nella pratica, un sistema che risponde solo con recupero puro senza nessun contributo della conoscenza appresa nei pesi.</p>
-<p>Per questo le architetture piÃ¹ mature che si vedono nel 2026 non trattano la domanda come una scelta binaria tra &ldquo;mettere tutto nei pesi&rdquo; o &ldquo;recuperare sempre tutto da fuori&rdquo;. Tendono invece verso sistemi ibridi espliciti, in cui la combinazione tra le due fonti di conoscenza Ã¨ un elemento di design, non un effetto collaterale implicito dell'architettura del modello.</p>
+<h2>Perché &ldquo;solo RAG&rdquo; o &ldquo;solo pesi&rdquo; sono entrambe semplificazioni</h2>
+<p>Le rassegne più recenti sul tema, incluse quelle pubblicate nel 2025, insistono su un punto che il dibattito pubblico tende a perdere: il RAG, concettualmente, è sempre stato un'architettura ibrida, non un'alternativa pura alla conoscenza parametrica. Anche nel sistema che recupera documenti al volo, il modello usa comunque la sua conoscenza interna per interpretare, collegare e articolare quello che ha recuperato. Non esiste, nella pratica, un sistema che risponde solo con recupero puro senza nessun contributo della conoscenza appresa nei pesi.</p>
+<p>Per questo le architetture più mature che si vedono nel 2026 non trattano la domanda come una scelta binaria tra &ldquo;mettere tutto nei pesi&rdquo; o &ldquo;recuperare sempre tutto da fuori&rdquo;. Tendono invece verso sistemi ibridi espliciti, in cui la combinazione tra le due fonti di conoscenza è un elemento di design, non un effetto collaterale implicito dell'architettura del modello.</p>
 
-<blockquote>Nessun sistema risponde solo con ciÃ² che recupera. La domanda utile non Ã¨ quale dei due usare, ma quanto pesare l'uno rispetto all'altro per quella domanda specifica.</blockquote>
+<blockquote>Nessun sistema risponde solo con ciò che recupera. La domanda utile non è quale dei due usare, ma quanto pesare l'uno rispetto all'altro per quella domanda specifica.</blockquote>
 
 <h2>Una frontiera di ricerca: portare il recupero dentro i pesi</h2>
-<p>C'Ã¨ una linea di ricerca attiva, nota in letteratura come Parametric RAG, che prova a spostare parte di questo compromesso in una direzione diversa: invece di recuperare un documento e passarlo come contesto a ogni richiesta, l'idea Ã¨ di iniettare il contenuto recuperato direttamente nei parametri del modello, con aggiornamenti leggeri e mirati, al momento della richiesta stessa. Almeno uno studio su questo approccio riporta guadagni di latenza interessanti rispetto al recupero tradizionale basato su contesto.</p>
-<p>Ãˆ importante essere onesti sullo stato di questa idea: resta una linea di ricerca attiva, non una pratica di produzione consolidata. Promette di unire la velocitÃ  della conoscenza parametrica con l'aggiornabilitÃ  del recupero, ma la sua maturitÃ , la sua robustezza su scala e i suoi costi operativi reali sono ancora oggetto di studio, non un risultato acquisito su cui costruire un'architettura oggi con la stessa fiducia che si avrebbe per un sistema RAG tradizionale.</p>
+<p>C'è una linea di ricerca attiva, nota in letteratura come Parametric RAG, che prova a spostare parte di questo compromesso in una direzione diversa: invece di recuperare un documento e passarlo come contesto a ogni richiesta, l'idea è di iniettare il contenuto recuperato direttamente nei parametri del modello, con aggiornamenti leggeri e mirati, al momento della richiesta stessa. Almeno uno studio su questo approccio riporta guadagni di latenza interessanti rispetto al recupero tradizionale basato su contesto.</p>
+<p>È importante essere onesti sullo stato di questa idea: resta una linea di ricerca attiva, non una pratica di produzione consolidata. Promette di unire la velocità della conoscenza parametrica con l'aggiornabilità del recupero, ma la sua maturità, la sua robustezza su scala e i suoi costi operativi reali sono ancora oggetto di studio, non un risultato acquisito su cui costruire un'architettura oggi con la stessa fiducia che si avrebbe per un sistema RAG tradizionale.</p>
 
 <h2>Instradare la domanda verso il meccanismo giusto</h2>
-<p>Il pattern che sta emergendo con piÃ¹ chiarezza nelle architetture che provano a tenere insieme costo, latenza e accuratezza Ã¨ il routing dinamico: decidere, domanda per domanda, se affidarsi alla sola conoscenza parametrica &mdash; piÃ¹ rapida, adatta a fatti stabili e generali &mdash; o attivare il recupero esterno &mdash; piÃ¹ lento, ma necessario quando serve precisione su informazioni recenti, specifiche o verificabili.</p>
-<p>Una domanda su un concetto consolidato puÃ² essere gestita bene dal solo modello. Una domanda su un dato che cambia spesso, o su cui serve poter mostrare la fonte, richiede quasi sempre il recupero. Instradare la domanda verso il meccanismo piÃ¹ adatto, invece di applicare sempre lo stesso schema a prescindere dal tipo di richiesta, Ã¨ il tipo di scelta progettuale che distingue un sistema pensato con cura da uno costruito semplicemente scegliendo, una volta per tutte, &ldquo;facciamo RAG&rdquo; o &ldquo;ci basiamo sul modello&rdquo; e applicandolo indifferentemente a ogni caso.</p>
+<p>Il pattern che sta emergendo con più chiarezza nelle architetture che provano a tenere insieme costo, latenza e accuratezza è il routing dinamico: decidere, domanda per domanda, se affidarsi alla sola conoscenza parametrica &mdash; più rapida, adatta a fatti stabili e generali &mdash; o attivare il recupero esterno &mdash; più lento, ma necessario quando serve precisione su informazioni recenti, specifiche o verificabili.</p>
+<p>Una domanda su un concetto consolidato può essere gestita bene dal solo modello. Una domanda su un dato che cambia spesso, o su cui serve poter mostrare la fonte, richiede quasi sempre il recupero. Instradare la domanda verso il meccanismo più adatto, invece di applicare sempre lo stesso schema a prescindere dal tipo di richiesta, è il tipo di scelta progettuale che distingue un sistema pensato con cura da uno costruito semplicemente scegliendo, una volta per tutte, &ldquo;facciamo RAG&rdquo; o &ldquo;ci basiamo sul modello&rdquo; e applicandolo indifferentemente a ogni caso.</p>
 
 <h2>La domanda sbagliata e quella giusta</h2>
-<p>&ldquo;RAG o conoscenza nei pesi&rdquo; Ã¨, alla fine, una domanda mal posta. Non perchÃ© la risposta sia sempre &ldquo;entrambe&rdquo; in modo vago, ma perchÃ© la scelta giusta dipende dal tipo di domanda che il sistema deve affrontare, non da una preferenza architetturale fissata in anticipo. Capire quali domande il proprio sistema riceverÃ  davvero, e progettare di conseguenza quanto e quando recuperare, resta un lavoro di analisi piÃ¹ che di scelta tecnologica &mdash; ed Ã¨ proprio questo lavoro, spesso sottovalutato, a separare un sistema che risponde bene da uno che sembra funzionare solo nelle demo.</p>
+<p>&ldquo;RAG o conoscenza nei pesi&rdquo; è, alla fine, una domanda mal posta. Non perché la risposta sia sempre &ldquo;entrambe&rdquo; in modo vago, ma perché la scelta giusta dipende dal tipo di domanda che il sistema deve affrontare, non da una preferenza architetturale fissata in anticipo. Capire quali domande il proprio sistema riceverà davvero, e progettare di conseguenza quanto e quando recuperare, resta un lavoro di analisi più che di scelta tecnologica &mdash; ed è proprio questo lavoro, spesso sottovalutato, a separare un sistema che risponde bene da uno che sembra funzionare solo nelle demo.</p>
 <!--EDIT:BODY:END-->
         </div>
 
@@ -213,7 +213,7 @@
           <span class="tag">AI</span><span class="tag">Ricerca</span><span class="tag">Modelli</span><span class="tag">Dati</span>
         </div>
 
-        <p class="article-copyright reveal">Â© <span data-year>2026</span> Nicola Grillo. Contenuto originale â€” tutti i diritti riservati. Riproduzione, anche parziale, non consentita senza autorizzazione scritta.</p>
+        <p class="article-copyright reveal">© <span data-year>2026</span> Nicola Grillo. Contenuto originale — tutti i diritti riservati. Riproduzione, anche parziale, non consentita senza autorizzazione scritta.</p>
       </div>
     </div>
 
@@ -222,11 +222,11 @@
         <p class="eyebrow reveal">Continua a leggere</p>
         <div class="related-grid reveal">
           <a class="related-card" href="../deepseek-v3-multi-token-prediction/">
-            <span class="related-card-cat">AI Â· Ricerca</span>
-            <h3>Prevedere piÃ¹ di una parola alla volta: come DeepSeek-V3 accelera l'addestramento</h3>
+            <span class="related-card-cat">AI · Ricerca</span>
+            <h3>Prevedere più di una parola alla volta: come DeepSeek-V3 accelera l'addestramento</h3>
           </a>
           <a class="related-card" href="../riemann-il-viaggio-conta-piu-del-risultato/">
-            <span class="related-card-cat">Matematica Â· Ricerca</span>
+            <span class="related-card-cat">Matematica · Ricerca</span>
             <h3>L'AI e la matematica in un percorso tracciato</h3>
           </a>
         </div>
@@ -264,7 +264,7 @@
 
 <footer class="footer">
   <div class="container footer-inner">
-    <p>Â© <span data-year>2026</span> Nicola Grillo Â· Rho (MI), Italia Â· Live dal 26 ottobre 2026</p>
+    <p>© <span data-year>2026</span> Nicola Grillo · Rho (MI), Italia · Live dal 26 ottobre 2026</p>
     <a href="#top" class="to-top" aria-label="Torna in cima">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
@@ -272,7 +272,7 @@
 </footer>
 
 <div class="cookie-banner" id="cookieBanner" hidden="">
-  <p>Questo sito usa Google Analytics per capire come viene usato (dati aggregati, nessuna pubblicitÃ ). Attivo solo se accetti; puoi cambiare idea in qualsiasi momento cancellando i cookie del browser.</p>
+  <p>Questo sito usa Google Analytics per capire come viene usato (dati aggregati, nessuna pubblicità). Attivo solo se accetti; puoi cambiare idea in qualsiasi momento cancellando i cookie del browser.</p>
   <div class="cookie-banner-actions">
     <button type="button" id="cookieDecline" class="btn btn-ghost">Rifiuta</button>
     <button type="button" id="cookieAccept" class="btn btn-primary">Accetta</button>

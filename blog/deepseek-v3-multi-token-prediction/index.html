@@ -1,18 +1,18 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Prevedere piÃ¹ di una parola alla volta: come DeepSeek-V3 accelera l'addestramento â€” Blog di Nicola Grillo</title>
-<meta name="description" content="Il Multi-Token Prediction di DeepSeek-V3: durante l'addestramento il modello impara a prevedere una catena di piÃ¹ token futuri a ogni passo, non solo il prossimo. Il report misura anche un guadagno di velocitÃ  in inferenza, ma resta un effetto secondario, non il punto della tecnica.">
+<title>Prevedere più di una parola alla volta: come DeepSeek-V3 accelera l'addestramento — Blog di Nicola Grillo</title>
+<meta name="description" content="Il Multi-Token Prediction di DeepSeek-V3: durante l'addestramento il modello impara a prevedere una catena di più token futuri a ogni passo, non solo il prossimo. Il report misura anche un guadagno di velocità in inferenza, ma resta un effetto secondario, non il punto della tecnica.">
 <meta name="author" content="Nicola Grillo">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nicolagrillo1984.github.io/personalsite/blog/deepseek-v3-multi-token-prediction/">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nicola Grillo">
-<meta property="og:title" content="Prevedere piÃ¹ di una parola alla volta: come DeepSeek-V3 accelera l'addestramento">
-<meta property="og:description" content="Il Multi-Token Prediction di DeepSeek-V3 nasce per rendere piÃ¹ efficiente l'addestramento. Il report misura anche un guadagno di velocitÃ  in inferenza via speculative decoding â€” un effetto reale, ma secondario.">
+<meta property="og:title" content="Prevedere più di una parola alla volta: come DeepSeek-V3 accelera l'addestramento">
+<meta property="og:description" content="Il Multi-Token Prediction di DeepSeek-V3 nasce per rendere più efficiente l'addestramento. Il report misura anche un guadagno di velocità in inferenza via speculative decoding — un effetto reale, ma secondario.">
 <meta property="og:url" content="https://nicolagrillo1984.github.io/personalsite/blog/deepseek-v3-multi-token-prediction/">
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#121214">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../../site.webmanifest">
-<link rel="alternate" type="application/rss+xml" title="Nicola Grillo â€” Blog" href="https://nicolagrillo1984.github.io/personalsite/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Nicola Grillo — Blog" href="https://nicolagrillo1984.github.io/personalsite/feed.xml">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,8 +40,8 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Prevedere piÃ¹ di una parola alla volta: come DeepSeek-V3 accelera l'addestramento",
-  "description": "Il Multi-Token Prediction di DeepSeek-V3 nasce per rendere piÃ¹ efficiente l'addestramento. Il report misura anche un guadagno di velocitÃ  in inferenza via speculative decoding â€” un effetto reale, ma secondario.",
+  "headline": "Prevedere più di una parola alla volta: come DeepSeek-V3 accelera l'addestramento",
+  "description": "Il Multi-Token Prediction di DeepSeek-V3 nasce per rendere più efficiente l'addestramento. Il report misura anche un guadagno di velocità in inferenza via speculative decoding — un effetto reale, ma secondario.",
   "author": { "@type": "Person", "name": "Nicola Grillo", "url": "https://nicolagrillo1984.github.io/personalsite/" },
   "datePublished": "2026-08-03",
   "dateModified": "2026-08-03",
@@ -99,7 +99,7 @@
           Tutti gli articoli
         </a>
         <p class="eyebrow reveal">Intelligenza Artificiale</p>
-        <h1 class="reveal"><!--EDIT:TITLE:START-->Prevedere piÃ¹ di una parola alla volta: come DeepSeek-V3 accelera l'addestramento<!--EDIT:TITLE:END--></h1>
+        <h1 class="reveal"><!--EDIT:TITLE:START-->Prevedere più di una parola alla volta: come DeepSeek-V3 accelera l'addestramento<!--EDIT:TITLE:END--></h1>
         <div class="article-meta reveal">
           <span>Nicola Grillo</span>
           <span>3 agosto 2026</span>
@@ -177,30 +177,30 @@
       <div class="article-body">
         <div class="article-prose reveal">
           <!--EDIT:BODY:START-->
-<p>I modelli linguistici, nella loro versione piÃ¹ diffusa, imparano in un modo sorprendentemente limitato: a ogni passo di addestramento, guardano una sequenza di testo e provano a indovinare un solo token, quello immediatamente successivo. Ãˆ il paradigma del next-token prediction, ed Ã¨ il motore dietro quasi tutti i grandi modelli pubblicati finora. Funziona, ma lascia sul tavolo qualcosa: ogni passo produce informazione su un solo passo futuro, non su quello che succede un po' piÃ¹ in lÃ  nella frase.</p>
+<p>I modelli linguistici, nella loro versione più diffusa, imparano in un modo sorprendentemente limitato: a ogni passo di addestramento, guardano una sequenza di testo e provano a indovinare un solo token, quello immediatamente successivo. È il paradigma del next-token prediction, ed è il motore dietro quasi tutti i grandi modelli pubblicati finora. Funziona, ma lascia sul tavolo qualcosa: ogni passo produce informazione su un solo passo futuro, non su quello che succede un po' più in là nella frase.</p>
 
 <h2>Un'idea semplice da descrivere, meno semplice da realizzare</h2>
-<p>Il report tecnico di DeepSeek-V3 descrive un'estensione di questo schema chiamata Multi-Token Prediction, o MTP. L'idea di fondo si puÃ² riassumere in una frase: invece di prevedere solo il token successivo, il modello viene addestrato a prevedere una catena di piÃ¹ token futuri contemporaneamente, organizzata in diverse &ldquo;profonditÃ &rdquo; di previsione.</p>
-<p>In pratica, oltre al modulo principale che predice il token immediatamente successivo, DeepSeek-V3 aggiunge moduli sequenziali aggiuntivi, ciascuno responsabile di prevedere un token un po' piÃ¹ lontano nella catena causale &mdash; il secondo token dopo quello corrente, poi il terzo, e cosÃ¬ via. Questi moduli non sono indipendenti: condividono il layer di embedding e l'output head con il modello principale, e si susseguono in una catena in cui ciascuna profonditÃ  si appoggia sulla rappresentazione prodotta da quella precedente. Ãˆ una struttura pensata per restare leggera, non per raddoppiare il costo del modello.</p>
+<p>Il report tecnico di DeepSeek-V3 descrive un'estensione di questo schema chiamata Multi-Token Prediction, o MTP. L'idea di fondo si può riassumere in una frase: invece di prevedere solo il token successivo, il modello viene addestrato a prevedere una catena di più token futuri contemporaneamente, organizzata in diverse &ldquo;profondità&rdquo; di previsione.</p>
+<p>In pratica, oltre al modulo principale che predice il token immediatamente successivo, DeepSeek-V3 aggiunge moduli sequenziali aggiuntivi, ciascuno responsabile di prevedere un token un po' più lontano nella catena causale &mdash; il secondo token dopo quello corrente, poi il terzo, e così via. Questi moduli non sono indipendenti: condividono il layer di embedding e l'output head con il modello principale, e si susseguono in una catena in cui ciascuna profondità si appoggia sulla rappresentazione prodotta da quella precedente. È una struttura pensata per restare leggera, non per raddoppiare il costo del modello.</p>
 
-<h2>PerchÃ© infittire il segnale conta</h2>
-<p>Il beneficio documentato di questo meccanismo riguarda soprattutto l'addestramento, non la generazione finale di testo. Quando il modello deve rendere conto non solo del token immediatamente successivo ma di una piccola sequenza di token futuri, il segnale che riceve a ogni passo diventa piÃ¹ denso: per ogni posizione nel testo, ci sono piÃ¹ gradienti informativi che spingono le rappresentazioni interne a incorporare struttura su un orizzonte piÃ¹ lungo, non solo sul passo immediatamente successivo.</p>
-<p>Questo si traduce, secondo quanto riportato, in una migliore efficienza nell'uso dei dati di addestramento: lo stesso corpus di testo produce un segnale di apprendimento piÃ¹ ricco rispetto al solo next-token prediction. Anche la documentazione di NVIDIA Megatron-Core, che implementa questa tecnica tra i moduli disponibili per l'addestramento di modelli su larga scala, la descrive negli stessi termini: una tecnica che punta primariamente a rendere piÃ¹ efficiente il processo di training.</p>
+<h2>Perché infittire il segnale conta</h2>
+<p>Il beneficio documentato di questo meccanismo riguarda soprattutto l'addestramento, non la generazione finale di testo. Quando il modello deve rendere conto non solo del token immediatamente successivo ma di una piccola sequenza di token futuri, il segnale che riceve a ogni passo diventa più denso: per ogni posizione nel testo, ci sono più gradienti informativi che spingono le rappresentazioni interne a incorporare struttura su un orizzonte più lungo, non solo sul passo immediatamente successivo.</p>
+<p>Questo si traduce, secondo quanto riportato, in una migliore efficienza nell'uso dei dati di addestramento: lo stesso corpus di testo produce un segnale di apprendimento più ricco rispetto al solo next-token prediction. Anche la documentazione di NVIDIA Megatron-Core, che implementa questa tecnica tra i moduli disponibili per l'addestramento di modelli su larga scala, la descrive negli stessi termini: una tecnica che punta primariamente a rendere più efficiente il processo di training.</p>
 
 <h2>Un effetto secondario, non il punto della tecnica</h2>
-<p>Vale la pena essere precisi su un punto che si presta facilmente a un fraintendimento, in entrambe le direzioni. Il fatto che il modello, durante l'addestramento, impari a prevedere piÃ¹ token in una catena Ã¨, nella sostanza, lo stesso principio dietro le tecniche di speculative decoding usate per accelerare la generazione di testo in fase di inferenza &mdash; dove piÃ¹ token proposti in anticipo vengono verificati in blocco, risparmiando passaggi.</p>
-<p>E qui il report tecnico di DeepSeek-V3 Ã¨ piÃ¹ generoso di quanto una lettura superficiale lascerebbe credere: descrive esplicitamente un riutilizzo dei moduli di MTP &mdash; lo chiama proprio cosÃ¬, un repurposing &mdash; per la generazione speculativa in fase di inferenza, e misura un guadagno concreto: un aumento di circa 1,8 volte nei token prodotti al secondo, con un tasso di accettazione dell'85-90% sulla previsione del secondo token, riportato nelle sezioni del documento dedicate all'inferenza. Non Ã¨ un effetto collaterale ipotizzato da terzi: Ã¨ un risultato misurato nel report originale, tanto quanto il beneficio sui dati di addestramento.</p>
-<p>Quello che resta vero, perÃ², Ã¨ la gerarchia tra i due risultati. Il report presenta e discute l'efficienza di addestramento come il contributo centrale di MTP; il guadagno di velocitÃ  in inferenza vi compare come un riutilizzo intelligente della stessa struttura, non come lo scopo per cui la tecnica Ã¨ stata progettata. Sono entrambi reali. Non hanno lo stesso peso nel racconto che il paper fa di sÃ© stesso.</p>
+<p>Vale la pena essere precisi su un punto che si presta facilmente a un fraintendimento, in entrambe le direzioni. Il fatto che il modello, durante l'addestramento, impari a prevedere più token in una catena è, nella sostanza, lo stesso principio dietro le tecniche di speculative decoding usate per accelerare la generazione di testo in fase di inferenza &mdash; dove più token proposti in anticipo vengono verificati in blocco, risparmiando passaggi.</p>
+<p>E qui il report tecnico di DeepSeek-V3 è più generoso di quanto una lettura superficiale lascerebbe credere: descrive esplicitamente un riutilizzo dei moduli di MTP &mdash; lo chiama proprio così, un repurposing &mdash; per la generazione speculativa in fase di inferenza, e misura un guadagno concreto: un aumento di circa 1,8 volte nei token prodotti al secondo, con un tasso di accettazione dell'85-90% sulla previsione del secondo token, riportato nelle sezioni del documento dedicate all'inferenza. Non è un effetto collaterale ipotizzato da terzi: è un risultato misurato nel report originale, tanto quanto il beneficio sui dati di addestramento.</p>
+<p>Quello che resta vero, però, è la gerarchia tra i due risultati. Il report presenta e discute l'efficienza di addestramento come il contributo centrale di MTP; il guadagno di velocità in inferenza vi compare come un riutilizzo intelligente della stessa struttura, non come lo scopo per cui la tecnica è stata progettata. Sono entrambi reali. Non hanno lo stesso peso nel racconto che il paper fa di sé stesso.</p>
 
-<blockquote>MTP non nasce per rendere il modello piÃ¹ veloce a rispondere. Nasce per renderlo piÃ¹ efficiente a imparare &mdash; anche se, riciclati in inferenza, gli stessi moduli si sono rivelati utili anche per quello.</blockquote>
+<blockquote>MTP non nasce per rendere il modello più veloce a rispondere. Nasce per renderlo più efficiente a imparare &mdash; anche se, riciclati in inferenza, gli stessi moduli si sono rivelati utili anche per quello.</blockquote>
 
 <h2>Un dettaglio che conta quando si parla di scala</h2>
-<p>C'Ã¨ un motivo pratico, oltre a quello teorico, per cui un'azienda che addestra modelli di grandi dimensioni presta attenzione a tecniche come questa. Ogni punto percentuale di efficienza guadagnato nell'uso dei dati di addestramento si traduce, su cluster che restano occupati per settimane o mesi, in un risparmio di calcolo che si misura in energia, tempo macchina e, in ultima analisi, costo. Non Ã¨ un dettaglio da addetti ai lavori: Ã¨ parte del motivo per cui, nel 2026, la discussione sui modelli linguistici si Ã¨ spostata sempre piÃ¹ spesso dal &ldquo;quanto Ã¨ grande il modello&rdquo; al &ldquo;quanto efficientemente viene addestrato&rdquo;, con tecniche come MTP che trovano spazio proprio in quella seconda domanda.</p>
-<p>Va anche detto che condividere l'embedding e l'output head tra il modulo principale e i moduli aggiuntivi di previsione non Ã¨ un dettaglio implementativo marginale: Ã¨ ciÃ² che permette alla tecnica di restare relativamente economica in termini di parametri aggiuntivi, invece di richiedere, di fatto, piÃ¹ modelli indipendenti addestrati in parallelo.</p>
+<p>C'è un motivo pratico, oltre a quello teorico, per cui un'azienda che addestra modelli di grandi dimensioni presta attenzione a tecniche come questa. Ogni punto percentuale di efficienza guadagnato nell'uso dei dati di addestramento si traduce, su cluster che restano occupati per settimane o mesi, in un risparmio di calcolo che si misura in energia, tempo macchina e, in ultima analisi, costo. Non è un dettaglio da addetti ai lavori: è parte del motivo per cui, nel 2026, la discussione sui modelli linguistici si è spostata sempre più spesso dal &ldquo;quanto è grande il modello&rdquo; al &ldquo;quanto efficientemente viene addestrato&rdquo;, con tecniche come MTP che trovano spazio proprio in quella seconda domanda.</p>
+<p>Va anche detto che condividere l'embedding e l'output head tra il modulo principale e i moduli aggiuntivi di previsione non è un dettaglio implementativo marginale: è ciò che permette alla tecnica di restare relativamente economica in termini di parametri aggiuntivi, invece di richiedere, di fatto, più modelli indipendenti addestrati in parallelo.</p>
 
-<h2>Cosa resta interessante, al di lÃ  dei dettagli tecnici</h2>
-<p>Quello che rende MTP un caso degno di nota, al di lÃ  dei dettagli implementativi, Ã¨ l'idea di fondo: molte delle tecniche che stanno spingendo avanti i modelli linguistici in questa fase non riguardano architetture radicalmente nuove, ma modi piÃ¹ intelligenti di estrarre segnale dagli stessi dati e dalla stessa struttura di base. Infittire il segnale di apprendimento, condividere componenti tra moduli diversi, far lavorare insieme piÃ¹ obiettivi di previsione nello stesso passo di addestramento: sono mosse incrementali, ciascuna piccola, che messe insieme spiegano buona parte del progresso osservato negli ultimi anni.</p>
-<p>Distinguere il contributo centrale di una tecnica dai suoi effetti secondari &mdash; per quanto reali, misurati e documentati nello stesso report &mdash; non Ã¨ un dettaglio da specialisti. Ãˆ esattamente il tipo di lettura accurata che separa un report tecnico letto con attenzione da un titolo acchiappaclic che trasforma un riutilizzo ben descritto, ma collaterale, nel punto centrale della scoperta.</p>
+<h2>Cosa resta interessante, al di là dei dettagli tecnici</h2>
+<p>Quello che rende MTP un caso degno di nota, al di là dei dettagli implementativi, è l'idea di fondo: molte delle tecniche che stanno spingendo avanti i modelli linguistici in questa fase non riguardano architetture radicalmente nuove, ma modi più intelligenti di estrarre segnale dagli stessi dati e dalla stessa struttura di base. Infittire il segnale di apprendimento, condividere componenti tra moduli diversi, far lavorare insieme più obiettivi di previsione nello stesso passo di addestramento: sono mosse incrementali, ciascuna piccola, che messe insieme spiegano buona parte del progresso osservato negli ultimi anni.</p>
+<p>Distinguere il contributo centrale di una tecnica dai suoi effetti secondari &mdash; per quanto reali, misurati e documentati nello stesso report &mdash; non è un dettaglio da specialisti. È esattamente il tipo di lettura accurata che separa un report tecnico letto con attenzione da un titolo acchiappaclic che trasforma un riutilizzo ben descritto, ma collaterale, nel punto centrale della scoperta.</p>
 <!--EDIT:BODY:END-->
         </div>
 
@@ -208,7 +208,7 @@
           <span class="tag">AI</span><span class="tag">Ricerca</span><span class="tag">Modelli</span><span class="tag">Training</span>
         </div>
 
-        <p class="article-copyright reveal">Â© <span data-year>2026</span> Nicola Grillo. Contenuto originale â€” tutti i diritti riservati. Riproduzione, anche parziale, non consentita senza autorizzazione scritta.</p>
+        <p class="article-copyright reveal">© <span data-year>2026</span> Nicola Grillo. Contenuto originale — tutti i diritti riservati. Riproduzione, anche parziale, non consentita senza autorizzazione scritta.</p>
       </div>
     </div>
 
@@ -217,11 +217,11 @@
         <p class="eyebrow reveal">Continua a leggere</p>
         <div class="related-grid reveal">
           <a class="related-card" href="../riemann-il-viaggio-conta-piu-del-risultato/">
-            <span class="related-card-cat">Matematica Â· Ricerca</span>
+            <span class="related-card-cat">Matematica · Ricerca</span>
             <h3>L'AI e la matematica in un percorso tracciato</h3>
           </a>
           <a class="related-card" href="../rag-pesi-o-entrambe/">
-            <span class="related-card-cat">AI Â· Ricerca</span>
+            <span class="related-card-cat">AI · Ricerca</span>
             <h3>RAG, conoscenza nei pesi, o entrambe: come un modello sa quello che sa</h3>
           </a>
         </div>
@@ -259,7 +259,7 @@
 
 <footer class="footer">
   <div class="container footer-inner">
-    <p>Â© <span data-year>2026</span> Nicola Grillo Â· Rho (MI), Italia Â· Live dal 26 ottobre 2026</p>
+    <p>© <span data-year>2026</span> Nicola Grillo · Rho (MI), Italia · Live dal 26 ottobre 2026</p>
     <a href="#top" class="to-top" aria-label="Torna in cima">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
@@ -267,7 +267,7 @@
 </footer>
 
 <div class="cookie-banner" id="cookieBanner" hidden="">
-  <p>Questo sito usa Google Analytics per capire come viene usato (dati aggregati, nessuna pubblicitÃ ). Attivo solo se accetti; puoi cambiare idea in qualsiasi momento cancellando i cookie del browser.</p>
+  <p>Questo sito usa Google Analytics per capire come viene usato (dati aggregati, nessuna pubblicità). Attivo solo se accetti; puoi cambiare idea in qualsiasi momento cancellando i cookie del browser.</p>
   <div class="cookie-banner-actions">
     <button type="button" id="cookieDecline" class="btn btn-ghost">Rifiuta</button>
     <button type="button" id="cookieAccept" class="btn btn-primary">Accetta</button>

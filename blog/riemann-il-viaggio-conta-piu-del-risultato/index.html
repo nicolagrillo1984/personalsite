@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'AI e la matematica in un percorso tracciato — Blog di Nicola Grillo</title>
+<meta name="description" content="Una dimostrazione dell'Ipotesi di Riemann costruita con l'AI e verificata in Lean: una riflessione personale su cosa si perde quando il viaggio verso un risultato lo percorre una macchina, e su cosa dovremo imparare a guardare.">
+<meta name="author" content="Nicola Grillo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nicolagrillo1984.github.io/personalsite/blog/riemann-il-viaggio-conta-piu-del-risultato/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nicola Grillo">
+<meta property="og:title" content="L'AI e la matematica in un percorso tracciato">
+<meta property="og:description" content="Da giovane ero affascinato dall'Ipotesi di Riemann. Scoprire che è stata dimostrata con l'aiuto dell'AI mi lascia tra tristezza e curiosità — e con una domanda su cosa dovremo imparare a fare da qui in avanti.">
+<meta property="og:url" content="https://nicolagrillo1984.github.io/personalsite/blog/riemann-il-viaggio-conta-piu-del-risultato/">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#121214">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Nicola Grillo — Blog" href="https://nicolagrillo1984.github.io/personalsite/feed.xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css?v=13">
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { 'analytics_storage': 'denied' });
+  gtag('js', new Date());
+  gtag('config', 'G-EZW7PYTDT3');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EZW7PYTDT3"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "L'AI e la matematica in un percorso tracciato",
+  "description": "Una dimostrazione dell'Ipotesi di Riemann costruita con l'AI e verificata in Lean: una riflessione personale su cosa si perde quando il viaggio verso un risultato lo percorre una macchina, e su cosa dovremo imparare a guardare.",
+  "author": { "@type": "Person", "name": "Nicola Grillo", "url": "https://nicolagrillo1984.github.io/personalsite/" },
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "copyrightHolder": { "@type": "Person", "name": "Nicola Grillo" },
+  "copyrightYear": 2026,
+  "mainEntityOfPage": "https://nicolagrillo1984.github.io/personalsite/blog/riemann-il-viaggio-conta-piu-del-risultato/"
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Vai al contenuto</a>
+
+<div class="starfield" aria-hidden="true">
+  <div class="starfield-layer is-far"></div>
+  <div class="starfield-layer is-near"></div>
+</div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="../../" class="logo"><span class="logo-mark">NG</span> Nicola Grillo</a>
+    <nav class="nav-links" aria-label="Navigazione principale">
+      <a href="../../#chi-sono">Chi sono</a>
+      <a href="../../#progetti">Progetti</a>
+      <a href="../" class="is-active">Blog</a>
+      <a href="../../#contatti">Contatti</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" aria-label="Seleziona lingua">
+        <a href="../" class="is-current" aria-current="page">IT</a>
+        <a href="../../">EN</a>
+      </div>
+      <button class="nav-toggle" aria-label="Apri menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-backdrop"></div>
+<nav class="mobile-panel" aria-label="Menu mobile">
+  <a href="../../#chi-sono">Chi sono</a>
+  <a href="../../#progetti">Progetti</a>
+  <a href="../">Blog</a>
+  <a href="../../#contatti">Contatti</a>
+</nav>
+
+<main id="main">
+  <article>
+    <header class="article-header">
+      <div class="container" style="max-width:720px; margin-inline:auto;">
+        <a href="../" class="article-back reveal">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4 3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Tutti gli articoli
+        </a>
+        <p class="eyebrow reveal">Matematica</p>
+        <h1 class="reveal"><!--EDIT:TITLE:START-->L'AI e la matematica in un percorso tracciato<!--EDIT:TITLE:END--></h1>
+        <div class="article-meta reveal">
+          <span>Nicola Grillo</span>
+          <span>3 dicembre 2026</span>
+          <span>5 min di lettura</span>
+        </div>
+        <div class="share-row reveal" data-share>
+          <span class="share-label">Condividi</span>
+          <a class="share-btn" data-share-x href="#" target="_blank" rel="noopener" aria-label="Condividi su X">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22H16.9l-5-6.6L6.1 22H3l8.1-9.3L2.7 2h6.6l4.5 6.1L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>
+          </a>
+          <a class="share-btn" data-share-linkedin href="#" target="_blank" rel="noopener" aria-label="Condividi su LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3.25 8.75h3.38V21H3.25V8.75Zm6.5 0h3.24v1.68h.05c.45-.82 1.56-1.68 3.21-1.68 3.43 0 4.06 2.14 4.06 4.92V21h-3.38v-5.67c0-1.35-.02-3.09-1.9-3.09-1.9 0-2.19 1.46-2.19 2.99V21H9.75V8.75Z"/></svg>
+          </a>
+          <a class="share-btn" data-share-whatsapp href="#" target="_blank" rel="noopener" aria-label="Condividi su WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.7-1.2-4.5-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.7 1.9.8 2 .1.2.1.4 0 .6-.3.6-.6.6-.8.9-.1.2-.3.3-.1.6.2.3.9 1.4 1.8 2.3 1.3 1.1 2.3 1.5 2.6 1.7.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.3.7-.2.3.1 1.7.8 2 .9.3.2.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>
+          </a>
+          <button class="share-btn" data-share-copy aria-label="Copia link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 7h6a4 4 0 0 1 0 8h-1M15 17H9a4 4 0 0 1 0-8h1" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="container" style="max-width:860px; margin-inline:auto;">
+        <div class="article-cover reveal" aria-hidden="true">
+          <svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="cov5-bg" x1="0" y1="0" x2="800" y2="340" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#05061a"/>
+                <stop offset="55%" stop-color="#140b3c"/>
+                <stop offset="100%" stop-color="#2d0f5c"/>
+              </linearGradient>
+              <radialGradient id="cov5-glow" cx="50%" cy="50%" r="60%">
+                <stop offset="0" stop-color="#5ee7ff" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#5ee7ff" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="cov5-blur" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+            </defs>
+
+            <rect width="800" height="340" fill="url(#cov5-bg)"/>
+            <rect width="800" height="340" fill="url(#cov5-glow)"/>
+
+            <!-- ambient star particles -->
+            <g fill="#ffffff">
+              <circle cx="90" cy="60" r="1.2" fill-opacity="0.5"/>
+              <circle cx="720" cy="80" r="1.1" fill-opacity="0.45"/>
+              <circle cx="660" cy="300" r="1.3" fill-opacity="0.5"/>
+              <circle cx="140" cy="300" r="1" fill-opacity="0.4"/>
+              <circle cx="430" cy="35" r="1" fill-opacity="0.4"/>
+            </g>
+
+            <!-- the critical line: zeros of zeta aligned along it, dim and waiting -->
+            <line x1="400" y1="30" x2="400" y2="310" stroke="#8ff0ff" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="2 6"/>
+            <g>
+              <circle cx="400" cy="60" r="4" fill="#c9b6ff" fill-opacity="0.4"/>
+              <circle cx="400" cy="110" r="4" fill="#8ff0ff" fill-opacity="0.35"/>
+              <circle cx="400" cy="230" r="4" fill="#8ff0ff" fill-opacity="0.3"/>
+              <circle cx="400" cy="280" r="4" fill="#c9b6ff" fill-opacity="0.35"/>
+            </g>
+
+            <!-- the spark: the proof, bright, reached via a dashed path -->
+            <line x1="400" y1="170" x2="220" y2="130" stroke="#eafcff" stroke-opacity="0.8" stroke-width="1.3" stroke-dasharray="3 5"/>
+            <line x1="400" y1="170" x2="540" y2="230" stroke="#8ff0ff" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="2 6"/>
+            <g filter="url(#cov5-blur)">
+              <circle cx="400" cy="170" r="30" fill="#5ee7ff" fill-opacity="0.55"/>
+            </g>
+            <circle cx="400" cy="170" r="15" fill="#eafcff"/>
+            <circle cx="400" cy="170" r="28" fill="none" stroke="#8ff0ff" stroke-opacity="0.5" stroke-width="1.2"/>
+            <circle cx="400" cy="170" r="44" fill="none" stroke="#8ff0ff" stroke-opacity="0.2" stroke-width="1"/>
+
+            <!-- points reached along the way: the problems found en route -->
+            <circle cx="220" cy="130" r="7" fill="#eafcff" fill-opacity="0.75"/>
+            <circle cx="220" cy="130" r="14" fill="none" stroke="#8ff0ff" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="2 4"/>
+            <circle cx="540" cy="230" r="5" fill="#c9b6ff" fill-opacity="0.4"/>
+            <circle cx="540" cy="230" r="11" fill="none" stroke="#c9b6ff" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="2 4"/>
+
+            <!-- dim unconnected nodes further off: problems not yet found -->
+            <circle cx="650" cy="90" r="4" fill="#ffffff" fill-opacity="0.22"/>
+            <circle cx="650" cy="90" r="9" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9" stroke-dasharray="2 4"/>
+            <circle cx="150" cy="250" r="4" fill="#c9b6ff" fill-opacity="0.22"/>
+            <circle cx="150" cy="250" r="9" fill="none" stroke="#c9b6ff" stroke-opacity="0.18" stroke-width="0.9" stroke-dasharray="2 4"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="article-body">
+        <div class="article-prose reveal">
+          <!--EDIT:BODY:START-->
+<h2>Un'infatuazione di gioventù</h2>
+<p>Da giovane sono stato affascinato dall'Ipotesi di Riemann. Non perché la capissi davvero — la matematica che c'è dietro va ben oltre quello che studiavo allora — ma perché un libro di teoria dei numeri primi mi aveva fatto intravedere cosa significa inseguire un problema aperto da più di un secolo. I numeri primi, imprevedibili uno per uno eppure governati da una regolarità nascosta nella loro distribuzione; una congettura formulata da Bernhard Riemann nel 1859 che nessuno era mai riuscito a dimostrare, nonostante generazioni di matematici ci avessero provato. C'era qualcosa di quasi romantico in quell'ostinazione collettiva verso un problema che resisteva a tutti.</p>
+
+<h2>La notizia di questi giorni</h2>
+<p>Qualche giorno fa ho scoperto che, su quel fronte, è successo qualcosa di enorme. Il 20 novembre 2026 il matematico Levent Alpöge — che lavora in Anthropic — ha pubblicato una dimostrazione dell'Ipotesi di Riemann sviluppata insieme a Claude, il modello AI dell'azienda. Non è una dimostrazione nel senso classico, scritta per essere letta da un collega riga per riga: è stata formalizzata in Lean, un linguaggio per la verifica formale delle dimostrazioni matematiche, e la Lean Focused Research Organization e la Mathlib Initiative — le organizzazioni che curano gli strumenti e le librerie di Lean — hanno dichiarato congiuntamente piena fiducia nella sua correttezza, proprio sulla base di quel controllo formale.</p>
+<p>È un lavoro enorme: si parla di circa diciassette milioni di righe di codice Lean, accompagnate da una nota esplicativa pensata per essere leggibile da una persona, ma che resta un riassunto, non il testo della dimostrazione. Nessun matematico potrà mai leggerla per intero nel modo in cui si legge una dimostrazione classica.</p>
+<p>Vale la pena essere precisi, perché qui la precisione conta: diverse testate scientifiche la descrivono come straordinariamente probabile che sia corretta, proprio in virtù della formalizzazione in Lean, ma non ancora "confermata" nel senso pieno della revisione tra pari tradizionale. La discussione nella comunità matematica è aperta, non un consenso già chiuso. A rendere il quadro più interessante, nello stesso periodo è circolato un preprint rivale, scritto interamente da matematici umani: l'autore è Alessandro Masullo, post-doc a Stanford, mentre a renderlo pubblico e a garantirne la correttezza è stato Ravi Vakil, presidente della American Mathematical Society. E già a ottobre 2026 OpenAI aveva prodotto, sempre con l'assistenza di un'AI, una dimostrazione di un risultato più debole, la cosiddetta "quasi-Ipotesi di Riemann". Qualcosa, nella matematica pura, si è mosso molto in fretta, e su più fronti insieme.</p>
+
+<h2>Tra tristezza e curiosità</h2>
+<p>La mia reazione, leggendo questa notizia, è stata un misto di tristezza e curiosità — ed è difficile scioglierle l'una dall'altra.</p>
+<p>La curiosità riguarda quello che verrà dopo: come si userà, ora, un risultato di questa portata; cosa cambia per la teoria dei numeri quando una delle sue congetture fondanti smette di essere aperta; quali altri problemi, costruiti sopra l'Ipotesi di Riemann come ipotesi di lavoro, si sblocchino a cascata.</p>
+<p>La tristezza riguarda invece chi, in questo momento, stava ancora percorrendo la propria strada verso quel risultato. Ci sono matematici che da anni — in alcuni casi da decenni — seguivano un proprio percorso di ricerca verso l'Ipotesi di Riemann, costruendo tecniche, risultati parziali, intuizioni. Per molti di loro, quel viaggio si interrompe oggi, prima di arrivare alla meta che si erano scelti.</p>
+
+<h2>Il viaggio conta più del risultato</h2>
+<p>È qui che credo si giochi la parte più interessante di questa storia, e non riguarda solo la matematica. Il risultato finale di una ricerca — la dimostrazione, la soluzione, la risposta sì o no — non è quasi mai la cosa più importante che quella ricerca produce. È il viaggio verso quel risultato a contare, perché è lungo il tragitto che chi cerca di risolvere un problema si imbatte in altri problemi: a volte minori, a volte di importanza paragonabile, a volte addirittura superiore a quello che si stava cercando in origine.</p>
+<p>È un pattern che si è ripetuto spesso nella storia della matematica. Évariste Galois si era messo in testa di capire quali equazioni polinomiali si potessero risolvere per radicali, e in quel tentativo costruì gli strumenti che sarebbero diventati la teoria dei gruppi — oggi al centro di interi settori della matematica e della fisica, ben oltre la domanda che l'aveva fatta nascere. Kurt Gödel lavorava dentro il programma di Hilbert, che cercava di dimostrare la completezza e la coerenza dei sistemi formali della matematica: ne uscì invece con i teoremi di incompletezza, un risultato che ha riorientato la logica del Novecento e aperto la strada alla teoria della computabilità. E Andrew Wiles, inseguendo per anni l'Ultimo Teorema di Fermat, lungo il percorso dimostrò il caso semistabile del teorema di modularità che lega curve ellittiche e forme modulari — oggi uno dei risultati strutturali più usati in teoria dei numeri, ben oltre la congettura che lo aveva motivato. Chi arriva dritto al risultato, saltando il viaggio, rischia di perdersi esattamente questo — non la destinazione, ma tutto quello che si sarebbe trovato lungo la strada.</p>
+
+<blockquote>Non è il risultato a contare, ma il viaggio — perché è lì, lungo la strada, che si trovano i problemi che nessuno stava ancora cercando.</blockquote>
+
+<h2>Cosa dovremo imparare a fare</h2>
+<p>Se è vero che il viaggio conta più del risultato, e se sempre più spesso quel viaggio lo percorrerà un'intelligenza artificiale invece di una persona, la domanda che mi pongo è: come si fa, ora, a non perdere quello che il viaggio avrebbe offerto?</p>
+<p>Penso che in futuro dovremo imparare, oltre a continuare a coltivare la nostra creatività, anche ad analizzare gli snapshot che un'AI produce mentre lavora verso una soluzione: i passaggi intermedi, i tentativi scartati, le strade esplorate e poi abbandonate. È esattamente lì, in quei passaggi che nessuno legge perché non sono "il risultato", che si troveranno — e si scopriranno — i nuovi problemi da risolvere. Il lavoro di chi fa ricerca, con un'AI che percorre sempre più spesso il viaggio al posto nostro, rischia di spostarsi dal cercare la soluzione al leggere con attenzione come ci si è arrivati.</p>
+<p>Non so ancora bene come si fa, in pratica, a leggere diciassette milioni di righe di dimostrazione formale in cerca di un'intuizione nascosta. Ma sospetto che imparare a farlo — a leggere il percorso di una macchina come un tempo si leggeva il percorso di un collega — sarà una delle competenze più importanti dei prossimi anni, in matematica e non solo.</p>
+<!--EDIT:BODY:END-->
+        </div>
+
+        <div class="article-tags reveal">
+          <span class="tag">AI</span><span class="tag">Matematica</span><span class="tag">Ricerca</span><span class="tag">Riflessioni</span>
+        </div>
+
+        <p class="article-copyright reveal">© <span data-year>2026</span> Nicola Grillo. Contenuto originale — tutti i diritti riservati. Riproduzione, anche parziale, non consentita senza autorizzazione scritta.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <section class="section related-section">
+        <p class="eyebrow reveal">Continua a leggere</p>
+        <div class="related-grid reveal">
+          <a class="related-card" href="../ai-organizzazione-team-ad-hoc/">
+            <span class="related-card-cat">AI · Organizzazione</span>
+            <h3>L'AI cambierà il lavoro. Ma la partita vera si gioca sull'organizzazione</h3>
+          </a>
+          <a class="related-card" href="../agente-ai-responsabilita-produzione/">
+            <span class="related-card-cat">AI · Governance</span>
+            <h3>Un agente AI in produzione è una risorsa. E deve avere un responsabile</h3>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <div class="container">
+      <section class="section comments-section" id="commenti" style="padding-top:20px;">
+        <div class="section-head reveal">
+          <p class="eyebrow">Commenti</p>
+          <h2>Cosa ne pensi?</h2>
+          <p>Per commentare serve un account GitHub &mdash; una piccola barriera che tiene lontano lo spam.</p>
+        </div>
+        <div class="giscus-frame reveal"></div>
+        <script src="https://giscus.app/client.js"
+          data-repo="nicolagrillo1984/personalsite"
+          data-repo-id="R_kgDOVYfbfg"
+          data-category="General"
+          data-category-id="DIC_kwDOVYfbfs4DJsmy"
+          data-mapping="pathname"
+          data-strict="1"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="transparent_dark"
+          data-lang="it"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+        </script>
+      </section>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© <span data-year>2026</span> Nicola Grillo · Rho (MI), Italia · Live dal 26 ottobre 2026</p>
+    <a href="#top" class="to-top" aria-label="Torna in cima">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner" hidden="">
+  <p>Questo sito usa Google Analytics per capire come viene usato (dati aggregati, nessuna pubblicità). Attivo solo se accetti; puoi cambiare idea in qualsiasi momento cancellando i cookie del browser.</p>
+  <div class="cookie-banner-actions">
+    <button type="button" id="cookieDecline" class="btn btn-ghost">Rifiuta</button>
+    <button type="button" id="cookieAccept" class="btn btn-primary">Accetta</button>
+  </div>
+</div>
+
+<script src="../../assets/js/main.js?v=13"></script>
+<script src="../../assets/js/analytics.js?v=1"></script>
+</body>
+</html>

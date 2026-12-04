@@ -6,7 +6,15 @@
   <atom:link href="https://nicolagrillo1984.github.io/personalsite/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Data, AI &amp; CRM Systems: note, casi e riflessioni su come portare l'intelligenza artificiale dalla sperimentazione al valore misurabile in azienda.</description>
   <language>it</language>
-  <lastBuildDate>Sat, 31 Oct 2026 10:00:00 +0100</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 10:00:00 +0100</lastBuildDate>
+
+  <item>
+    <title>L'AI e la matematica in un percorso tracciato</title>
+    <link>https://nicolagrillo1984.github.io/personalsite/blog/riemann-il-viaggio-conta-piu-del-risultato/</link>
+    <guid>https://nicolagrillo1984.github.io/personalsite/blog/riemann-il-viaggio-conta-piu-del-risultato/</guid>
+    <description>Da giovane ero affascinato dall'Ipotesi di Riemann. Scoprire che è stata dimostrata con l'aiuto dell'AI mi lascia tra tristezza e curiosità — e con una domanda su cosa dovremo imparare a fare da qui in avanti.</description>
+    <pubDate>Thu, 03 Dec 2026 10:00:00 +0100</pubDate>
+  </item>
 
   <item>
     <title>Prima degli agenti, le basi</title>

@@ -137,12 +137,26 @@ CSS custom properties, defined in `assets/css/style.css` `:root`:
 1. `static-preview` running, reload the page.
 2. `read_console_messages` with `onlyErrors: true` — zero tolerance for new
    errors.
-3. Check mobile: `resize_window` to the `mobile` preset, confirm
+3. Encoding sanity: `get_page_text` or grep the raw HTML for a literal `Ã`,
+   `Â`, or `â€` character — none ever appear legitimately in this site's
+   content. Their presence means a UTF-8 double-encoding bug (mojibake,
+   e.g. `è` rendered as `Ã¨`) that throws **no console error and causes no
+   layout break**, so this is the only step that catches it. This exact bug
+   shipped site-wide once (Dec 2026, via the bulk cache-bust edit described
+   below) before this check existed — don't skip it.
+4. Check mobile: `resize_window` to the `mobile` preset, confirm
    `document.documentElement.scrollWidth === window.innerWidth` (no
    horizontal overflow) — this project has shipped invisible-on-mobile
    content bugs before.
-4. Click through any new interactive element (accordions, forms, toggles).
-5. Only then: git fetch/stage/commit/push, per the workflow above.
+5. Click through any new interactive element (accordions, forms, toggles).
+6. Only then: git fetch/stage/commit/push, per the workflow above.
+
+**Re-run this whole workflow after ANY further edit**, even one made after
+an agent already signed off on something else, and even one that looks too
+small to matter (a cache-bust version bump, a one-line tag tweak) — a
+"small" follow-up edit is exactly how the Dec 2026 encoding bug reached
+production: it was made after `qa-tester`/`compliance` had already passed
+the rest of the change, and never got checked itself.
 
 ## Analytics, SEO & distribution (state as of 2026-10-31)
 

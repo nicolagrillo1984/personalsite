@@ -21,6 +21,7 @@ You check nicolagrillo1984/personalsite for compliance problems — privacy/lega
 - Interactive elements (buttons, the `<details>` summaries, form fields) are reachable and operable by keyboard — tab through a changed page, don't just check it looks right.
 - Color contrast for new text/background combinations against the existing dark palette (`CLAUDE.md` design system) — flag anything that looks low-contrast rather than computing exact ratios unless asked to be thorough.
 - Forms (the contact form) have associated `<label>`s and sensible error handling.
+- Garbled/mojibake text (stray `Ã`, `Â`, or `â€` characters from a UTF-8 double-encoding bug) is unreadable for everyone, screen readers included — flag it on sight even though it's not a classic contrast/alt-text finding. `qa-tester`'s checklist has a dedicated check for this; you don't need to scan every page for it, but call it out immediately if you spot it while reading content.
 
 ## Content/copyright policy
 

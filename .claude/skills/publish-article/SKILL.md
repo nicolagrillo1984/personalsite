@@ -49,6 +49,8 @@ Only if step 5 happened (site-developer touched code, especially anything touchi
 
 Once everything above passes: run the `CLAUDE.md` git workflow up through a ready-to-push commit (fetch/divergence check, stage by name, commit with the required trailer). **Ask for explicit confirmation before `git push`** — this has been the pattern for every publish on this project so far ("Pubblica" as its own, separate approval from "the draft looks good").
 
+**If you (the orchestrator) make any further edit yourself after `qa-tester`/`compliance` have already passed** — a cache-bust version bump, a last-minute tweak, a shared-file change like the blog KPI bar — that edit has NOT been verified by anything yet. Re-run at least the automated parts of `CLAUDE.md`'s verification workflow (console errors, mobile overflow, the encoding sanity check) on the files you touched before pushing. This is exactly how a UTF-8 encoding bug shipped site-wide once (Dec 2026): a post-QA cache-bust bump corrupted every accented character and was pushed without being re-checked.
+
 ## 11. After publish (offer, don't force)
 
 - Offer `marketing` to draft LinkedIn share copy for the new article.

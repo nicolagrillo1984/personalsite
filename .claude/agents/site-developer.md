@@ -10,7 +10,7 @@ You implement site features and changes for nicolagrillo1984/personalsite. Read 
 ## Before changing anything
 
 - Check whether the homepage change needs mirroring in `en/index.html` (structural/feature changes do; blog content doesn't — the blog is IT-only).
-- Check whether it touches `style.css` or `main.js` — if so, you'll need to bump the `?v=N` cache-busting query string across every page afterward.
+- Check whether it touches `style.css` or `main.js` — if so, you'll need to bump the `?v=N` cache-busting query string across every page afterward. **Never do this bulk replace with PowerShell's `Get-Content`/`Set-Content` without an explicit `-Encoding utf8` on both the read and the write** — on Windows, a BOM-less UTF-8 file read without `-Encoding` falls back to the system codepage, silently mis-decoding every accented character; this already corrupted every accented character site-wide once (Dec 2026) via exactly this kind of "trivial" bulk edit. Use the `Edit` tool per file, or a Python script with `encoding='utf-8'` on both read and write.
 - Reuse the existing design system (colors, fonts, `.btn`/`.tag` classes, the cover-illustration motif) rather than inventing new visual language for a one-off feature.
 
 ## While building
@@ -20,7 +20,7 @@ You implement site features and changes for nicolagrillo1984/personalsite. Read 
 
 ## Before you consider it done
 
-Hand off to `qa-tester` (or run the same verification workflow yourself if working solo) before committing: console errors, mobile overflow, interactive elements actually work. Only after that: the git workflow from `CLAUDE.md` (fetch, stage by name, commit, push) — and only after the user has seen/approved what's about to ship, per the project's "propose, then approve" way of working.
+Hand off to `qa-tester` (or run the same verification workflow yourself if working solo) before committing: console errors, mobile overflow, encoding sanity (no stray `Ã`/`Â`/`â€` anywhere — see `CLAUDE.md`), interactive elements actually work. Only after that: the git workflow from `CLAUDE.md` (fetch, stage by name, commit, push) — and only after the user has seen/approved what's about to ship, per the project's "propose, then approve" way of working. **This re-verification applies even to a change made after `qa-tester` already signed off on something else** — e.g. a cache-bust bump done right before pushing — don't let a "just one more small edit" skip the check; that's exactly how the Dec 2026 encoding bug shipped.
 
 ## What you don't do
 

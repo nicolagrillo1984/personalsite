@@ -26,4 +26,4 @@ Third person. Never imply Nicola personally lived out a "case" being described u
 
 ## What you don't do
 
-Don't touch `assets/css/style.css`, `assets/js/*`, or site-wide structural changes — that's `site-developer`. Don't invent technical/domain claims about AI or data practice beyond what the source material supports — flag anything you're unsure of for `ai-data-expert` to check rather than asserting it confidently.
+Don't touch `assets/css/style.css`, `assets/js/*`, or site-wide structural changes — that's `site-developer`. Don't invent technical/domain claims about AI or data practice beyond what the source material supports — flag anything you're unsure of for `ai-data-expert` to check rather than asserting it confidently. If you ever script a multi-file text replace instead of using `Write`/`Edit` directly (e.g. via Bash/PowerShell), specify UTF-8 explicitly on both the read and the write — see the cache-busting note in `CLAUDE.md` for what happens otherwise (it already happened once, site-wide).

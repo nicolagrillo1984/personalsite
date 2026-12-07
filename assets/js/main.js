@@ -226,6 +226,248 @@
     });
   }
 
+  /* ---------- Article audio (pre-rendered neural narration) ---------- */
+  var audioEngine = (function () {
+    var el = new Audio();
+    el.preload = "none";
+    var activeKey = null;
+    var listeners = [];
+    function notify() {
+      listeners.forEach(function (l) { l.onState(l.key === activeKey ? state() : "idle"); });
+    }
+    function state() {
+      if (el.error) return "error";
+      if (el.paused) return activeKey ? "paused" : "idle";
+      return "playing";
+    }
+    ["play", "pause", "error", "waiting", "playing"].forEach(function (ev) { el.addEventListener(ev, notify); });
+    el.addEventListener("ended", function () { activeKey = null; notify(); });
+
+    function toggle(key, src) {
+      if (activeKey === key) { if (el.paused) el.play(); else el.pause(); return; }
+      el.pause();
+      activeKey = key;
+      el.src = src;
+      el.currentTime = 0;
+      el.play().catch(function () { if (!el.error) activeKey = null; notify(); });
+    }
+    function stop() { el.pause(); el.currentTime = 0; activeKey = null; notify(); }
+    function subscribe(key, onState) {
+      listeners.push({ key: key, onState: onState });
+      onState(key === activeKey ? state() : "idle");
+    }
+    return { el: el, toggle: toggle, stop: stop, subscribe: subscribe, getActive: function () { return activeKey; } };
+  })();
+
+  /* ---------- Blog search + recent-articles carousel ---------- */
+  var blogGrid = document.querySelector(".blog-grid");
+  if (blogGrid) {
+    var allCards = Array.prototype.slice.call(blogGrid.querySelectorAll(".blog-card"));
+
+    var carouselHost = document.querySelector("[data-blog-carousel]");
+    if (carouselHost && allCards.length) {
+      var slideCount = Math.min(6, allCards.length);
+      var track = document.createElement("div");
+      track.className = "blog-carousel-track";
+      track.setAttribute("role", "list");
+      for (var i = 0; i < slideCount; i++) {
+        var src = allCards[i];
+        var link = src.querySelector(".blog-card-body h2 a");
+        var cat = src.querySelector(".blog-category");
+        var meta = src.querySelector(".blog-meta");
+        if (!link) continue;
+        var slide = document.createElement("div");
+        slide.className = "blog-carousel-slide";
+        slide.setAttribute("role", "listitem");
+        slide.innerHTML =
+          (cat ? '<span class="blog-category">' + cat.textContent + '</span>' : "") +
+          '<h2><a href="' + link.getAttribute("href") + '">' + link.textContent + '</a></h2>' +
+          '<div class="blog-meta">' + (meta ? meta.innerHTML : "") + '</div>';
+        track.appendChild(slide);
+      }
+      var wrap = carouselHost.querySelector(".blog-carousel-track-wrap");
+      if (wrap) wrap.appendChild(track);
+      var navPrev = carouselHost.querySelector("[data-carousel-prev]");
+      var navNext = carouselHost.querySelector("[data-carousel-next]");
+      function updateNav() {
+        if (navPrev) navPrev.disabled = track.scrollLeft <= 4;
+        if (navNext) navNext.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+      }
+      if (navPrev) navPrev.addEventListener("click", function () { track.scrollBy({ left: -260, behavior: reduceMotion ? "auto" : "smooth" }); });
+      if (navNext) navNext.addEventListener("click", function () { track.scrollBy({ left: 260, behavior: reduceMotion ? "auto" : "smooth" }); });
+      track.addEventListener("scroll", updateNav, { passive: true });
+      updateNav();
+    }
+
+    var searchInput = document.querySelector("#blogSearchInput");
+    var searchStatus = document.querySelector("[data-blog-search-status]");
+    if (searchInput) {
+      var normalize = function (s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
+      var cardIndex = allCards.map(function (card) { return { el: card, text: normalize(card.textContent) }; });
+      searchInput.addEventListener("input", function () {
+        var q = normalize(searchInput.value.trim());
+        var shown = 0;
+        cardIndex.forEach(function (entry) {
+          var match = !q || entry.text.indexOf(q) !== -1;
+          entry.el.hidden = !match;
+          if (match) shown++;
+        });
+        if (searchStatus) {
+          searchStatus.textContent = !q ? "" : shown === 0
+            ? "Nessun articolo trovato per “" + searchInput.value.trim() + "”."
+            : shown + (shown === 1 ? " articolo trovato." : " articoli trovati.");
+        }
+      });
+    }
+  }
+
+  var audioIcon = {
+    play: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.8c0-.9 1-1.4 1.7-.9l8 5.2c.6.4.6 1.3 0 1.7l-8 5.2c-.7.5-1.7 0-1.7-.9V2.8Z"/></svg>',
+    pause: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5h2.6v11H4v-11Zm5.4 0H12v11H9.4v-11Z"/></svg>',
+    headphones: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5v-2a5.5 5.5 0 0 1 11 0v2" stroke-linecap="round"/><rect x="1.8" y="9" width="2.8" height="4.2" rx="1.2"/><rect x="11.4" y="9" width="2.8" height="4.2" rx="1.2"/></svg>',
+    spinner: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6" stroke-opacity=".25"/><path d="M14 8a6 6 0 0 0-6-6" stroke-linecap="round"/></svg>'
+  };
+
+  function formatAudioTime(s) {
+    if (!isFinite(s) || s < 0) s = 0;
+    var m = Math.floor(s / 60);
+    var sec = Math.floor(s % 60);
+    return m + ":" + (sec < 10 ? "0" : "") + sec;
+  }
+
+  /* ---------- Full article player ---------- */
+  var metaEl = document.querySelector(".article-header .article-meta");
+  var articleEl = document.querySelector("main article");
+  if (metaEl && articleEl) {
+    var canonicalLink = document.querySelector('link[rel="canonical"]');
+    var slug = canonicalLink
+      ? canonicalLink.href.replace(/\/$/, "").split("/").pop()
+      : location.pathname.replace(/\/$/, "").split("/").pop();
+    var audioSrc = "../../assets/audio/" + slug + ".mp3";
+    var rates = [1, 1.25, 1.5, 0.85];
+    var rateIndex = 0;
+
+    var player = document.createElement("div");
+    // Not ".reveal": the scroll-reveal IntersectionObserver above only
+    // scans the DOM once at load time, so an element inserted afterward
+    // by this script would keep the ".reveal" base opacity:0 forever.
+    player.className = "audio-player";
+    player.innerHTML =
+      '<div class="audio-player-main">' +
+        '<button type="button" class="audio-player-toggle" aria-pressed="false" aria-label="Ascolta l’articolo">' + audioIcon.play + '</button>' +
+        '<div class="audio-player-track">' +
+          '<input type="range" class="audio-player-seek" min="0" max="1000" value="0" aria-label="Posizione nell’audio">' +
+          '<div class="audio-player-time">0:00 / 0:00</div>' +
+        '</div>' +
+        '<button type="button" class="audio-player-rate" aria-label="Velocità di lettura: 1×">1×</button>' +
+      '</div>' +
+      '<p class="audio-player-status" aria-live="polite">Ascolta questo articolo</p>';
+    metaEl.insertAdjacentElement("afterend", player);
+
+    var toggleBtn = player.querySelector(".audio-player-toggle");
+    var seekEl = player.querySelector(".audio-player-seek");
+    var timeEl = player.querySelector(".audio-player-time");
+    var statusEl = player.querySelector(".audio-player-status");
+    var rateBtn = player.querySelector(".audio-player-rate");
+
+    audioEngine.subscribe(slug, function (state) {
+      if (state === "playing") {
+        toggleBtn.innerHTML = audioIcon.pause;
+        toggleBtn.setAttribute("aria-pressed", "true");
+        toggleBtn.setAttribute("aria-label", "Metti in pausa la lettura");
+        statusEl.textContent = "In ascolto…";
+        audioEngine.el.playbackRate = rates[rateIndex];
+      } else if (state === "paused") {
+        toggleBtn.innerHTML = audioIcon.play;
+        toggleBtn.setAttribute("aria-pressed", "false");
+        toggleBtn.setAttribute("aria-label", "Riprendi la lettura");
+        statusEl.textContent = "Lettura in pausa";
+      } else if (state === "error") {
+        toggleBtn.innerHTML = audioIcon.play;
+        toggleBtn.setAttribute("aria-pressed", "false");
+        toggleBtn.setAttribute("aria-label", "Ascolta l’articolo");
+        statusEl.textContent = "Audio non disponibile";
+      } else {
+        toggleBtn.innerHTML = audioIcon.play;
+        toggleBtn.setAttribute("aria-pressed", "false");
+        toggleBtn.setAttribute("aria-label", "Ascolta l’articolo");
+        statusEl.textContent = "Ascolta questo articolo";
+      }
+    });
+
+    toggleBtn.addEventListener("click", function () {
+      audioEngine.toggle(slug, audioSrc);
+    });
+
+    audioEngine.el.addEventListener("timeupdate", function () {
+      if (audioEngine.getActive() !== slug) return;
+      var dur = audioEngine.el.duration;
+      var cur = audioEngine.el.currentTime;
+      if (isFinite(dur) && dur > 0) seekEl.value = String(Math.round((cur / dur) * 1000));
+      var timeText = formatAudioTime(cur) + " / " + formatAudioTime(dur);
+      timeEl.textContent = timeText;
+      seekEl.setAttribute("aria-valuetext", timeText);
+    });
+    seekEl.addEventListener("input", function () {
+      if (audioEngine.getActive() !== slug) return;
+      var dur = audioEngine.el.duration;
+      if (isFinite(dur) && dur > 0) audioEngine.el.currentTime = (seekEl.value / 1000) * dur;
+    });
+    rateBtn.addEventListener("click", function () {
+      rateIndex = (rateIndex + 1) % rates.length;
+      rateBtn.textContent = rates[rateIndex] + "×";
+      rateBtn.setAttribute("aria-label", "Velocità di lettura: " + rates[rateIndex] + "×");
+      if (audioEngine.getActive() === slug) audioEngine.el.playbackRate = rates[rateIndex];
+    });
+  }
+
+  /* ---------- Quick-listen buttons (cards, carousel slides) ---------- */
+  function wireListenButton(btn, href) {
+    var cardSlug = href.replace(/\/$/, "").split("/").pop();
+    var cardSrc = "../assets/audio/" + cardSlug + ".mp3";
+    var title = btn.getAttribute("data-listen-title") || "";
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-label", "Ascolta: " + title);
+    btn.innerHTML = audioIcon.headphones;
+
+    audioEngine.subscribe(cardSlug, function (state) {
+      btn.classList.remove("is-loading");
+      if (state === "playing") {
+        btn.innerHTML = audioIcon.pause;
+        btn.setAttribute("aria-pressed", "true");
+        btn.setAttribute("aria-label", "Interrompi l’ascolto di: " + title);
+      } else if (state === "error") {
+        btn.innerHTML = audioIcon.headphones;
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("aria-label", "Ascolta: " + title);
+      } else {
+        btn.innerHTML = audioIcon.headphones;
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("aria-label", "Ascolta: " + title);
+      }
+    });
+
+    btn.addEventListener("click", function () {
+      if (audioEngine.getActive() !== cardSlug) {
+        btn.classList.add("is-loading");
+        btn.innerHTML = audioIcon.spinner;
+      }
+      audioEngine.toggle(cardSlug, cardSrc);
+    });
+  }
+
+  document.querySelectorAll(".blog-card, .blog-carousel-slide").forEach(function (card) {
+    var titleLink = card.querySelector("h2 a, h3 a");
+    var metaRow = card.querySelector(".blog-meta");
+    if (!titleLink || !metaRow) return;
+    var listenBtn = document.createElement("button");
+    listenBtn.type = "button";
+    listenBtn.className = "listen-btn is-icon-only";
+    listenBtn.setAttribute("data-listen-title", titleLink.textContent.trim());
+    metaRow.appendChild(listenBtn);
+    wireListenButton(listenBtn, titleLink.getAttribute("href"));
+  });
+
   if (reduceMotion || !isFinePointer) return; // skip decorative-only motion below
 
   /* ---------- Custom cursor ---------- */

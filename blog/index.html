@@ -23,7 +23,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=14">
+<link rel="stylesheet" href="../assets/css/style.css?v=15">
 
 <!-- Google tag (gtag.js) -->
 <script>
@@ -86,6 +86,30 @@
         <div class="stat-cell"><b>11</b><span>Articoli pubblicati</span></div>
         <div class="stat-cell"><b>19</b><span>Argomenti e tecnologie trattati</span></div>
         <div class="stat-cell is-text"><b>Adozione · Governance · Agenti · Organizzazione</b><span>Topic più ricorrenti</span></div>
+      </div>
+
+      <div class="blog-search reveal">
+        <label class="sr-only" for="blogSearchInput">Cerca articoli</label>
+        <div class="blog-search-row">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg>
+          <input type="search" id="blogSearchInput" placeholder="Cerca per titolo o argomento&hellip;" autocomplete="off">
+        </div>
+        <p class="blog-search-status" data-blog-search-status aria-live="polite"></p>
+      </div>
+
+      <div class="blog-carousel reveal" data-blog-carousel aria-label="Articoli recenti" role="region">
+        <div class="blog-carousel-head">
+          <p class="eyebrow" style="margin:0;">Più recenti</p>
+          <div class="blog-carousel-nav">
+            <button type="button" data-carousel-prev aria-label="Articolo precedente">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" data-carousel-next aria-label="Articolo successivo">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="blog-carousel-track-wrap"></div>
       </div>
     </div>
   </section>
@@ -574,7 +598,7 @@
   </div>
 </div>
 
-<script src="../assets/js/main.js?v=14"></script>
+<script src="../assets/js/main.js?v=15"></script>
 <script src="../assets/js/analytics.js?v=1"></script>
 </body>
 </html>

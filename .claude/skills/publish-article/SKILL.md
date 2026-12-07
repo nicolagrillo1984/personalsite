@@ -25,9 +25,9 @@ Spawn `ai-data-expert` with the drafted article's text, to review for domain cre
 
 Present the draft plus `ai-data-expert`'s findings to the user together, with your own honest read on quality (the established pattern on this project: adapt, then an honest review, not just "done"). **Do not proceed past this point without an explicit go-ahead.** If they want changes, loop back to step 2 with specific direction, not a vague "make it better."
 
-## 5. Site changes, if any — `site-developer`
+## 5. Site changes, if any — `ux-ui-designer` then `site-developer`
 
-Only if the article needs something beyond the standard template (a new component, a new embed) — spawn `site-developer` for that specific piece. Most articles don't need this; don't spawn it out of habit.
+Only if the article needs something beyond the standard template (a new component, a new embed) — spawn `ux-ui-designer` first to validate/spec the layout and interaction (don't let `site-developer` improvise the visual design), then `site-developer` to build exactly that. Most articles don't need either; don't spawn them out of habit.
 
 ## 6. Verification — `qa-tester`
 
@@ -58,4 +58,4 @@ Once everything above passes: run the `CLAUDE.md` git workflow up through a read
 
 ## What "necessari" means in practice
 
-Not every publish needs every agent — that's the point of orchestrating rather than running all 9 every time. A routine, template-following article needs: content-writer, ai-data-expert, qa-tester, compliance, and the two user gates. site-developer and security are conditional on there being actual code changes. marketing and architect are offered, not automatic.
+Not every publish needs every agent — that's the point of orchestrating rather than running all 10 every time. A routine, template-following article needs: content-writer, ai-data-expert, qa-tester, compliance, and the two user gates. ux-ui-designer and site-developer are conditional on a new component being built; security is conditional on there being actual code changes. marketing and architect are offered, not automatic.

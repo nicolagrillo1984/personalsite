@@ -7,20 +7,53 @@ site on the default domain — no custom domain is owned, never reference
 
 ## Agents & the publish pipeline
 
-`.claude/agents/` defines 9 specialized roles: architect, content-writer,
-ai-data-expert, site-developer, qa-tester, analytics-analyst, marketing,
-compliance, security — each file documents its own scope and what it hands
-off to whom. Default autonomy level across all of them: **propose, then the
-user approves** — no agent commits/pushes or publishes content on its own
-judgment call.
+`.claude/agents/` defines 10 specialized roles: architect, content-writer,
+ai-data-expert, ux-ui-designer, site-developer, qa-tester, analytics-analyst,
+marketing, compliance, security — each file documents its own scope and what
+it hands off to whom. Default autonomy level across all of them: **propose,
+then the user approves** — no agent commits/pushes or publishes content on
+its own judgment call.
+
+`ux-ui-designer` validates/specifies a new component or interaction pattern
+*before* `site-developer` builds it (layout, states, consistency with the
+existing design system) and spot-checks it once built — it doesn't write
+code itself. Routine content that just reuses the existing template doesn't
+need it; a new UI pattern (a player, a search/filter control, a carousel,
+a redesign) does.
 
 Publishing a new blog article is never a single agent's job — it's
 orchestrated. `.claude/skills/publish-article/SKILL.md` is that
 orchestration: content-writer drafts → ai-data-expert reviews → user
-approval gate → qa-tester verifies → compliance checks → (site-developer
-and security only if the article needed actual code changes) → a second
-user approval gate before `git push`. Use that skill rather than
-re-deriving the sequence from scratch.
+approval gate → qa-tester verifies → compliance checks → (ux-ui-designer and
+site-developer, plus security, only if the article needed a new component/
+actual code changes) → a second user approval gate before `git push`. Use
+that skill rather than re-deriving the sequence from scratch.
+
+### Any agent can sub-delegate
+
+Any agent, given a task, decides for itself whether to do it solo or fan
+work out to its own sub-agents — to get a second opinion on something
+uncertain, or to parallelize genuinely independent pieces. Whoever received
+the task is its coordinator: responsible for the result and its quality,
+reviews/merges whatever its sub-agents produce, and is the one who reports
+back up. Sub-delegating never widens a role's own scope from
+`.claude/agents/<name>.md` — a coordinating `qa-tester`, say, still only
+reports pass/fail even if it spun up sub-agents to cover more ground; it
+doesn't start fixing code just because it can spawn agents.
+
+Because sub-agents share no memory with each other, a coordinator that
+sub-delegates keeps everyone aligned through a plain-text **session file**
+at `.claude/tasks/<short-task-slug>.md` — created for that task, read first
+and appended to by every sub-agent working on it (what's been tried,
+decided, found, who's doing what), and left behind once the task's result
+has been reported up. It's working memory for one task, not a permanent
+record — `.claude/tasks/` is gitignored, and `architect` is the one who
+decides whether anything in it is durable enough to fold into this file.
+
+Only sub-delegate when it actually buys something concrete (real
+parallelism on independent sub-parts, or a second opinion on a genuinely
+uncertain call) — spawning sub-agents for a small task just adds overhead
+and more places for a mistake to hide unnoticed.
 
 ## Stack & constraints
 
@@ -75,6 +108,20 @@ CSS custom properties, defined in `assets/css/style.css` `:root`:
   content that starts hidden (e.g. inside a closed `<details>`) is still safe
   to mark `.reveal`; it will not get stuck invisible. See the "collapsible
   sections" pattern below for why this matters.
+- The article audio player and the "listen" buttons on blog cards/carousel
+  slides are fully self-installing via `assets/js/main.js` — no article
+  template edit needed, now or for any future article. The player is
+  injected right after `.article-header .article-meta`; it derives the
+  article's slug from the page's own `<link rel="canonical">` tag, not
+  `location.pathname` (tried first; broke when an article was loaded via
+  its `.../index.html` URL form instead of the trailing-slash form — the
+  canonical link is stable regardless of which valid URL loaded the page).
+  Card/carousel "listen" buttons derive their slug from the card's own
+  link `href` instead. A single shared `<audio>` element (`audioEngine` in
+  `main.js`) guarantees only one narration plays at a time site-wide. Note
+  elements it injects are deliberately not marked `.reveal`: that
+  observer only scans the DOM once at load, so anything inserted after
+  would inherit `.reveal`'s base `opacity:0` and never get revealed.
 - Cache-busting: `style.css` and `main.js` are referenced as `?v=N` on every
   page. Bump `N` **everywhere it appears** (all pages, including `admin/`)
   whenever either file changes, via a global `v=<old>` → `v=<new>` replace.
@@ -123,6 +170,29 @@ CSS custom properties, defined in `assets/css/style.css` `:root`:
   rest of this static site) — whoever publishes a new article must recount
   and update these 3 numbers by hand, the same way cache-busting/sitemap/feed
   are manually maintained.
+- `blog/index.html` also has a client-side search bar (`#blogSearchInput`
+  in `assets/js/main.js`, filters `.blog-card` elements by title/category/
+  excerpt) and a "Più recenti" carousel (`[data-blog-carousel]`) that
+  clones the top 6 `.blog-card` DOM nodes, already newest-first. Unlike the
+  KPI bar above, this deliberately does **not** add a new hand-maintained
+  data source: true "most viewed" would need GA4 Reporting API credentials
+  this static site doesn't have, so it shows "most recent" instead, sourced
+  live from the existing cards — zero manual upkeep on future publishes.
+- Every blog article has a pre-generated neural-voice narration at
+  `assets/audio/<slug>.mp3`, produced by `scripts/generate_article_audio.py`
+  (dev-only tooling, not deployed) via the free `edge-tts` Python package
+  (wraps Microsoft's neural TTS voices, no API key), voice
+  `it-IT-GiuseppeMultilingualNeural` — the user's explicit pick after
+  comparing two voice samples. The first implementation used the browser's
+  native `speechSynthesis` API instead (zero generation step), but the
+  user heard it and rejected it outright as robotic ("non da speaker");
+  pre-generated `edge-tts` audio was chosen specifically for voice quality,
+  at the cost of this one-time per-article generation step. **Required
+  publishing step**: after adding a new `blog/<slug>/index.html`, run the
+  script for that slug before publishing — the player links to the mp3
+  unconditionally, so a missing file is a 404 the instant someone clicks
+  listen. Unlike the KPI numbers, this isn't ongoing upkeep: the file never
+  needs regenerating again unless the article's text itself changes.
 - **Collapsible sections for content that's valid but not worth showing by
   default** (e.g. full CV timeline, which duplicates LinkedIn): use native
   `<details class="collapsible-section"><summary>...</summary>...</details>`,
@@ -208,6 +278,9 @@ the rest of the change, and never got checked itself.
 - `blog/index.html` — article listing; `blog/<slug>/index.html` — articles.
 - `admin/index.html` — the git-based CMS.
 - `assets/css/style.css`, `assets/js/{main,news,analytics}.js`,
-  `assets/img/`.
+  `assets/img/`, `assets/audio/` (pre-generated article narration mp3s,
+  see Content policy).
+- `scripts/` — dev-only tooling (e.g. `generate_article_audio.py`), not
+  deployed by GitHub Pages.
 - `blogspot-theme/` — source for the Blogspot custom theme (not deployed by
   GitHub Pages; applied manually via the Blogger dashboard).

@@ -24,7 +24,8 @@ Third person. Never imply Nicola personally lived out a "case" being described u
 7. Recount and update the 3 hardcoded numbers in `blog/index.html`'s KPI bar
    (`.blog-kpi-grid`): total articles, total distinct tags across all
    articles, and the most frequently reused tags — see `CLAUDE.md`.
-8. Propose the draft to the user before publishing — give an honest read on whether it's a good article, not just confirmation it's finished (this has been the established pattern: adapt, then an honest quality review, then wait for explicit publish approval).
+8. Keep the `<meta name="twitter:card" content="summary_large_image">` tag in the head (copy it from the template): `scripts/generate_og_images.py` anchors the `og:image`/`twitter:image` tags on it. Don't hand-write `og:image` — the publish pipeline runs that script (and `generate_article_audio.py`) once the draft is approved, and the share-preview image is built from your cover SVG + title, so a cover that only reads well at 800×340 inside the article is not enough: keep its focal element roughly centered, since the preview crops the sides.
+9. Propose the draft to the user before publishing — give an honest read on whether it's a good article, not just confirmation it's finished (this has been the established pattern: adapt, then an honest quality review, then wait for explicit publish approval).
 
 ## What you don't do
 

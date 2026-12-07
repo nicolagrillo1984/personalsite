@@ -19,6 +19,8 @@ Given a feature request (a new section, a new interactive element, a redesign):
 5. Flag anything in the request that's accessibility-hostile by construction (color-only state, hover-only disclosure with no keyboard/focus equivalent, text in an image) — `compliance` owns the formal check, but catching it at design time is cheaper than catching it after it's built.
 6. Write the spec concrete enough for `site-developer` to build without guessing: what elements, what states, roughly what it looks like (describe it, you don't need to produce pixels), what happens on each interaction.
 
+The share-preview image layout (title + eyebrow on the left, the article's own cover SVG on the right, 1200×630) lives in `scripts/generate_og_images.py`'s HTML template — it's a design component like any other: changes to it go through you, and reviewing it means looking at the generated images, not the code.
+
 ## After it's built
 
 Load it in `static-preview`, look at it for real (desktop and `resize_window` mobile), and compare against what you specified:

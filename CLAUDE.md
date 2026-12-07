@@ -193,6 +193,18 @@ CSS custom properties, defined in `assets/css/style.css` `:root`:
   unconditionally, so a missing file is a 404 the instant someone clicks
   listen. Unlike the KPI numbers, this isn't ongoing upkeep: the file never
   needs regenerating again unless the article's text itself changes.
+- Every blog article has its own 1200×630 share-preview image at
+  `assets/img/og/<slug>.jpg`, produced by `scripts/generate_og_images.py`:
+  it renders the article's eyebrow + title next to its own inline cover SVG
+  with headless Microsoft Edge (so the real web fonts are used; no new
+  Python deps beyond Pillow), then inserts/refreshes `og:image`,
+  `og:image:width/height/alt` and `twitter:image` in the article head,
+  anchored on the `twitter:card` tag — idempotent, safe to re-run. Articles
+  originally shipped without `og:image` (LinkedIn/WhatsApp previews had no
+  image) until the user noticed in Dec 2026. **Required publishing step**,
+  same as the audio: run it for the new slug before publishing, and again
+  whenever the title or cover changes (the image bakes the title in).
+  `blog/index.html` and the homepages use the shared `og-cover.jpg`.
 - **Collapsible sections for content that's valid but not worth showing by
   default** (e.g. full CV timeline, which duplicates LinkedIn): use native
   `<details class="collapsible-section"><summary>...</summary>...</details>`,
@@ -278,9 +290,10 @@ the rest of the change, and never got checked itself.
 - `blog/index.html` — article listing; `blog/<slug>/index.html` — articles.
 - `admin/index.html` — the git-based CMS.
 - `assets/css/style.css`, `assets/js/{main,news,analytics}.js`,
-  `assets/img/`, `assets/audio/` (pre-generated article narration mp3s,
-  see Content policy).
-- `scripts/` — dev-only tooling (e.g. `generate_article_audio.py`), not
-  deployed by GitHub Pages.
+  `assets/img/` (`assets/img/og/` = per-article share-preview images),
+  `assets/audio/` (pre-generated article narration mp3s, see Content policy).
+- `scripts/` — dev-only tooling (`generate_article_audio.py`,
+  `generate_og_images.py`); GitHub Pages serves the folder but no page
+  links to it.
 - `blogspot-theme/` — source for the Blogspot custom theme (not deployed by
   GitHub Pages; applied manually via the Blogger dashboard).

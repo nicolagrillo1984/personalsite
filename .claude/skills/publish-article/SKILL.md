@@ -29,9 +29,20 @@ Present the draft plus `ai-data-expert`'s findings to the user together, with yo
 
 Only if the article needs something beyond the standard template (a new component, a new embed) — spawn `ux-ui-designer` first to validate/spec the layout and interaction (don't let `site-developer` improvise the visual design), then `site-developer` to build exactly that. Most articles don't need either; don't spawn them out of habit.
 
+## 5b. Generate the article's assets (always, every article)
+
+Once the draft is approved and on disk, run both generators for the new slug, sequentially (never parallel — `edge-tts` drops connections under parallel load):
+
+```
+python scripts/generate_article_audio.py <slug>
+python scripts/generate_og_images.py <slug>
+```
+
+The first writes the narration `assets/audio/<slug>.mp3`; the second writes the 1200×630 share-preview `assets/img/og/<slug>.jpg` (cover SVG + title) and inserts the `og:image`/`twitter:image` tags into the article. Open the generated jpg with `Read` and check the title isn't clipped or overlapping the illustration. Re-run both if the title, cover or body text changes later.
+
 ## 6. Verification — `qa-tester`
 
-Spawn `qa-tester` to run its full checklist against the draft: console errors, mobile overflow, the cover renders, the new "Continua a leggere" links resolve both ways, RSS/sitemap entries are well-formed, and the `.article-copyright` notice + JSON-LD copyright fields are present. Get a pass/fail report, not a vibe check.
+Spawn `qa-tester` to run its full checklist against the draft: console errors, mobile overflow, the cover renders, the new "Continua a leggere" links resolve both ways, RSS/sitemap entries are well-formed, the `.article-copyright` notice + JSON-LD copyright fields are present, and the step-5b outputs exist (mp3, og image at 1200×630, og/twitter image tags). Get a pass/fail report, not a vibe check.
 
 ## 7. Compliance pass — `compliance`
 

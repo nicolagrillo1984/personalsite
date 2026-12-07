@@ -13,6 +13,8 @@ Each article's cover is designed individually in scripts/covers/<slug_with_under
         "meta":       HTML for the line under the title, e.g. a key number (optional)
         "text_width": width in px of the title column (optional, default 560)
         "loop":       seconds of the seamless animation loop (optional, default 6)
+        "thumb":      (x, y, width) of the blog-card crop on the canvas, 16:9 (optional, default: found
+                      automatically around the visual)
 
 Animations must be CSS animations (keyframes / transitions-free), infinite, with an iteration duration
 that divides "loop" and only negative delays, so the loop is seamless and frame 0 == the still image.
@@ -21,8 +23,10 @@ The script checks this and fails otherwise. SMIL (<animate>) is not allowed: it 
 Outputs, per article:
     assets/img/covers/<slug>.jpg  2400x1260 still (frame 0) - the social share preview (og:image)
     assets/img/covers/<slug>.mp4  1600x840 silent H.264 loop - shown animated at the top of the article
+    assets/img/covers/thumbs/<slug>.jpg  960x540 still of the visual alone (no title) - the blog-card image
 and, unless --no-wire, it rewrites in blog/<slug>/index.html: the .article-cover contents (a muted looping
-<video> with the jpg as poster) and the og:image / twitter:image tags. Re-running is idempotent.
+<video> with the jpg as poster) and the og:image / twitter:image tags; and in blog/index.html the article's
+card image (.blog-cover). Re-running is idempotent.
 Everything shared (palette, fonts, background, eyebrow + title read from the article) lives here.
 Rendering: headless Microsoft Edge driven over the DevTools protocol; encoding: ffmpeg (imageio-ffmpeg).
 """
@@ -40,13 +44,16 @@ from pathlib import Path
 
 import aiohttp
 import imageio_ffmpeg
-from PIL import Image
+from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parent.parent
 COVERS_SRC = ROOT / "scripts" / "covers"
 OUT_DIR = ROOT / "assets" / "img" / "covers"
+THUMB_DIR = OUT_DIR / "thumbs"
+BLOG_INDEX = ROOT / "blog" / "index.html"
 SITE = "https://nicolagrillo1984.github.io/personalsite"
 W, H = 1200, 630
+THUMB_W, THUMB_H = 960, 540
 STILL_SCALE, VIDEO_SCALE, FPS = 2, 4 / 3, 30
 EDGE_CANDIDATES = [
     Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
@@ -148,7 +155,54 @@ class Cdp:
         return base64.b64decode((await self("Page.captureScreenshot", params))["data"])
 
 
-async def render_files(slug: str, page_html: str, loop: float, exe: Path):
+HIDE_TEXT = "document.querySelector('.cv-text').style.visibility='hidden';"
+HIDE_VISUAL = ("document.querySelectorAll('.cover > *').forEach(e => {"
+               " if (!e.classList.contains('grid')) e.style.visibility = 'hidden'; });")
+SHOW_ALL = "document.querySelectorAll('.cover > *').forEach(e => e.style.visibility = '');"
+
+
+def thumb_crop(bbox, box=None):
+    """16:9 crop (in 1200x630 canvas px) around the visual's bounding box, or the design's own "thumb" box."""
+    if box:
+        x, y, w = box
+        h = w * THUMB_H / THUMB_W
+    else:
+        x0, y0, x1, y1 = bbox
+        pad = 28
+        x0, y0, x1, y1 = x0 - pad, y0 - pad, x1 + pad, y1 + pad
+        w, h = x1 - x0, y1 - y0
+        if w / h < THUMB_W / THUMB_H:
+            w = h * THUMB_W / THUMB_H
+        else:
+            h = w * THUMB_H / THUMB_W
+        if h > H:
+            h, w = H, H * THUMB_W / THUMB_H
+        x, y = (x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2
+    x, y = min(max(x, 0), W - w), min(max(y, 0), H - h)
+    return x, y, w, h
+
+
+async def render_thumb(cdp, slug: str, box):
+    """Blog-card thumbnail: frame 0 without the eyebrow/title/meta (the card prints those itself), cropped
+    16:9 around the technical visual. The visual's extent is found by diffing against the bare background."""
+    await cdp.eval(HIDE_TEXT)
+    with_visual = Image.open(io.BytesIO(await cdp.shot(1, "png"))).convert("RGB")
+    await cdp.eval(HIDE_VISUAL)
+    bare = Image.open(io.BytesIO(await cdp.shot(1, "png"))).convert("RGB")
+    await cdp.eval(SHOW_ALL + HIDE_TEXT)
+    diff = ImageChops.difference(with_visual, bare).convert("L").point(lambda v: 255 if v > 18 else 0)
+    bbox = diff.getbbox() or (0, 0, W, H)
+    x, y, w, h = thumb_crop(bbox, box)
+    full = Image.open(io.BytesIO(await cdp.shot(STILL_SCALE, "png"))).convert("RGB")
+    s = STILL_SCALE
+    thumb = full.crop((round(x * s), round(y * s), round((x + w) * s), round((y + h) * s)))
+    thumb = thumb.resize((THUMB_W, THUMB_H), Image.LANCZOS)
+    THUMB_DIR.mkdir(parents=True, exist_ok=True)
+    thumb.save(THUMB_DIR / f"{slug}.jpg", "JPEG", quality=84, optimize=True, progressive=True)
+    await cdp.eval(SHOW_ALL)
+
+
+async def render_files(slug: str, page_html: str, loop: float, exe: Path, thumb_box=None):
     still_path, video_path = OUT_DIR / f"{slug}.jpg", OUT_DIR / f"{slug}.mp4"
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
@@ -190,6 +244,7 @@ async def render_files(slug: str, page_html: str, loop: float, exe: Path):
                     if still.size != (W * STILL_SCALE, H * STILL_SCALE):
                         raise RuntimeError(f"unexpected still size {still.size}")
                     still.save(still_path, "JPEG", quality=90, optimize=True, progressive=True)
+                    await render_thumb(cdp, slug, thumb_box)
 
                     vw, vh = round(W * VIDEO_SCALE), round(H * VIDEO_SCALE)
                     ff = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-y", "-f", "image2pipe",
@@ -239,18 +294,35 @@ def wire_article(page: str, slug: str, title: str) -> str:
     return page[:anchor.start()] + tags + page[anchor.start():]
 
 
+def wire_blog_card(index: str, slug: str) -> str:
+    """Swap the card's cover (old inline SVG or a previous thumbnail) in blog/index.html for the thumbnail."""
+    card_re = re.compile(r'(<a class="blog-cover" href="%s/"[^>]*>)\s*(?:<svg.*?</svg>|<img [^>]*>)?\s*(</a>)' % re.escape(slug), re.S)
+    m = card_re.search(index)
+    if not m:
+        raise ValueError(f"{slug}: no .blog-cover card in blog/index.html")
+    img = (f'<img src="../assets/img/covers/thumbs/{slug}.jpg" alt="" width="{THUMB_W}" height="{THUMB_H}" '
+           f'loading="lazy" decoding="async">')
+    return index[:m.start()] + m.group(1) + img + m.group(2) + index[m.end():]
+
+
 async def render(slug: str, exe: Path, wire: bool):
     page = read_article(slug)
     title, eyebrow = article_text(page, slug)
     d = load_design(slug)
     doc = BASE.format(w=W, h=H, tw=d.get("text_width", 560), css=d.get("css", ""), visual=d["visual"],
                       eyebrow=html.escape(eyebrow), title=html.escape(title), meta=d.get("meta", ""))
-    files = await render_files(slug, doc, float(d.get("loop", 6)), exe)
+    files = await render_files(slug, doc, float(d.get("loop", 6)), exe, d.get("thumb"))
     if wire:
         new_page = wire_article(page, slug, title)
         if new_page != page:
             with (ROOT / "blog" / slug / "index.html").open("w", encoding="utf-8", newline="") as fh:
                 fh.write(new_page)
+        with BLOG_INDEX.open(encoding="utf-8", newline="") as fh:
+            index = fh.read()
+        new_index = wire_blog_card(index, slug)
+        if new_index != index:
+            with BLOG_INDEX.open("w", encoding="utf-8", newline="") as fh:
+                fh.write(new_index)
     return files
 
 

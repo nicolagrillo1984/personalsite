@@ -118,4 +118,4 @@ def build() -> dict:
 
     meta = ('<div class="big">50<span class="arr">→</span>10</div>'
             '<div class="big-lbl">persone per progetto: oggi → forse tra qualche anno</div>')
-    return {"visual": visual, "css": CSS, "meta": meta, "text_width": 560, "loop": LOOP}
+    return {"visual": visual, "css": CSS, "meta": meta, "text_width": 560, "thumb": (280, 20, 900), "loop": LOOP}

@@ -223,8 +223,15 @@ CSS custom properties, defined in `assets/css/style.css` `:root`:
   hand-drawn SVG illustration at the top of each article and an earlier
   auto-generated share image (`generate_og_images.py`, removed); before
   that, articles had shipped with no `og:image` at all. `blog/index.html`
-  and the homepages keep the shared `og-cover.jpg`; the blog cards keep
-  their own small SVG illustrations.
+  and the homepages keep the shared `og-cover.jpg`. The same script also
+  makes each article's **blog-card image**
+  (`assets/img/covers/thumbs/<slug>.jpg`, 960×540, frame 0 *without* the
+  eyebrow/title — the card prints those itself — cropped 16:9 around the
+  visual; a design can force the crop with a `"thumb": (x, y, width)` key)
+  and wires it into the card's `.blog-cover` in `blog/index.html` as a
+  static `<img>`, replacing the small hand-drawn SVGs the cards had before
+  (user's pick, Dec 2026: the visual alone, static — ten looping videos on
+  one listing page would be heavy and distracting).
 - **Collapsible sections for content that's valid but not worth showing by
   default** (e.g. full CV timeline, which duplicates LinkedIn): use native
   `<details class="collapsible-section"><summary>...</summary>...</details>`,

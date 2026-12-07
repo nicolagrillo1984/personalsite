@@ -5,6 +5,15 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  /* ---------- Animated article covers: still poster only when reduced motion is requested ---------- */
+  if (reduceMotion) {
+    document.querySelectorAll("video.tech-cover").forEach(function (v) {
+      v.removeAttribute("autoplay");
+      v.pause();
+      v.currentTime = 0;
+    });
+  }
+
   /* ---------- Nav scroll state ---------- */
   var nav = document.querySelector(".nav");
   var onScroll = function () {

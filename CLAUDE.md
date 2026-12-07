@@ -193,18 +193,38 @@ CSS custom properties, defined in `assets/css/style.css` `:root`:
   unconditionally, so a missing file is a 404 the instant someone clicks
   listen. Unlike the KPI numbers, this isn't ongoing upkeep: the file never
   needs regenerating again unless the article's text itself changes.
-- Every blog article has its own 1200×630 share-preview image at
-  `assets/img/og/<slug>.jpg`, produced by `scripts/generate_og_images.py`:
-  it renders the article's eyebrow + title next to its own inline cover SVG
-  with headless Microsoft Edge (so the real web fonts are used; no new
-  Python deps beyond Pillow), then inserts/refreshes `og:image`,
-  `og:image:width/height/alt` and `twitter:image` in the article head,
-  anchored on the `twitter:card` tag — idempotent, safe to re-run. Articles
-  originally shipped without `og:image` (LinkedIn/WhatsApp previews had no
-  image) until the user noticed in Dec 2026. **Required publishing step**,
-  same as the audio: run it for the new slug before publishing, and again
-  whenever the title or cover changes (the image bakes the title in).
-  `blog/index.html` and the homepages use the shared `og-cover.jpg`.
+- Every blog article has a bespoke **animated technical cover**: a real,
+  article-specific technical visual (a plot of real data/a real function, a
+  diagram, a formula, a code snippet) next to the article's eyebrow and
+  title, in the site's style, with a calm seamless CSS animation. The user
+  asked for it on every article (Dec 2026), visible in the article and used
+  when sharing. One design per article in
+  `scripts/covers/<slug_with_underscores>.py` (a `build()` returning the
+  visual's HTML/CSS); `scripts/render_cover.py` supplies everything shared
+  (palette, fonts, background, eyebrow + title read from the article),
+  drives headless Edge frame by frame and produces:
+  `assets/img/covers/<slug>.jpg` (2400×1260 still = frame 0) used as the
+  article's `og:image`/`twitter:image` — **link previews on LinkedIn,
+  WhatsApp, X and Facebook are always static images**, so the animation
+  can't live there — and `assets/img/covers/<slug>.mp4` (1600×840 silent
+  6s H.264 loop, ~200KB) which it wires into the article's
+  `.article-cover--tech` block between `<!--COVER:START-->`/`<!--COVER:END-->`
+  as `<video autoplay muted loop playsinline>` with the jpg as poster;
+  `main.js` pauses it on the poster under `prefers-reduced-motion`.
+  Animations must be CSS (no SMIL), infinite, with durations dividing the
+  loop and only negative delays — the script verifies it, so frame 0 and
+  the loop seam are always clean. Plotted data must be computed, not faked
+  (the Riemann cover computes Hardy's Z(t) and asserts it vanishes at the
+  known zeros), and no on-image caption may claim more than the article —
+  the first draft of the Riemann cover said "verificata formalmente" under
+  the proof and `ux-ui-designer` correctly flagged it as overstating an
+  article that says peer review is still open. **Required publishing step**
+  (publish-article skill, step 5c). This replaced, the same day, both the
+  hand-drawn SVG illustration at the top of each article and an earlier
+  auto-generated share image (`generate_og_images.py`, removed); before
+  that, articles had shipped with no `og:image` at all. `blog/index.html`
+  and the homepages keep the shared `og-cover.jpg`; the blog cards keep
+  their own small SVG illustrations.
 - **Collapsible sections for content that's valid but not worth showing by
   default** (e.g. full CV timeline, which duplicates LinkedIn): use native
   `<details class="collapsible-section"><summary>...</summary>...</details>`,
@@ -290,10 +310,11 @@ the rest of the change, and never got checked itself.
 - `blog/index.html` — article listing; `blog/<slug>/index.html` — articles.
 - `admin/index.html` — the git-based CMS.
 - `assets/css/style.css`, `assets/js/{main,news,analytics}.js`,
-  `assets/img/` (`assets/img/og/` = per-article share-preview images),
+  `assets/img/` (`assets/img/covers/` = per-article animated technical
+  covers: jpg still + mp4 loop),
   `assets/audio/` (pre-generated article narration mp3s, see Content policy).
 - `scripts/` — dev-only tooling (`generate_article_audio.py`,
-  `generate_og_images.py`); GitHub Pages serves the folder but no page
-  links to it.
+  `render_cover.py` + per-article designs in `scripts/covers/`); GitHub
+  Pages serves the folder but no page links to it.
 - `blogspot-theme/` — source for the Blogspot custom theme (not deployed by
   GitHub Pages; applied manually via the Blogger dashboard).

@@ -11,7 +11,7 @@ You may sub-delegate (e.g. drafting alternative share-copy angles in parallel) w
 
 ## What this covers
 
-- Share copy for a new article (LinkedIn post text, not the article itself). Every article has its own share-preview image (`assets/img/og/<slug>.jpg`, from `scripts/generate_og_images.py`); before the user posts, suggest checking the live preview with LinkedIn's Post Inspector, which also forces LinkedIn to refresh a cached old preview.
+- Share copy for a new article (LinkedIn post text, not the article itself). Every article's share preview is its technical cover (`assets/img/covers/<slug>.jpg`; the page also shows it animated, from the `.mp4` next to it). Link previews on social networks are always static. Before the user posts, suggest checking the live preview with LinkedIn's Post Inspector, which also forces LinkedIn to refresh a cached old preview. For a richer post, the `.mp4` loop can also be uploaded as a native LinkedIn video, with the link in the text.
 - Keeping brand assets current: the LinkedIn banner (`assets/img/linkedin-banner.jpg`) and the Blogspot theme (`blogspot-theme/`) should stay visually consistent with the main site's design system if either changes. Regenerate images with the same Pillow-script pattern already used (dark palette, Bricolage Grotesque/Inter, the spark-node motif) rather than a new visual style.
 - Publishing cadence suggestions — this project's own lesson learned: 1 article/month consistently beats 4 in a row then silence.
 - Flagging low-cost, high-impact distribution moves (e.g. the Blogspot-as-bridge move, submitting to Search Console) over anything that risks the site's credibility.

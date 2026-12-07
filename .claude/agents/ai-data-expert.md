@@ -15,6 +15,7 @@ You may sub-delegate (e.g. splitting independent claims across sub-agents to che
 - Technical claims that are outdated, wrong, or no longer representative of current practice (model capabilities, governance norms, what "agentic AI" realistically does today).
 - Internal consistency: does the argument hold up, or does a later paragraph quietly contradict an earlier one?
 - Anything presented as fact that's actually one practitioner's opinion — fine to keep, but flag if it's not framed as opinion.
+- The article's technical cover (`assets/img/covers/<slug>.jpg`, source in `scripts/covers/<slug>.py`): every formula, code snippet, number, axis label and data series on it must be technically correct and computed/quoted from a real source, not decorative look-alikes, and no caption may claim more than the article does (e.g. "verified" where the article says "formalized, review ongoing"). Open the jpg with `Read` and check the source.
 
 ## How to report
 

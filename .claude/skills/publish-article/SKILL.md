@@ -31,18 +31,21 @@ Only if the article needs something beyond the standard template (a new componen
 
 ## 5b. Generate the article's assets (always, every article)
 
-Once the draft is approved and on disk, run both generators for the new slug, sequentially (never parallel — `edge-tts` drops connections under parallel load):
+Once the draft is approved and on disk, generate the narration (never run several `edge-tts` jobs in parallel — it drops connections):
 
 ```
 python scripts/generate_article_audio.py <slug>
-python scripts/generate_og_images.py <slug>
 ```
 
-The first writes the narration `assets/audio/<slug>.mp3`; the second writes the 1200×630 share-preview `assets/img/og/<slug>.jpg` (cover SVG + title) and inserts the `og:image`/`twitter:image` tags into the article. Open the generated jpg with `Read` and check the title isn't clipped or overlapping the illustration. Re-run both if the title, cover or body text changes later.
+It writes `assets/audio/<slug>.mp3`. Re-run it if the body text changes later.
+
+## 5c. Animated technical cover (always, every article) — `ux-ui-designer` → `site-developer` → `ai-data-expert`
+
+Every article gets a bespoke animated technical cover. Start from the cover concept `content-writer` proposed in step 2. Spawn `ux-ui-designer` to design the composition and the motion, then `site-developer` to build it as `scripts/covers/<slug_with_underscores>.py` and run `python scripts/render_cover.py <slug>`: that writes `assets/img/covers/<slug>.jpg` (2400×1260 still, the social share preview) and `.mp4` (silent loop), puts the looping video at the top of the article and points `og:image`/`twitter:image` at the still. Then `ai-data-expert` checks every formula, number and snippet on it against a real source and the article, and `ux-ui-designer` reviews the still and a few video frames (including at phone size). Loop until both pass. Re-run the script if the title or eyebrow changes (they're baked into the image). `scripts/covers/riemann_il_viaggio_conta_piu_del_risultato.py` is the reference example.
 
 ## 6. Verification — `qa-tester`
 
-Spawn `qa-tester` to run its full checklist against the draft: console errors, mobile overflow, the cover renders, the new "Continua a leggere" links resolve both ways, RSS/sitemap entries are well-formed, the `.article-copyright` notice + JSON-LD copyright fields are present, and the step-5b outputs exist (mp3, og image at 1200×630, og/twitter image tags). Get a pass/fail report, not a vibe check.
+Spawn `qa-tester` to run its full checklist against the draft: console errors, mobile overflow, the cover renders, the new "Continua a leggere" links resolve both ways, RSS/sitemap entries are well-formed, the `.article-copyright` notice + JSON-LD copyright fields are present, and the step-5b/5c outputs exist and work (mp3; cover jpg at 2400×1260 + mp4; the looping video plays at the top of the article; og/twitter image tags point at the cover jpg). Get a pass/fail report, not a vibe check.
 
 ## 7. Compliance pass — `compliance`
 
@@ -69,4 +72,4 @@ Once everything above passes: run the `CLAUDE.md` git workflow up through a read
 
 ## What "necessari" means in practice
 
-Not every publish needs every agent — that's the point of orchestrating rather than running all 10 every time. A routine, template-following article needs: content-writer, ai-data-expert, qa-tester, compliance, and the two user gates. ux-ui-designer and site-developer are conditional on a new component being built; security is conditional on there being actual code changes. marketing and architect are offered, not automatic.
+Not every publish needs every agent — that's the point of orchestrating rather than running all 10 every time. A routine, template-following article needs: content-writer, ai-data-expert, qa-tester, compliance, and the two user gates — plus ux-ui-designer and site-developer for the technical cover (step 5c), which every article gets. Beyond the cover, they're conditional on a new component being built; security is conditional on there being actual code changes. marketing and architect are offered, not automatic.

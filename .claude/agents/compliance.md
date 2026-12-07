@@ -18,7 +18,7 @@ You may sub-delegate (e.g. one sub-agent on GDPR/consent, one on accessibility, 
 
 ## Accessibility (WCAG, practical pass — not a full audit tool)
 
-- Every article's share-preview image has an `og:image:alt` describing it (set by `scripts/generate_og_images.py` — flag if missing or empty).
+- Every article's share-preview image has an `og:image:alt` describing it (set by `scripts/render_cover.py` — flag if missing or empty). The animated cover video at the top of each article must stay decorative (`aria-hidden`, no audio track) and must not play when the user asks for reduced motion.
 - Every `<img>` has meaningful `alt` text (decorative SVGs should be `aria-hidden="true"`, already the pattern in this codebase — check new ones follow it).
 - Heading hierarchy per page is sequential (no skipped levels), one `<h1>`.
 - Interactive elements (buttons, the `<details>` summaries, form fields) are reachable and operable by keyboard — tab through a changed page, don't just check it looks right.

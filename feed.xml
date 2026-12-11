@@ -6,7 +6,15 @@
   <atom:link href="https://nicolagrillo1984.github.io/personalsite/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Data, AI &amp; CRM Systems: note, casi e riflessioni su come portare l'intelligenza artificiale dalla sperimentazione al valore misurabile in azienda.</description>
   <language>it</language>
-  <lastBuildDate>Thu, 03 Dec 2026 10:00:00 +0100</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 10:00:00 +0100</lastBuildDate>
+
+  <item>
+    <title>Contro l'ansia dell'ultimo modello: conta sapere cosa chiedere e riconoscere la risposta giusta</title>
+    <link>https://nicolagrillo1984.github.io/personalsite/blog/contro-ansia-ultimo-modello/</link>
+    <guid>https://nicolagrillo1984.github.io/personalsite/blog/contro-ansia-ultimo-modello/</guid>
+    <description>Gli strumenti di AI sono di tutti: il valore si sposta su basi, dominio e giudizio. Perché “funziona” non vuol dire “è sicuro”, e cosa fare in pratica.</description>
+    <pubDate>Sat, 12 Dec 2026 10:00:00 +0100</pubDate>
+  </item>
 
   <item>
     <title>L'AI e la matematica in un percorso tracciato</title>

@@ -533,6 +533,29 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .article-prose ul, .article-prose ol{ margin:0 0 22px; padding-left:22px; display:flex; flex-direction:column; gap:10px; }
 .article-prose li{ padding-left:4px; }
 .article-prose strong{ color:var(--ink); font-weight:600; }
+/* inline links in article prose: always underlined (colour alone isn't enough vs --ink-dim) */
+.article-prose a{
+  color:var(--accent-strong);
+  text-decoration:underline;
+  text-decoration-color:rgba(138,166,255,.55);
+  text-decoration-thickness:max(1px,.06em);
+  text-underline-offset:.2em;
+  text-decoration-skip-ink:auto;
+  transition:text-decoration-color .2s var(--ease-soft);
+}
+.article-prose a:hover,
+.article-prose a:focus-visible{
+  text-decoration-color:var(--accent-strong);
+  text-decoration-thickness:max(2px,.1em);
+}
+/* strong/em inside a link keep the link colour (.article-prose strong sets --ink) */
+.article-prose a strong, .article-prose a em{ color:inherit; }
+/* external links (all open in a new tab): small arrow drawn in the link's own right padding, so it never
+   wraps alone or gets underlined; the "(si apre in una nuova scheda)" note is an .sr-only span in the HTML */
+.article-prose a[target="_blank"]{
+  padding-right:.95em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%238aa6ff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l5-5M4.5 3.5h4v4'/%3E%3C/svg%3E") no-repeat right .08em center / .62em .62em;
+}
 .article-prose blockquote{
   margin:36px 0; padding:4px 0 4px 24px; border-left:3px solid var(--accent);
   font-family:"Bricolage Grotesque",sans-serif; font-size:clamp(20px,2.6vw,25px); font-weight:600;

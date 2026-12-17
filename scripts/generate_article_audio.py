@@ -48,6 +48,7 @@ class ArticleTextExtractor(HTMLParser):
         self.in_h1 = False
         self.prose_depth = None     # tag-nesting depth at which .article-prose opened
         self.capture_depth = None   # tag-nesting depth at which the current spoken tag opened
+        self.figure_depth = None    # inside a <figure> (diagrams): visual only, never narrated
         self.buffer = []
         self.chunks = []
 
@@ -71,7 +72,9 @@ class ArticleTextExtractor(HTMLParser):
             self.buffer = []
         if tag == "div" and self.prose_depth is None and self._has_class(attrs, "article-prose"):
             self.prose_depth = self.depth
-        if self.prose_depth is not None and self.capture_depth is None and tag in SPOKEN_TAGS:
+        if tag == "figure" and self.prose_depth is not None and self.figure_depth is None:
+            self.figure_depth = self.depth
+        if self.prose_depth is not None and self.figure_depth is None and self.capture_depth is None and tag in SPOKEN_TAGS:
             self.capture_depth = self.depth
             self.buffer = []
 
@@ -88,6 +91,8 @@ class ArticleTextExtractor(HTMLParser):
         if self.capture_depth is not None and self.depth == self.capture_depth:
             self._flush()
             self.capture_depth = None
+        if self.figure_depth is not None and self.depth == self.figure_depth:
+            self.figure_depth = None
         if self.prose_depth is not None and self.depth == self.prose_depth:
             self.prose_depth = None
         self.depth -= 1

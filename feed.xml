@@ -6,7 +6,15 @@
   <atom:link href="https://nicolagrillo1984.github.io/personalsite/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Data, AI &amp; CRM Systems: note, casi e riflessioni su come portare l'intelligenza artificiale dalla sperimentazione al valore misurabile in azienda.</description>
   <language>it</language>
-  <lastBuildDate>Sat, 12 Dec 2026 10:00:00 +0100</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 10:00:00 +0100</lastBuildDate>
+
+  <item>
+    <title>Dal software as a service all'outcome as a service</title>
+    <link>https://nicolagrillo1984.github.io/personalsite/blog/dal-saas-all-outcome-as-a-service/</link>
+    <guid>https://nicolagrillo1984.github.io/personalsite/blog/dal-saas-all-outcome-as-a-service/</guid>
+    <description>Se costruire software è alla portata di molti, il valore si sposta sul risultato. Un sito rifatto in meno di quattro ore mostra dove serve competenza.</description>
+    <pubDate>Thu, 17 Dec 2026 10:00:00 +0100</pubDate>
+  </item>
 
   <item>
     <title>Contro l'ansia dell'ultimo modello: conta sapere cosa chiedere e riconoscere la risposta giusta</title>

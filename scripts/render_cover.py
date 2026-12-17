@@ -15,6 +15,11 @@ Each article's cover is designed individually in scripts/covers/<slug_with_under
         "loop":       seconds of the seamless animation loop (optional, default 6)
         "thumb":      (x, y, width) of the blog-card crop on the canvas, 16:9 (optional, default: found
                       automatically around the visual)
+        "share":      {"css": ..., "visual": ..., "meta": ...} (optional) - a dedicated link-preview image
+                      (1200x627, the LinkedIn/Open Graph ratio): frame 0 of the same page, on a 627px-high
+                      canvas, with this extra CSS appended (e.g. to hide or move cover-only elements) and this
+                      extra HTML added to the visual (e.g. a byline and a "read the article" pill); "meta"
+                      replaces the cover's meta line if given
 
 Animations must be CSS animations (keyframes / transitions-free), infinite, with an iteration duration
 that divides "loop" and only negative delays, so the loop is seamless and frame 0 == the still image.
@@ -24,15 +29,18 @@ Outputs, per article:
     assets/img/covers/<slug>.jpg  2400x1260 still (frame 0) - the social share preview (og:image)
     assets/img/covers/<slug>.mp4  1600x840 silent H.264 loop - shown animated at the top of the article
     assets/img/covers/thumbs/<slug>.jpg  960x540 still of the visual alone (no title) - the blog-card image
+    assets/img/covers/<slug>-share.jpg  2400x1254 share image - only for designs with a "share" key
 and, unless --no-wire, it rewrites in blog/<slug>/index.html: the .article-cover contents (a muted looping
-<video> with the jpg as poster) and the og:image / twitter:image tags; and in blog/index.html the article's
-card image (.blog-cover). Re-running is idempotent.
+<video> with the jpg as poster) and the og:image / twitter:image tags (the -share.jpg when the design has
+one, otherwise the cover jpg); and in blog/index.html the article's card image (.blog-cover). Re-running is
+idempotent.
 Everything shared (palette, fonts, background, eyebrow + title read from the article) lives here.
 Rendering: headless Microsoft Edge driven over the DevTools protocol; encoding: ffmpeg (imageio-ffmpeg).
 """
 
 import asyncio
 import base64
+import contextlib
 import html
 import importlib.util
 import io
@@ -53,6 +61,7 @@ THUMB_DIR = OUT_DIR / "thumbs"
 BLOG_INDEX = ROOT / "blog" / "index.html"
 SITE = "https://nicolagrillo1984.github.io/personalsite"
 W, H = 1200, 630
+SHARE_H = 627  # 1.91:1, the Open Graph / LinkedIn link-preview ratio
 THUMB_W, THUMB_H = 960, 540
 STILL_SCALE, VIDEO_SCALE, FPS = 2, 4 / 3, 30
 EDGE_CANDIDATES = [
@@ -66,6 +75,9 @@ BASE = """<!doctype html><html lang="it"><head><meta charset="UTF-8">
 <style>
 :root{{--bg:#121214;--bg-soft:#1a1a1d;--surface:#1c1c20;--panel:#0a0a0b;--ink:#f3f1ea;--ink-dim:#aba79c;--ink-faint:#747068;
   --line:rgba(243,241,234,.1);--accent:#5b84ff;--accent-strong:#8aa6ff;--accent-2:#e08a4e;--cyan:#5ee7ff;--cyan-soft:#8ff0ff;--violet:#c9b6ff}}
+/* a Windows contrast theme would otherwise make headless Edge render in forced-colors mode
+   (no backgrounds/shadows, white borders) */
+html{{forced-color-adjust:none;color-scheme:dark}}
 html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden;background:var(--bg)}}
 .cover{{position:relative;width:{w}px;height:{h}px;overflow:hidden;
   background:radial-gradient(70% 80% at 100% 0%, rgba(91,132,255,.22), transparent 60%),
@@ -147,9 +159,9 @@ class Cdp:
             raise RuntimeError(f"JS error: {r['exceptionDetails']}")
         return r.get("result", {}).get("value")
 
-    async def shot(self, scale, fmt):
-        await self("Emulation.setDeviceMetricsOverride", {"width": W, "height": H, "deviceScaleFactor": scale, "mobile": False})
-        params = {"format": fmt, "clip": {"x": 0, "y": 0, "width": W, "height": H, "scale": 1}}
+    async def shot(self, scale, fmt, h=H):
+        await self("Emulation.setDeviceMetricsOverride", {"width": W, "height": h, "deviceScaleFactor": scale, "mobile": False})
+        params = {"format": fmt, "clip": {"x": 0, "y": 0, "width": W, "height": h, "scale": 1}}
         if fmt == "jpeg":
             params["quality"] = 93
         return base64.b64decode((await self("Page.captureScreenshot", params))["data"])
@@ -202,15 +214,15 @@ async def render_thumb(cdp, slug: str, box):
     await cdp.eval(SHOW_ALL)
 
 
-async def render_files(slug: str, page_html: str, loop: float, exe: Path, thumb_box=None):
-    still_path, video_path = OUT_DIR / f"{slug}.jpg", OUT_DIR / f"{slug}.mp4"
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+@contextlib.asynccontextmanager
+async def edge_page(page_html: str, exe: Path, h: int = H):
+    """Headless Edge with page_html loaded (fonts ready, two frames painted); yields a Cdp session."""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         src = Path(tmp) / "cover.html"
         src.write_text(page_html, encoding="utf-8")
         profile = Path(tmp) / "profile"
         proc = subprocess.Popen([str(exe), "--headless=new", "--remote-debugging-port=0", f"--user-data-dir={profile}",
-                                 "--hide-scrollbars", "--disable-gpu", f"--window-size={W},{H}", "about:blank"],
+                                 "--hide-scrollbars", "--disable-gpu", f"--window-size={W},{h}", "about:blank"],
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             port_file = profile / "DevToolsActivePort"
@@ -229,43 +241,62 @@ async def render_files(slug: str, page_html: str, loop: float, exe: Path, thumb_
                 async with http.ws_connect(pages[0]["webSocketDebuggerUrl"], max_msg_size=0) as ws:
                     cdp = Cdp(ws)
                     await cdp("Page.enable")
-                    await cdp("Emulation.setDeviceMetricsOverride", {"width": W, "height": H, "deviceScaleFactor": 1, "mobile": False})
+                    await cdp("Emulation.setDeviceMetricsOverride", {"width": W, "height": h, "deviceScaleFactor": 1, "mobile": False})
                     await cdp("Page.navigate", {"url": src.as_uri()})
                     await asyncio.sleep(0.8)
                     await cdp.eval("document.fonts.ready.then(() => true)", await_promise=True)
                     await cdp.eval("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))", await_promise=True)
-                    check = await cdp.eval(CHECK_LOOP % (loop * 1000))
-                    if '"bad":[]' not in check:
-                        raise ValueError(f"{slug}: animations don't loop seamlessly in {loop}s: {check}")
-
-                    await cdp.eval(SET_TIME % 0)
-                    png = await cdp.shot(STILL_SCALE, "png")
-                    still = Image.open(io.BytesIO(png)).convert("RGB")
-                    if still.size != (W * STILL_SCALE, H * STILL_SCALE):
-                        raise RuntimeError(f"unexpected still size {still.size}")
-                    still.save(still_path, "JPEG", quality=90, optimize=True, progressive=True)
-                    await render_thumb(cdp, slug, thumb_box)
-
-                    vw, vh = round(W * VIDEO_SCALE), round(H * VIDEO_SCALE)
-                    ff = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-y", "-f", "image2pipe",
-                                           "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "-",
-                                           "-vf", f"scale={vw}:{vh}:in_range=pc:out_range=tv,format=yuv420p",
-                                           "-c:v", "libx264", "-preset", "slow", "-crf", "25", "-tune", "animation",
-                                           "-color_range", "tv", "-an", "-movflags", "+faststart", str(video_path)],
-                                          stdin=subprocess.PIPE)
-                    for f in range(round(loop * FPS)):
-                        await cdp.eval(SET_TIME % (f * 1000 / FPS))
-                        ff.stdin.write(await cdp.shot(VIDEO_SCALE, "jpeg"))
-                    ff.stdin.close()
-                    if ff.wait() != 0:
-                        raise RuntimeError("ffmpeg failed")
+                    yield cdp
         finally:
             proc.terminate()
             proc.wait(timeout=15)
+
+
+async def render_files(slug: str, page_html: str, loop: float, exe: Path, thumb_box=None):
+    still_path, video_path = OUT_DIR / f"{slug}.jpg", OUT_DIR / f"{slug}.mp4"
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    async with edge_page(page_html, exe) as cdp:
+        check = await cdp.eval(CHECK_LOOP % (loop * 1000))
+        if '"bad":[]' not in check:
+            raise ValueError(f"{slug}: animations don't loop seamlessly in {loop}s: {check}")
+
+        await cdp.eval(SET_TIME % 0)
+        png = await cdp.shot(STILL_SCALE, "png")
+        still = Image.open(io.BytesIO(png)).convert("RGB")
+        if still.size != (W * STILL_SCALE, H * STILL_SCALE):
+            raise RuntimeError(f"unexpected still size {still.size}")
+        still.save(still_path, "JPEG", quality=90, optimize=True, progressive=True)
+        await render_thumb(cdp, slug, thumb_box)
+
+        vw, vh = round(W * VIDEO_SCALE), round(H * VIDEO_SCALE)
+        ff = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-y", "-f", "image2pipe",
+                               "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "-",
+                               "-vf", f"scale={vw}:{vh}:in_range=pc:out_range=tv,format=yuv420p",
+                               "-c:v", "libx264", "-preset", "slow", "-crf", "25", "-tune", "animation",
+                               "-color_range", "tv", "-an", "-movflags", "+faststart", str(video_path)],
+                              stdin=subprocess.PIPE)
+        for f in range(round(loop * FPS)):
+            await cdp.eval(SET_TIME % (f * 1000 / FPS))
+            ff.stdin.write(await cdp.shot(VIDEO_SCALE, "jpeg"))
+        ff.stdin.close()
+        if ff.wait() != 0:
+            raise RuntimeError("ffmpeg failed")
     return still_path, video_path
 
 
-def wire_article(page: str, slug: str, title: str) -> str:
+async def render_share(slug: str, page_html: str, exe: Path) -> Path:
+    """The dedicated link-preview image: frame 0 of the share variant of the page, 1200x627 at 2x."""
+    share_path = OUT_DIR / f"{slug}-share.jpg"
+    async with edge_page(page_html, exe, SHARE_H) as cdp:
+        await cdp.eval(SET_TIME % 0)
+        img = Image.open(io.BytesIO(await cdp.shot(STILL_SCALE, "png", SHARE_H))).convert("RGB")
+        if img.size != (W * STILL_SCALE, SHARE_H * STILL_SCALE):
+            raise RuntimeError(f"unexpected share image size {img.size}")
+        img.save(share_path, "JPEG", quality=90, optimize=True, progressive=True)
+    return share_path
+
+
+def wire_article(page: str, slug: str, title: str, share: bool = False) -> str:
     nl = "\r\n" if "\r\n" in page else "\n"
     rel = f"../../assets/img/covers/{slug}"
     video = (f'<!--COVER:START--><video class="tech-cover" src="{rel}.mp4" poster="{rel}.jpg" width="1600" height="840" '
@@ -278,12 +309,12 @@ def wire_article(page: str, slug: str, title: str) -> str:
     block = f'<div class="article-cover article-cover--tech reveal"{m.group(1)}>{nl}{indent}  {video}{nl}{indent}</div>'
     page = page[:m.start()] + block + page[m.end():]
 
-    url = f"{SITE}/assets/img/covers/{slug}.jpg"
+    url = f"{SITE}/assets/img/covers/{slug}{'-share' if share else ''}.jpg"
     alt = html.escape(f"Copertina dell'articolo: {title}", quote=True)
     tags = nl.join([
         f'<meta property="og:image" content="{url}">',
         f'<meta property="og:image:width" content="{W * STILL_SCALE}">',
-        f'<meta property="og:image:height" content="{H * STILL_SCALE}">',
+        f'<meta property="og:image:height" content="{(SHARE_H if share else H) * STILL_SCALE}">',
         f'<meta property="og:image:alt" content="{alt}">',
         f'<meta name="twitter:image" content="{url}">',
     ]) + nl
@@ -312,8 +343,16 @@ async def render(slug: str, exe: Path, wire: bool):
     doc = BASE.format(w=W, h=H, tw=d.get("text_width", 560), css=d.get("css", ""), visual=d["visual"],
                       eyebrow=html.escape(eyebrow), title=html.escape(title), meta=d.get("meta", ""))
     files = await render_files(slug, doc, float(d.get("loop", 6)), exe, d.get("thumb"))
+    share = d.get("share")
+    if share:
+        share_doc = BASE.format(w=W, h=SHARE_H, tw=d.get("text_width", 560),
+                                css=d.get("css", "") + share.get("css", ""), visual=d["visual"] + share.get("visual", ""),
+                                eyebrow=html.escape(eyebrow), title=html.escape(title),
+                                meta=share.get("meta", d.get("meta", "")))
+        share_path = await render_share(slug, share_doc, exe)
+        print(f"     {slug}: {share_path.stat().st_size // 1024}KB share jpg")
     if wire:
-        new_page = wire_article(page, slug, title)
+        new_page = wire_article(page, slug, title, bool(share))
         if new_page != page:
             with (ROOT / "blog" / slug / "index.html").open("w", encoding="utf-8", newline="") as fh:
                 fh.write(new_page)

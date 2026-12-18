@@ -67,7 +67,7 @@ Once everything above passes: run the `CLAUDE.md` git workflow up through a read
 
 ## 11. After publish (offer, don't force)
 
-- Offer `marketing` to draft LinkedIn share copy for the new article.
+- Offer the LinkedIn post: `linkedin-post-designer` prepares it in the author's house format (short paste-ready text with a bold hook + the animated cover as a GIF with a headline on the article's thesis, from `scripts/render_linkedin_post.py`), with `marketing` for angle/timing if needed.
 - Only call `architect` to update `CLAUDE.md` if this article was structurally significant (new section type, new cross-link pattern, a policy decision) — a routine article following the existing template isn't.
 
 ## What "necessari" means in practice

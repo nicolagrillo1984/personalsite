@@ -7,12 +7,36 @@ site on the default domain — no custom domain is owned, never reference
 
 ## Agents & the publish pipeline
 
-`.claude/agents/` defines 10 specialized roles: architect, content-writer,
+`.claude/agents/` defines 12 specialized roles: architect, content-writer,
 ai-data-expert, ux-ui-designer, site-developer, qa-tester, analytics-analyst,
-marketing, compliance, security — each file documents its own scope and what
-it hands off to whom. Default autonomy level across all of them: **propose,
-then the user approves** — no agent commits/pushes or publishes content on
-its own judgment call.
+marketing, linkedin-post-designer, seo-geo-specialist (search visibility:
+technical SEO + being cited by AI answer engines; added Dec 2026),
+compliance, security — each file documents
+its own scope and what it hands off to whom. Default autonomy level across
+all of them: **propose, then the user approves** — no agent commits/pushes
+or publishes content on its own judgment call.
+
+`linkedin-post-designer` (added Dec 2026, at the user's request) prepares
+each article's LinkedIn post in the house format, learned from the user's
+feedback and from his first real post:
+- **Media:** the article's **animated cover in its original dark style**
+  as a looping GIF, recomposed at 1200×1068 (1.125:1) with a short
+  headline about the article's **thesis/paradigm, not its anecdote** (one
+  line underlined in the warm accent) above the cover's visual. Rejected
+  along the way: a headline-on-white square ("non usare lo sfondo bianco,
+  lascia l'immagine animata e lo stile originale"; "parla del paradigma
+  non del sito") and the 1.9:1 cover ratio, which LinkedIn's mobile
+  composer cropped on both sides, cutting the headline.
+- **Text:** short, paste-ready, given inline (not as a file); opens on the
+  thesis (no bold hook repeating the GIF's headline); ends with
+  "👉 Qui l'articolo completo." + the link; no hashtags — the form the
+  user actually posted.
+
+The media is always made by `scripts/render_linkedin_post.py <slug>`
+(headline in `scripts/linkedin/<slug_with_underscores>.json`), never by
+hand; outputs go to `_export/<slug>/`. Trade-off: an uploaded GIF is not
+clickable on LinkedIn and replaces the link-preview card (the article's
+og:image); the link stays in the text.
 
 `ux-ui-designer` validates/specifies a new component or interaction pattern
 *before* `site-developer` builds it (layout, states, consistency with the

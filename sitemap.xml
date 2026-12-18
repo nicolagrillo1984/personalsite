@@ -4,6 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/</loc>
+    <lastmod>2026-11-03</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://nicolagrillo1984.github.io/personalsite/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nicolagrillo1984.github.io/personalsite/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nicolagrillo1984.github.io/personalsite/"/>
@@ -16,6 +17,7 @@
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/en/</loc>
+    <lastmod>2026-11-03</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://nicolagrillo1984.github.io/personalsite/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nicolagrillo1984.github.io/personalsite/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nicolagrillo1984.github.io/personalsite/"/>
@@ -24,71 +26,85 @@
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/dal-saas-all-outcome-as-a-service/</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/contro-ansia-ultimo-modello/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/riemann-il-viaggio-conta-piu-del-risultato/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/rag-pesi-o-entrambe/</loc>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/prima-degli-agenti-le-basi/</loc>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/due-giorni-un-mese-adozione-ai/</loc>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/agente-ai-responsabilita-produzione/</loc>
+    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/ai-organizzazione-team-ad-hoc/</loc>
+    <lastmod>2026-10-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/agente-ai-punto-debole/</loc>
+    <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/nuovi-mestieri-ai/</loc>
+    <lastmod>2026-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/deepseek-v3-multi-token-prediction/</loc>
+    <lastmod>2026-08-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/roi-ai-e-un-metodo/</loc>
+    <lastmod>2026-07-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/shadow-ai-sul-lavoro/</loc>
+    <lastmod>2026-07-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

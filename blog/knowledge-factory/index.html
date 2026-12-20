@@ -360,6 +360,7 @@
 
 <h2>Un esempio concreto: LLM wiki e agenti con LangChain</h2>
 <p>Qui sotto trovate un'implementazione minima di LLM wiki con l'agente di aggiornamento e un controllo di monitoraggio. È pensata per essere ripresa e verticalizzata sul proprio contesto. Le API di LangChain cambiano spesso: il codice fa riferimento a <a href="https://pypi.org/project/langchain/" target="_blank" rel="noopener">LangChain 1.7<span class="sr-only"> (si apre in una nuova scheda)</span></a> (dicembre 2026), che richiede Python 3.11 o successivo, con i pacchetti <code>langchain-anthropic</code> e <code>pyyaml</code>.</p>
+<p>Per chi vuole usarlo davvero, ho creato su GitHub il progetto <a href="https://github.com/nicolagrillo1984/knowledge-factory" target="_blank" rel="noopener">knowledge-factory<span class="sr-only"> (si apre in una nuova scheda)</span></a>, che implementa quanto descritto in questo articolo. È open source, con licenza MIT: oltre alla wiki e agli agenti che propongono gli aggiornamenti da approvare, include un server MCP, un'API con una dashboard web e una riga di comando. Il codice qui sotto ne è una versione ridotta all'essenziale, per vedere il meccanismo.</p>
 
 <h3>Struttura della wiki</h3>
 <pre tabindex="0" role="region" aria-label="Struttura delle cartelle della wiki"><code class="language-text">wiki/

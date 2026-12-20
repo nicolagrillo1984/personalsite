@@ -301,7 +301,16 @@ the rest of the change, and never got checked itself.
 - `feed.xml` (RSS) at the site root, linked via `<link rel="alternate"
   type="application/rss+xml">` on every public page.
 - `sitemap.xml` and `robots.txt` point at the real domain; submitted to
-  Google Search Console.
+  Google Search Console. Note the host-root `robots.txt`
+  (`nicolagrillo1984.github.io/robots.txt`) is a 404 — the repo's one under
+  `/personalsite/` is ignored by crawlers, so the sitemap reaches Google only
+  via Search Console. `llms.txt` (Dec 2026) indexes the articles for AI
+  answer engines; update it when publishing an article.
+- Six articles predate the site (shadow-ai, roi, deepseek, nuovi-mestieri,
+  agente-ai-punto-debole, rag: July–November 2026, added to the repo on
+  2026-12-04): they were **first published on LinkedIn** (author confirmed,
+  Dec 2026), so their `datePublished` is the original LinkedIn date and is
+  correct — don't "fix" it to the commit date.
 - A legacy blog, `nicolagrillo.blogspot.com` (58 posts, 2010–2020, Microsoft
   Dynamics CRM topics), is kept **as an SEO/authority asset**, not
   abandoned: it has its own custom Blogger theme (source kept in

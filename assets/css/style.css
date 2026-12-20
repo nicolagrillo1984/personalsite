@@ -241,7 +241,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   position:relative; aspect-ratio:1/1;
   display:flex; align-items:center; justify-content:center;
 }
-.hero-photo img{ width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 22px 40px rgba(0,0,0,0.55)); }
+.hero-photo img{ width:100%; height:100%; object-fit:cover; }
 
 .stat-ticker{
   margin-top:clamp(48px,7vw,76px); display:flex; flex-wrap:wrap; gap:0;
@@ -903,9 +903,9 @@ main{ counter-reset:sec; }
   padding:clamp(24px,4vw,48px); display:flex; flex-direction:column; justify-content:center;
 }
 .hero-title{ letter-spacing:-.03em; }
-.hero-photo-wrap{ width:100%; justify-self:stretch; display:flex; align-items:flex-end; justify-content:center;
-  padding:24px 24px 0; aspect-ratio:1; overflow:hidden; border-top:3px solid var(--accent-2); }
-.hero-photo{ border-radius:0; background:none; box-shadow:none; }
+.hero-photo-wrap{ width:100%; justify-self:stretch; display:flex; align-items:center; justify-content:center;
+  padding:24px; aspect-ratio:1; overflow:hidden; border-top:3px solid var(--accent-2); }
+.hero-photo{ width:min(100%,300px); border-radius:0; background:none; box-shadow:none; }
 
 /* ---------- bento grids ---------- */
 .stat-grid,.stats,.news-grid,.project-grid,.related-grid{ gap:12px; }

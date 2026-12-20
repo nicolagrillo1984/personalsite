@@ -16,6 +16,13 @@ its own scope and what it hands off to whom. Default autonomy level across
 all of them: **propose, then the user approves** — no agent commits/pushes
 or publishes content on its own judgment call.
 
+**Every request goes through `architect` first** (user's rule, Dec 2026:
+"non partire mai senza chiedere all'agente coordinatore le richieste"). No
+work starts directly, not even a one-line edit: `architect` opens a session
+file and runs the pipeline (typically ux-ui-designer → site-developer →
+qa-tester → compliance, then updates this file), skipping only roles that
+clearly don't apply to the change.
+
 `linkedin-post-designer` (added Dec 2026, at the user's request) prepares
 each article's LinkedIn post in the house format, learned from the user's
 feedback and from his first real post:
@@ -124,6 +131,19 @@ CSS custom properties, defined in `assets/css/style.css` `:root`:
   (blog: 3 columns, newest card 2×2). One column and no blur under 760px.
   The home has no Competenze/Skills section any more, and Esperienza/
   Experience is always open (a plain `.experience-open` div, not `<details>`).
+- **Navigation:** only Chi sono / Blog / Contatti (EN About / Blog /
+  Contact), in that order, in both `.nav-links` and `.mobile-panel` on every
+  page (user's pick, Dec 2026; the Pubblicazioni/Progetti/News sections stay
+  on the home, just not in the nav). `.nav-links` is `display:none` at every
+  width, so the hamburger panel is the nav on desktop too. The panel has no
+  language link: the IT/EN `.lang-switch` in the header is always visible.
+- **Hero photo is square, not round** (user: "la foto tienila quadrata, non
+  mi piace rotonda"): `assets/img/nicola-square.jpg`, a 190×190 crop of
+  `nicola.png` (the old round cutout with a baked-in ring, kept on disk; no
+  higher-res original exists). Shown inset at max 300px, no shadow, never
+  edge-to-edge — more would visibly upscale a 190px source. It is also the
+  JSON-LD Person `image` and the sitemap `image:loc`. If the user provides a
+  higher-res square original (≥800px), replace only the file.
 
 - Fonts: **Bricolage Grotesque** (headings/display, weight 700–800) and
   **Inter** (body), both via Google Fonts `@import` in `style.css`.

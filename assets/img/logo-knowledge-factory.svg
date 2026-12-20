@@ -1,0 +1,20 @@
+<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Knowledge Factory">
+  <defs>
+    <linearGradient id="kf-bg" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a1d4a"/>
+      <stop offset="1" stop-color="#e08a4e"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="36" fill="url(#kf-bg)"/>
+  <rect x="44" y="30" width="62" height="80" rx="10" fill="#ffffff" fill-opacity="0.25"/>
+  <rect x="36" y="38" width="62" height="80" rx="10" fill="#ffffff" fill-opacity="0.5"/>
+  <rect x="28" y="46" width="62" height="80" rx="10" fill="#ffffff"/>
+  <g stroke="#2a1d4a" stroke-width="4.5" stroke-linecap="round" opacity="0.35">
+    <line x1="40" y1="66" x2="78" y2="66"/>
+    <line x1="40" y1="82" x2="78" y2="82"/>
+    <line x1="40" y1="98" x2="64" y2="98"/>
+  </g>
+  <path d="M96 100 L118 82" stroke="#ffffff" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <circle cx="124" cy="76" r="11" fill="#ffffff"/>
+  <path d="M118.5 76.5 L122.5 80.5 L129.5 72" fill="none" stroke="#e08a4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

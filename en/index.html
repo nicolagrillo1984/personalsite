@@ -31,7 +31,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=23">
+<link rel="stylesheet" href="../assets/css/style.css?v=24">
 
 <!-- Google tag (gtag.js) -->
 <script>
@@ -92,19 +92,21 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-right">
-      <div class="lang-switch" aria-label="Select language">
-        <a href="../">IT</a>
-        <a href="./" class="is-current" aria-current="page">EN</a>
+      <div class="lang-switch" role="group" aria-label="Select language">
+        <a href="../" lang="it" hreflang="it">IT<span class="sr-only"> – Italiano</span></a>
+        <a href="./" class="is-current" aria-current="page" lang="en" hreflang="en">EN<span class="sr-only"> – English</span></a>
       </div>
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"
+              data-label-open="Open menu" data-label-close="Close menu">
+        <svg class="icon-open" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="icon-close" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<div class="mobile-backdrop"></div>
-<nav class="mobile-panel" aria-label="Mobile menu">
+<div class="mobile-backdrop" aria-hidden="true"></div>
+<nav class="mobile-panel" id="site-menu" aria-label="Main menu" inert>
   <a href="#about">About</a>
   <a href="../blog/">Blog</a>
   <a href="#contact">Contact</a>
@@ -465,7 +467,7 @@
   </div>
 </div>
 
-<script src="../assets/js/main.js?v=23"></script>
+<script src="../assets/js/main.js?v=24"></script>
 <script src="../assets/js/news.js?v=3"></script>
 <script src="../assets/js/analytics.js?v=1"></script>
 </body>

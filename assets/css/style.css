@@ -163,9 +163,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .nav{
   position:fixed; top:0; left:0; right:0; z-index:100;
   padding:20px 0;
-  transition: padding .3s var(--ease);
+  /* z-index drops back only after the panel's .45s slide-out, so the toggle stays on top while it closes */
+  transition: padding .3s var(--ease), z-index 0s .45s;
 }
 .nav.is-scrolled{ padding:13px 0; }
+/* menu open: header (toggle included) above backdrop 140 + panel 150, below skip link / cookie banner 200 */
+.nav.is-menu-open{ z-index:160; transition: padding .3s var(--ease), z-index 0s 0s; }
 .nav-inner{ display:flex; align-items:center; justify-content:space-between; gap:20px; }
 .logo{
   font-family:"Bricolage Grotesque", sans-serif; font-weight:700; font-size:16px; letter-spacing:-0.01em;
@@ -193,6 +196,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   display:flex; width:44px; height:44px; border-radius:50%; border:none; box-shadow:var(--shadow-sm);
   background:var(--surface); color:var(--ink); align-items:center; justify-content:center; cursor:pointer;
 }
+.nav-toggle .icon-close{ display:none; }
+.nav-toggle[aria-expanded="true"] .icon-open{ display:none; }
+.nav-toggle[aria-expanded="true"] .icon-close{ display:block; }
 
 .mobile-panel{
   position:fixed; inset:0 0 0 auto; width:min(90vw,420px); height:100vh;

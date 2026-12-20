@@ -137,6 +137,18 @@ CSS custom properties, defined in `assets/css/style.css` `:root`:
   on the home, just not in the nav). `.nav-links` is `display:none` at every
   width, so the hamburger panel is the nav on desktop too. The panel has no
   language link: the IT/EN `.lang-switch` in the header is always visible.
+  Menu a11y (Dec 2026): panel `#site-menu` is `inert` when closed; while
+  open the whole `.nav` gets `.is-menu-open` (z-index 160, above backdrop
+  140/panel 150, below skip link/cookie banner 200) so the toggle (X icon,
+  label from `data-label-open/close`) stays clickable; Esc/backdrop close
+  and return focus to the toggle, focus leaving panel+header closes it.
+  `.lang-switch` is `role="group"`, links carry `lang`/`hreflang` + sr-only
+  expansion, the current language is a self-link with `aria-current="page"`
+  (on articles too); EN on blog pages goes to `/en/`. Blog nav link:
+  `aria-current="page"` on `/blog/`, `"true"` on articles.
+  Testing note: the hidden preview pane renders no animation frames, so
+  `html{scroll-behavior:smooth}` anchor jumps stay at the top there — an
+  artefact, not a site bug; set `scrollBehavior='auto'` before testing.
 - **Hero photo is square, not round** (user: "la foto tienila quadrata, non
   mi piace rotonda"): `assets/img/nicola-square.jpg`, a 190×190 crop of
   `nicola.png` (the old round cutout with a baked-in ring, kept on disk; no

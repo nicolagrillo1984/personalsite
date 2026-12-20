@@ -27,21 +27,55 @@
   var toggle = document.querySelector(".nav-toggle");
   var panel = document.querySelector(".mobile-panel");
   var backdrop = document.querySelector(".mobile-backdrop");
-  function closeMenu() {
-    if (!panel) return;
-    panel.classList.remove("is-open");
-    backdrop.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
-  }
   if (toggle && panel) {
-    toggle.addEventListener("click", function () {
-      var open = panel.classList.toggle("is-open");
-      backdrop.classList.toggle("is-open", open);
+    var labelOpen = toggle.dataset.labelOpen || toggle.getAttribute("aria-label");
+    var labelClose = toggle.dataset.labelClose || labelOpen;
+    var isMenuOpen = function () {
+      return panel.classList.contains("is-open");
+    };
+    var setOpen = function (open) {
+      panel.classList.toggle("is-open", open);
+      if (backdrop) backdrop.classList.toggle("is-open", open);
+      if (nav) nav.classList.toggle("is-menu-open", open);
       toggle.setAttribute("aria-expanded", String(open));
+      if (labelOpen) toggle.setAttribute("aria-label", open ? labelClose : labelOpen);
+      panel.inert = !open;
+      if (open) panel.removeAttribute("inert");
+      else panel.setAttribute("inert", "");
+    };
+    var openMenu = function () {
+      setOpen(true);
+      var first = panel.querySelector("a");
+      if (first) first.focus();
+    };
+    var closeMenu = function (returnFocus) {
+      if (!isMenuOpen()) return;
+      setOpen(false);
+      if (returnFocus) toggle.focus();
+    };
+    setOpen(false);
+    toggle.addEventListener("click", function () {
+      if (isMenuOpen()) closeMenu(false);
+      else openMenu();
     });
-    backdrop.addEventListener("click", closeMenu);
+    if (backdrop) {
+      backdrop.addEventListener("click", function () {
+        closeMenu(true);
+      });
+    }
     panel.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", closeMenu);
+      a.addEventListener("click", function () {
+        closeMenu(false);
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (isMenuOpen() && e.key === "Escape") closeMenu(true);
+    });
+    document.addEventListener("focusin", function (e) {
+      if (!isMenuOpen()) return;
+      var t = e.target;
+      if (panel.contains(t) || (nav && nav.contains(t))) return;
+      closeMenu(false);
     });
   }
 

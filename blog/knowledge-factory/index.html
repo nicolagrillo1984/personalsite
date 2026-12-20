@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Knowledge base aggiornata da agenti AI: la knowledge factory</title>
+<meta name="description" content="Una knowledge base statica invecchia. Una knowledge factory la affianca con agenti che la monitorano, la misurano e la aggiornano dai casi risolti.">
+<meta name="author" content="Nicola Grillo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nicolagrillo1984.github.io/personalsite/blog/knowledge-factory/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nicola Grillo">
+<meta property="og:title" content="Knowledge factory: una knowledge base che si aggiorna da sola">
+<meta property="og:description" content="Architettura e codice minimo di una LLM wiki con agenti LangChain: l'agente propone le modifiche, l'operatore le approva.">
+<meta property="og:url" content="https://nicolagrillo1984.github.io/personalsite/blog/knowledge-factory/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://nicolagrillo1984.github.io/personalsite/assets/img/covers/knowledge-factory.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Copertina dell&#x27;articolo: Knowledge factory: una knowledge base che si aggiorna da sola">
+<meta name="twitter:image" content="https://nicolagrillo1984.github.io/personalsite/assets/img/covers/knowledge-factory.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#121214">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Nicola Grillo — Blog" href="https://nicolagrillo1984.github.io/personalsite/feed.xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css?v=20">
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { 'analytics_storage': 'denied' });
+  gtag('js', new Date());
+  gtag('config', 'G-EZW7PYTDT3');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EZW7PYTDT3"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Knowledge factory: una knowledge base che si aggiorna da sola",
+  "description": "Una knowledge base statica invecchia. Una knowledge factory la affianca con agenti che la monitorano, la misurano e la aggiornano dai casi risolti.",
+  "author": {"@type": "Person", "@id": "https://nicolagrillo1984.github.io/personalsite/#person", "name": "Nicola Grillo", "url": "https://nicolagrillo1984.github.io/personalsite/", "sameAs": ["https://www.linkedin.com/in/nicola-grillo-2277b113", "https://github.com/nicolagrillo1984", "https://nicolagrillo.blogspot.com/"]},
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "copyrightHolder": { "@type": "Person", "name": "Nicola Grillo" },
+  "copyrightYear": 2026,
+  "mainEntityOfPage": "https://nicolagrillo1984.github.io/personalsite/blog/knowledge-factory/",
+  "publisher": {"@id": "https://nicolagrillo1984.github.io/personalsite/#person"},
+  "image": "https://nicolagrillo1984.github.io/personalsite/assets/img/covers/knowledge-factory.jpg",
+  "inLanguage": "it-IT",
+  "isPartOf": {"@id": "https://nicolagrillo1984.github.io/personalsite/#website"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nicolagrillo1984.github.io/personalsite/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://nicolagrillo1984.github.io/personalsite/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Knowledge factory: una knowledge base che si aggiorna da sola",
+      "item": "https://nicolagrillo1984.github.io/personalsite/blog/knowledge-factory/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Vai al contenuto</a>
+
+<div class="starfield" aria-hidden="true">
+  <div class="starfield-layer is-far"></div>
+  <div class="starfield-layer is-near"></div>
+</div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="../../" class="logo"><span class="logo-mark">NG</span> Nicola Grillo</a>
+    <nav class="nav-links" aria-label="Navigazione principale">
+      <a href="../../#chi-sono">Chi sono</a>
+      <a href="../../#progetti">Progetti</a>
+      <a href="../" class="is-active">Blog</a>
+      <a href="../../#contatti">Contatti</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" aria-label="Seleziona lingua">
+        <a href="../" class="is-current" aria-current="page">IT</a>
+        <a href="../../">EN</a>
+      </div>
+      <button class="nav-toggle" aria-label="Apri menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-backdrop"></div>
+<nav class="mobile-panel" aria-label="Menu mobile">
+  <a href="../../#chi-sono">Chi sono</a>
+  <a href="../../#progetti">Progetti</a>
+  <a href="../">Blog</a>
+  <a href="../../#contatti">Contatti</a>
+</nav>
+
+<main id="main">
+  <article>
+    <header class="article-header">
+      <div class="container" style="max-width:720px; margin-inline:auto;">
+        <a href="../" class="article-back reveal">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4 3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Tutti gli articoli
+        </a>
+        <p class="eyebrow reveal">Intelligenza Artificiale</p>
+        <h1 class="reveal"><!--EDIT:TITLE:START-->Knowledge factory: una knowledge base che si aggiorna da sola<!--EDIT:TITLE:END--></h1>
+        <div class="article-meta reveal">
+          <span>Nicola Grillo</span>
+          <span>20 dicembre 2026</span>
+          <span>12 min di lettura</span>
+        </div>
+        <div class="share-row reveal" data-share>
+          <span class="share-label">Condividi</span>
+          <a class="share-btn" data-share-x href="#" target="_blank" rel="noopener" aria-label="Condividi su X">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22H16.9l-5-6.6L6.1 22H3l8.1-9.3L2.7 2h6.6l4.5 6.1L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>
+          </a>
+          <a class="share-btn" data-share-linkedin href="#" target="_blank" rel="noopener" aria-label="Condividi su LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3.25 8.75h3.38V21H3.25V8.75Zm6.5 0h3.24v1.68h.05c.45-.82 1.56-1.68 3.21-1.68 3.43 0 4.06 2.14 4.06 4.92V21h-3.38v-5.67c0-1.35-.02-3.09-1.9-3.09-1.9 0-2.19 1.46-2.19 2.99V21H9.75V8.75Z"/></svg>
+          </a>
+          <a class="share-btn" data-share-whatsapp href="#" target="_blank" rel="noopener" aria-label="Condividi su WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.7-1.2-4.5-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.7 1.9.8 2 .1.2.1.4 0 .6-.3.6-.6.6-.8.9-.1.2-.3.3-.1.6.2.3.9 1.4 1.8 2.3 1.3 1.1 2.3 1.5 2.6 1.7.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.3.7-.2.3.1 1.7.8 2 .9.3.2.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>
+          </a>
+          <button class="share-btn" data-share-copy aria-label="Copia link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 7h6a4 4 0 0 1 0 8h-1M15 17H9a4 4 0 0 1 0-8h1" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="container" style="max-width:860px; margin-inline:auto;">
+        <div class="article-cover article-cover--tech reveal" aria-hidden="true">
+          <!--COVER:START--><video class="tech-cover" src="../../assets/img/covers/knowledge-factory.mp4" poster="../../assets/img/covers/knowledge-factory.jpg" width="1600" height="840" autoplay muted loop playsinline preload="metadata"></video><!--COVER:END-->
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="article-body">
+        <div class="article-prose reveal">
+          <!--EDIT:BODY:START-->
+<p>Una knowledge base statica invecchia il giorno dopo averla costruita. Una knowledge factory è una knowledge base, su qualsiasi tecnologia (knowledge base classica, LLM wiki, RAG), affiancata da agenti che la monitorano, la misurano e soprattutto la aggiornano a partire dai casi che gli operatori risolvono davvero. Qui descrivo l'architettura che immagino e un'implementazione minima con LangChain, in cui l'agente propone le modifiche e l'operatore le approva.</p>
+
+<h2>Perché una knowledge base invecchia?</h2>
+<p>Oggi il problema principale non è avere una knowledge base. Quella la costruiamo: carichiamo documenti, procedure e FAQ, la indicizziamo, ci colleghiamo un modello. Il problema arriva dopo. Passa qualche tempo e la stessa knowledge è superata.</p>
+<p>In un processo, in un'area di business e in generale in un'azienda, la conoscenza cambia di giorno in giorno. Una knowledge base statica fotografa un momento. Il giorno dopo la fotografia è già vecchia. Il modello risponde con sicurezza su informazioni che non valgono più.</p>
+<p>Ho già scritto di come un modello sa quello che sa, tra recupero e conoscenza nei pesi (<a href="../rag-pesi-o-entrambe/">RAG, conoscenza nei pesi, o entrambe</a>). Qui il punto è diverso. Non mi interessa come il modello accede alla conoscenza. Mi interessa come quella conoscenza resta viva.</p>
+
+<h2>Cos'è una knowledge factory?</h2>
+<p>Una <strong>knowledge factory</strong> è una knowledge base, costruita con qualsiasi tecnologia, affiancata da una serie di agenti che la supportano.</p>
+<p>Il concetto nasce per risolvere proprio questo problema, e il nome, in questo senso, è recente: l'ha proposto LangChain. In un <a href="https://www.langchain.com/blog/knowledge-factory" target="_blank" rel="noopener">post del 21 novembre 2026<span class="sr-only"> (si apre in una nuova scheda)</span></a>, Harrison Chase descrive la knowledge factory come un sistema che raccoglie, cura e mantiene la conoscenza di un'azienda a uso degli agenti: gli agenti segnalano le lacune e un <em>curator agent</em>, in background, aggiorna la base. Non è ancora un termine consolidato, ma descrive bene l'idea.</p>
+<p>La tecnologia di base può essere diversa:</p>
+<ul>
+  <li>una knowledge base classica, come un wiki aziendale o un repository documentale;</li>
+  <li>una <strong>LLM wiki</strong>, cioè un insieme di pagine testuali (tipicamente Markdown) scritte e mantenute da un large language model, con indici e collegamenti tra le pagine. L'idea è stata resa popolare da Andrej Karpathy, in un <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">gist dell'aprile 2026<span class="sr-only"> (si apre in una nuova scheda)</span></a>;</li>
+  <li>architetture <strong>RAG</strong> più articolate: retrieval ibrido (vettoriale + full-text), reranking, grafi di conoscenza come in GraphRAG di Microsoft. Il riferimento di partenza per il RAG resta il paper di <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Lewis et al. del 2020<span class="sr-only"> (si apre in una nuova scheda)</span></a>.</li>
+</ul>
+<p>La differenza non sta nello storage. Sta negli agenti intorno. Questi agenti hanno tre compiti:</p>
+<ol>
+  <li><strong>monitorare</strong> la knowledge base;</li>
+  <li><strong>misurarla</strong>, per capire dove è debole;</li>
+  <li>soprattutto, <strong>aggiornarla</strong>.</li>
+</ol>
+<p>L'ultimo è il compito più importante. Senza aggiornamento, monitorare e misurare serve solo a sapere quanto la base è vecchia.</p>
+
+<h2>L'esempio: un e-commerce durante la Coppa del Mondo</h2>
+<p>Prendiamo un e-commerce durante la Coppa del Mondo di calcio. Qui la knowledge è un'alimentazione fondamentale del sistema.</p>
+<p>Immaginiamo tutto quello che arriva giorno dopo giorno:</p>
+<ul>
+  <li>i problemi cambiano;</li>
+  <li>le promozioni cambiano;</li>
+  <li>le situazioni che si verificano durante la giornata lavorativa sono diverse da quelle del giorno prima.</li>
+</ul>
+<p>Da qui emergono problemi diversi da risolvere. L'operatore si deve districare tra elementi nuovi. Quegli elementi però sono chiave per la knowledge base. Se restano nella testa dell'operatore o in un ticket chiuso, il sistema non li vede. Il giorno dopo un altro operatore, o un agente, riparte da zero sullo stesso problema.</p>
+
+<h2>Come si aggiorna una knowledge base dai casi reali?</h2>
+<p>L'idea è rendere la knowledge base il più possibile autonoma: gli aggiornamenti li scrivono gli agenti, e almeno all'inizio un operatore li approva. Si aggiorna sulla base di due flussi:</p>
+<ul>
+  <li>le <strong>risposte che arrivano dai clienti</strong>;</li>
+  <li>l'<strong>operatore che risolve effettivamente il problema</strong>, seguendo una procedura definita.</li>
+</ul>
+<p>La procedura definita è il punto critico. Se l'operatore risolve in modo libero, l'agente che aggiorna la base non ha una struttura da cui estrarre conoscenza. Se la risoluzione segue passi chiari (problema, causa, azione, esito), l'agente può trasformarla in una voce della knowledge base.</p>
+<p>Tutto questo funziona solo finché c'è una collaborazione continua tra la knowledge base e chi opera sulle informazioni e sul flusso che arriva alla knowledge base. La base non si aggiorna dal nulla. Si aggiorna perché qualcuno lavora e quel lavoro viene catturato.</p>
+
+<h2>Il second brain automatico</h2>
+<p>A questo aggiungo il concetto di <strong>second brain automatico</strong>. Il termine “second brain” arriva dal metodo di Tiago Forte (<em>Building a Second Brain</em>, 2022), pensato per la conoscenza personale. Il passaggio da conoscenza tacita a conoscenza esplicita descritto da Nonaka e Takeuchi nel modello SECI (<em>The Knowledge-Creating Company</em>, 1995) racconta bene quello che succede quando un operatore risolve un caso e la soluzione diventa documentazione.</p>
+<p>Qui il second brain non è personale. È un second brain di processo, di team o di azienda. Ed è automatico: la cattura, l'organizzazione e l'aggiornamento li fanno gli agenti, non le persone a mano. Alle persone restano la risoluzione dei casi e l'approvazione delle modifiche.</p>
+
+<h2>Com'è fatta l'architettura di una knowledge factory?</h2>
+<p>Questa è l'architettura che immagino. La divido in livelli.</p>
+
+<figure class="kf-arch" aria-labelledby="kf-cap">
+  <ul class="kf-bands" role="list">
+    <li class="kf-band kf-band--sources">
+      <p class="kf-label"><b>1</b> · Sorgenti e ingestion</p>
+      <ul class="kf-grid kf-grid--4" role="list">
+        <li class="kf-node kf-node--chip">Ticket e chat del customer care</li>
+        <li class="kf-node kf-node--chip">Risposte dei clienti</li>
+        <li class="kf-node kf-node--chip">Note di risoluzione <span>secondo la procedura definita</span></li>
+        <li class="kf-node kf-node--chip">Catalogo promozioni e regole commerciali</li>
+      </ul>
+      <div class="kf-arrow" aria-hidden="true"></div>
+      <div class="kf-node kf-node--center">
+        <strong>Schema evento comune</strong>
+        <code>JSON · source, source_id, topic, problem, resolution_steps, outcome</code>
+      </div>
+    </li>
+    <li class="kf-link"><span>eventi di risoluzione · risposte dei clienti</span></li>
+    <li class="kf-band kf-band--agents">
+      <p class="kf-label"><b>3</b> · Livello agenti</p>
+      <p class="kf-strip">agent loop · knowledge store, ticket e CRM via server MCP · procedure come skill</p>
+      <div class="kf-node kf-node--spark">
+        <strong>Agente di aggiornamento</strong>
+        <code>read_index · read_page · propose_update</code>
+        <span>Confronta la risoluzione con le pagine e propone: nuova pagina, pagina aggiornata o <code>status: obsolete</code>. Solo se l'esito è <code>risolto</code>.</span>
+        <span class="kf-out">Scrive solo proposte, mai le pagine</span>
+      </div>
+      <ul class="kf-grid kf-grid--2" role="list">
+        <li class="kf-node">
+          <strong>Agente di monitoraggio</strong>
+          <span>Osserva le query in arrivo. Segnala retrieval debole, risposte contraddette, validità scaduta.</span>
+          <span class="kf-out">→ segnalazioni</span>
+          <div class="kf-node kf-node--fn">
+            <code>propose_expirations</code>
+            <span>Funzione giornaliera, non un modello: pagine <code>active</code> con <code>valid_until</code> scaduto → proposta <code>status: obsolete</code></span>
+          </div>
+        </li>
+        <li class="kf-node">
+          <strong>Agente di misura</strong>
+          <span>Legge pagine e ticket. Calcola copertura degli argomenti, freschezza delle pagine, quota di casi risolti con la knowledge base senza escalation.</span>
+          <span class="kf-out">→ metriche: dove la base è debole</span>
+        </li>
+      </ul>
+    </li>
+    <li class="kf-link"><span><code>propose_update</code>: diff in <code>proposals/</code>, mai direttamente sulle pagine</span></li>
+    <li class="kf-band kf-band--operator">
+      <p class="kf-label"><b>4</b> · Ciclo con l'operatore</p>
+      <div class="kf-pair">
+        <div class="kf-node">
+          <strong><code class="kf-title-code">proposals/</code></strong>
+          <span>Diff in attesa di approvazione</span>
+        </div>
+        <div class="kf-arrow kf-arrow--side" aria-hidden="true"></div>
+        <div class="kf-node kf-node--gate">
+          <strong>L'operatore approva</strong>
+          <code>apply_proposal</code>
+          <span>in una prima fase</span>
+        </div>
+      </div>
+      <p class="kf-loop">Può diventare automatica per i tipi di aggiornamento che si dimostrano affidabili</p>
+    </li>
+    <li class="kf-link"><span>scrive la pagina · ricostruisce <code>index.md</code> (<code>rebuild_index</code>) · registra in <code>log.md</code></span></li>
+    <li class="kf-band kf-band--store">
+      <p class="kf-label"><b>2</b> · Knowledge store</p>
+      <p class="kf-strip">ogni modifica versionata · nell'esempio, una LLM wiki in git</p>
+      <ul class="kf-grid kf-grid--4" role="list">
+        <li class="kf-node"><code class="kf-title-code">pages/*.md</code><span>una pagina per argomento; frontmatter con <code>status</code> e <code>valid_until</code></span></li>
+        <li class="kf-node"><code class="kf-title-code">index.md</code><span>l'indice che il modello legge per orientarsi</span></li>
+        <li class="kf-node"><code class="kf-title-code">log.md</code><span>chi ha approvato cosa, da quale evento</span></li>
+        <li class="kf-node"><strong>Indice vettoriale + full-text</strong><span>se le pagine sono troppe per il contesto</span></li>
+      </ul>
+      <p class="kf-note">Lo leggono gli agenti del livello 3 e chi risponde ai clienti</p>
+    </li>
+    <li class="kf-link"><span>retrieval: indice, vettoriale + full-text</span></li>
+    <li class="kf-band kf-band--use">
+      <p class="kf-label"><b>uso</b> · Chi risponde ai clienti</p>
+      <div class="kf-node kf-node--center">
+        <strong>Il modello che genera le risposte · gli operatori</strong>
+      </div>
+      <ul class="kf-returns" role="list">
+        <li><span>query in arrivo · score di retrieval · risposte contraddette da operatore o cliente</span><b>→ 3 · Agente di monitoraggio</b></li>
+        <li><span>caso nuovo, risolto dall'operatore con la procedura</span><b>→ 1 · Nota di risoluzione</b></li>
+      </ul>
+    </li>
+  </ul>
+  <figcaption id="kf-cap">L'architettura della knowledge factory nell'ordine in cui scorre l'informazione; i numeri sono i livelli descritti nel testo. In blu l'agente di aggiornamento, in arancio l'approvazione dell'operatore; il riquadro tratteggiato è una funzione, non un modello. Quello che succede nell'uso torna al monitoraggio e alle sorgenti.</figcaption>
+</figure>
+
+<h3>1. Sorgenti e ingestion</h3>
+<p>In ingresso arrivano i flussi operativi:</p>
+<ul>
+  <li>ticket e chat del customer care;</li>
+  <li>risposte dei clienti;</li>
+  <li>note di risoluzione degli operatori, compilate secondo la procedura definita;</li>
+  <li>catalogo promozioni e regole commerciali.</li>
+</ul>
+<p>Ogni evento viene normalizzato in uno schema comune. Un esempio minimo:</p>
+<pre tabindex="0" role="region" aria-label="Codice JSON: schema di un evento"><code class="language-json">{
+  "source": "ticket",
+  "source_id": "T-10423",
+  "timestamp": "...",
+  "topic": "rimborso_promo",
+  "problem": "...",
+  "resolution_steps": ["..."],
+  "outcome": "risolto",
+  "operator_id": "..."
+}</code></pre>
+<p>Lo schema serve agli agenti a valle. Senza schema, l'estrazione è fragile.</p>
+
+<h3>2. Knowledge store</h3>
+<p>Il cuore è la knowledge base vera e propria. Nel modello LLM wiki è un insieme di pagine Markdown, una per argomento o procedura, con:</p>
+<ul>
+  <li>metadati: data di creazione, data di ultima verifica, fonte, validità (utile per le promozioni, che hanno una scadenza);</li>
+  <li>un <strong>indice</strong> delle pagine, che il modello legge per orientarsi;</li>
+  <li>un indice vettoriale e uno full-text per il retrieval quando le pagine sono troppe per il contesto.</li>
+</ul>
+<p>Ogni modifica è versionata. Deve essere sempre possibile vedere cosa è cambiato, quando e da quale evento.</p>
+
+<h3>3. Il livello agenti</h3>
+<p>Gli agenti girano in un <strong>agent loop</strong>: leggono lo stato, decidono, chiamano strumenti, verificano il risultato. Accedono a knowledge store, ticket e CRM tramite server <strong>MCP</strong> (Model Context Protocol), lo standard aperto <a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener">introdotto da Anthropic nel novembre 2024<span class="sr-only"> (si apre in una nuova scheda)</span></a> e oggi governato dall'<a href="https://aaif.io/blog/mcp-graduates-to-enterprise-infrastructure-stateless-architecture-formal-governance-and-security" target="_blank" rel="noopener">Agentic AI Foundation della Linux Foundation<span class="sr-only"> (si apre in una nuova scheda)</span></a>, così ogni sorgente è uno strumento con permessi espliciti. Le procedure ricorrenti (come si scrive una pagina, come si marca una pagina obsoleta) sono definite come <strong>skill</strong>, cioè istruzioni e script riutilizzabili caricati nel contesto solo quando servono: è il formato Agent Skills, nato in Anthropic e <a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation" target="_blank" rel="noopener">donato a ottobre 2026 alla stessa fondazione<span class="sr-only"> (si apre in una nuova scheda)</span></a>. Nell'esempio in codice più sotto gli agenti sono implementati con <strong>LangChain</strong>.</p>
+<p>Gli agenti sono tre, uno per compito.</p>
+<p><strong>Agente di monitoraggio.</strong> Osserva le query in arrivo. Segnala:</p>
+<ul>
+  <li>domande con retrieval debole (nessuna pagina pertinente o score basso);</li>
+  <li>casi in cui la risposta generata viene contraddetta dall'operatore o dal cliente;</li>
+  <li>pagine con metadati di validità scaduti.</li>
+</ul>
+<p><strong>Agente di misura.</strong> Calcola indicatori sulla base: copertura degli argomenti che arrivano nei ticket, freschezza delle pagine, quota di casi risolti con la knowledge base senza escalation. Queste metriche dicono dove la base è debole.</p>
+<p><strong>Agente di aggiornamento.</strong> È il più importante. Prende le risoluzioni degli operatori e le risposte dei clienti, le confronta con le pagine esistenti e:</p>
+<ul>
+  <li>crea una nuova pagina se il problema è nuovo;</li>
+  <li>aggiorna una pagina esistente se la procedura è cambiata;</li>
+  <li>marca come obsoleta una pagina contraddetta dai casi reali;</li>
+  <li>aggiorna l'indice.</li>
+</ul>
+<p>È il ruolo che il post di LangChain affida al <em>curator agent</em>.</p>
+
+<h3>4. Il ciclo con l'operatore</h3>
+<p>Il loop si chiude sull'operatore. L'agente di aggiornamento propone una modifica come diff sulla pagina. In una prima fase l'operatore la approva. Quando le modifiche su un certo tipo di argomento si dimostrano affidabili, quel tipo di aggiornamento può diventare automatico.</p>
+<p>Questo passaggio è la mia aggiunta rispetto alla proposta di LangChain, dove il curator agent aggiorna la base senza un passaggio formale di approvazione.</p>
+<p>Nell'esempio della Coppa del Mondo: in mattinata un operatore risolve un problema nuovo su una promozione, seguendo la procedura. L'agente di monitoraggio vede che altre domande sullo stesso tema non trovano risposte nella base. L'agente di aggiornamento genera la pagina dalla risoluzione. Al caso successivo il sistema ha già la risposta. Quando la promozione scade, la pagina viene marcata come non più valida.</p>
+
+<h2>Un esempio concreto: LLM wiki e agenti con LangChain</h2>
+<p>Qui sotto trovate un'implementazione minima di LLM wiki con l'agente di aggiornamento e un controllo di monitoraggio. È pensata per essere ripresa e verticalizzata sul proprio contesto. Le API di LangChain cambiano spesso: il codice fa riferimento a <a href="https://pypi.org/project/langchain/" target="_blank" rel="noopener">LangChain 1.7<span class="sr-only"> (si apre in una nuova scheda)</span></a> (dicembre 2026), che richiede Python 3.11 o successivo, con i pacchetti <code>langchain-anthropic</code> e <code>pyyaml</code>.</p>
+
+<h3>Struttura della wiki</h3>
+<pre tabindex="0" role="region" aria-label="Struttura delle cartelle della wiki"><code class="language-text">wiki/
+  index.md          # una riga per pagina: topic, titolo, stato, validità
+  log.md            # registro delle modifiche applicate
+  pages/
+    rimborso_promo.md
+  proposals/        # diff in attesa di approvazione dell'operatore</code></pre>
+<p>Conviene tenere la cartella <code>wiki/</code> in un repository git. Così il versionamento è gratis.</p>
+<p>Ogni pagina ha un frontmatter con i metadati descritti sopra:</p>
+<pre tabindex="0" role="region" aria-label="Codice Markdown: frontmatter di una pagina"><code class="language-markdown">---
+title: Rimborso su ordini con promo Mondiali
+topic: rimborso_promo
+created: 2026-06-12
+last_verified: 2026-06-14
+valid_until: 2026-07-20
+sources: [T-10423]
+status: active
+---
+## Problema
+...
+## Procedura
+1. ...</code></pre>
+
+<h3>I tool della wiki</h3>
+<pre tabindex="0" role="region" aria-label="Codice Python: i tool della wiki"><code class="language-python">import json, difflib, re, yaml
+from datetime import date, datetime
+from pathlib import Path
+from langchain_core.tools import tool
+
+WIKI = Path("wiki")
+PAGES, PROPOSALS = WIKI / "pages", WIKI / "proposals"
+for d in (PAGES, PROPOSALS):
+    d.mkdir(parents=True, exist_ok=True)
+
+def read(p: Path) -&gt; str:
+    return p.read_text(encoding="utf-8")
+
+def write(p: Path, text: str):
+    p.write_text(text, encoding="utf-8")
+
+def parse(text: str):
+    _, fm, body = text.split("---\n", 2)
+    return yaml.safe_load(fm), body.strip()
+
+def render(meta: dict, body: str) -&gt; str:
+    return f"---\n{yaml.safe_dump(meta, allow_unicode=True, sort_keys=False)}---\n{body}\n"
+
+@tool
+def read_index() -&gt; str:
+    """Restituisce l'indice della wiki: topic, titolo, stato e validità di ogni pagina."""
+    p = WIKI / "index.md"
+    return read(p) if p.exists() else "INDICE_VUOTO"
+
+@tool
+def read_page(topic: str) -&gt; str:
+    """Restituisce la pagina completa di un topic, o PAGINA_NON_TROVATA."""
+    p = PAGES / f"{topic}.md"
+    return read(p) if p.exists() else "PAGINA_NON_TROVATA"
+
+@tool
+def propose_update(topic: str, title: str, body: str,
+                   source_id: str, valid_until: str = "",
+                   status: str = "active") -&gt; str:
+    """Propone creazione, modifica o obsolescenza (status='obsolete') di una pagina.
+    topic in snake_case; valid_until in formato AAAA-MM-GG.
+    Non scrive la pagina: salva un diff in proposals/ per l'approvazione."""
+    if not re.fullmatch(r"[a-z0-9_]+", topic):
+        return "Topic non valido: usa solo lettere minuscole, cifre e _"
+    p = PAGES / f"{topic}.md"
+    old = read(p) if p.exists() else ""
+    meta = parse(old)[0] if old else {"created": date.today(), "sources": []}
+    meta.update(title=title, topic=topic, status=status, last_verified=date.today(),
+                valid_until=date.fromisoformat(valid_until) if valid_until
+                            else meta.get("valid_until"))
+    meta["sources"] = sorted({str(s) for s in meta["sources"]} | {source_id})
+    new = render(meta, body)
+    diff = "".join(difflib.unified_diff(old.splitlines(True), new.splitlines(True),
+                                        f"a/{topic}.md", f"b/{topic}.md"))
+    out = PROPOSALS / f"{topic}-{datetime.now():%Y%m%d%H%M%S%f}.json"
+    write(out, json.dumps({"topic": topic, "old": old, "new": new, "diff": diff,
+                           "source_id": source_id}, ensure_ascii=False))
+    return f"Proposta salvata: {out.name}"</code></pre>
+<p>Il punto chiave è <code>propose_update</code>. L'agente non scrive mai direttamente sulla wiki. Produce un diff, come nel ciclo con l'operatore descritto sopra. Il topic arriva dal modello e diventa il nome di un file, per questo viene validato prima di usarlo.</p>
+
+<h3>L'agente di aggiornamento</h3>
+<pre tabindex="0" role="region" aria-label="Codice Python: l'agente di aggiornamento"><code class="language-python">from langchain.agents import create_agent  # langchain 1.7 + langchain-anthropic
+
+UPDATE_SKILL = """Sei l'agente di aggiornamento di una wiki di customer care.
+Ricevi un evento di risoluzione in JSON (problem, resolution_steps, outcome).
+1. Leggi l'indice e individua il topic pertinente.
+2. Se esiste, leggi la pagina e confrontala con la risoluzione.
+3. Se il problema è nuovo, proponi una nuova pagina (sezioni: Problema, Causa, Procedura).
+4. Se la procedura è cambiata, proponi la pagina aggiornata.
+5. Se la risoluzione contraddice la pagina, proponi status='obsolete'.
+6. Se l'outcome non è 'risolto', non proporre nulla.
+Usa solo informazioni presenti nell'evento o nella pagina."""
+
+update_agent = create_agent(
+    model="anthropic:claude-sonnet-5-5",
+    tools=[read_index, read_page, propose_update],
+    system_prompt=UPDATE_SKILL,
+)
+
+def on_resolution(event: dict):
+    update_agent.invoke({"messages": [
+        {"role": "user", "content": json.dumps(event, ensure_ascii=False)}
+    ]})</code></pre>
+<p><code>UPDATE_SKILL</code> fa le veci della skill: è la procedura per scrivere una pagina. Qui, per semplicità, è il system prompt dell'agente; in produzione diventerebbe un file <code>SKILL.md</code> separato dal codice, caricato solo quando serve.</p>
+
+<h3>Approvazione e indice</h3>
+<pre tabindex="0" role="region" aria-label="Codice Python: approvazione e indice"><code class="language-python">def rebuild_index():
+    rows = ["| topic | titolo | stato | valido fino a |", "|---|---|---|---|"]
+    for p in sorted(PAGES.glob("*.md")):
+        m, _ = parse(read(p))
+        rows.append(f"| {p.stem} | {m.get('title')} | {m.get('status')} | {m.get('valid_until') or '-'} |")
+    write(WIKI / "index.md", "\n".join(rows) + "\n")
+
+def apply_proposal(path: Path, approved_by: str):
+    prop = json.loads(read(path))
+    page = PAGES / f"{prop['topic']}.md"
+    if (read(page) if page.exists() else "") != prop["old"]:
+        raise ValueError("La pagina è cambiata dopo la proposta: va rigenerata")
+    write(page, prop["new"])
+    rebuild_index()
+    with open(WIKI / "log.md", "a", encoding="utf-8") as log:
+        log.write(f"- {date.today()} {prop['topic']} da {prop['source_id']}, approvato da {approved_by}\n")
+    path.unlink()</code></pre>
+<p><code>apply_proposal</code> è chiamata dall'interfaccia dell'operatore dopo l'approvazione. Prima di scrivere controlla che la pagina non sia cambiata dopo la proposta: se due proposte toccano la stessa pagina, la seconda va rigenerata invece di sovrascrivere la prima. Quando un tipo di aggiornamento si dimostra affidabile, si può chiamarla in automatico per quel topic.</p>
+
+<h3>Monitoraggio delle pagine scadute</h3>
+<pre tabindex="0" role="region" aria-label="Codice Python: monitoraggio delle pagine scadute"><code class="language-python">def find_expired_pages() -&gt; list[str]:
+    today = str(date.today())
+    expired = []
+    for p in PAGES.glob("*.md"):
+        m, _ = parse(read(p))
+        if m.get("status") == "active" and m.get("valid_until") and str(m["valid_until"]) &lt; today:
+            expired.append(p.stem)
+    return expired
+
+def propose_expirations():
+    for topic in find_expired_pages():
+        m, body = parse(read(PAGES / f"{topic}.md"))
+        propose_update.invoke({"topic": topic, "title": m["title"], "body": body,
+                               "source_id": "scadenza", "status": "obsolete"})</code></pre>
+<p>Questa parte del monitoraggio non ha bisogno di un modello: è una funzione (<code>propose_expirations</code>) che gira una volta al giorno. Per ogni topic scaduto genera una proposta di obsolescenza con lo stesso <code>propose_update</code>, che passa dall'approvazione come tutte le altre. È il caso della promozione dei Mondiali che finisce.</p>
+
+<h3>Come verticalizzarlo</h3>
+<p>Per adattarlo al proprio contesto si toccano quattro punti:</p>
+<ul>
+  <li><strong>lo schema dell'evento</strong> in ingresso, con i campi che la propria procedura di risoluzione produce;</li>
+  <li><strong>il frontmatter</strong> delle pagine, con i metadati che contano nel proprio dominio (validità, canale, prodotto);</li>
+  <li><strong>la skill</strong> dell'agente, cioè le sezioni di pagina e le regole di aggiornamento;</li>
+  <li><strong>i tool</strong>: in produzione <code>read_page</code> e <code>propose_update</code> diventano strumenti esposti via server MCP verso ticketing e CRM.</li>
+</ul>
+
+<h2>Cosa serve perché una knowledge factory funzioni?</h2>
+<p>Questa architettura regge su un presupposto: la collaborazione continua tra knowledge base e persone che lavorano sul flusso. Gli agenti automatizzano la cattura e l'aggiornamento. Non sostituiscono l'operatore che risolve il caso nuovo. Senza risoluzioni strutturate in ingresso, la factory non produce nulla.</p>
+<p>Per lo stesso motivo un sistema del genere deve avere un responsabile chiaro, come qualsiasi agente in produzione (<a href="../agente-ai-responsabilita-produzione/">ne ho scritto qui</a>). E prima ancora servono le basi: procedure definite, dati puliti, schema condiviso (<a href="../prima-degli-agenti-le-basi/">Prima degli agenti, le basi</a>).</p>
+<!--EDIT:BODY:END-->
+        </div>
+
+        <div class="article-tags reveal">
+          <span class="tag">AI</span><span class="tag">Agenti</span><span class="tag">Dati</span><span class="tag">Organizzazione</span>
+        </div>
+
+        <p class="article-copyright reveal">© <span data-year>2026</span> Nicola Grillo. Contenuto originale — tutti i diritti riservati. Riproduzione, anche parziale, non consentita senza autorizzazione scritta.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <section class="section related-section">
+        <p class="eyebrow reveal">Continua a leggere</p>
+        <div class="related-grid reveal">
+          <a class="related-card" href="../rag-pesi-o-entrambe/">
+            <span class="related-card-cat">AI · Ricerca</span>
+            <h3>RAG, conoscenza nei pesi, o entrambe: come un modello sa quello che sa</h3>
+          </a>
+          <a class="related-card" href="../agente-ai-responsabilita-produzione/">
+            <span class="related-card-cat">AI · Governance</span>
+            <h3>Un agente AI in produzione è una risorsa. E deve avere un responsabile.</h3>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <div class="container">
+      <section class="section comments-section" id="commenti" style="padding-top:20px;">
+        <div class="section-head reveal">
+          <p class="eyebrow">Commenti</p>
+          <h2>Cosa ne pensi?</h2>
+          <p>Per commentare serve un account GitHub &mdash; una piccola barriera che tiene lontano lo spam.</p>
+        </div>
+        <div class="giscus-frame reveal"></div>
+        <script src="https://giscus.app/client.js"
+          data-repo="nicolagrillo1984/personalsite"
+          data-repo-id="R_kgDOVYfbfg"
+          data-category="General"
+          data-category-id="DIC_kwDOVYfbfs4DJsmy"
+          data-mapping="pathname"
+          data-strict="1"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="transparent_dark"
+          data-lang="it"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+        </script>
+      </section>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© <span data-year>2026</span> Nicola Grillo · Rho (MI), Italia · Live dal 26 ottobre 2026</p>
+    <a href="#top" class="to-top" aria-label="Torna in cima">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner" hidden="">
+  <p>Questo sito usa Google Analytics per capire come viene usato (dati aggregati, nessuna pubblicità). Attivo solo se accetti; puoi cambiare idea in qualsiasi momento cancellando i cookie del browser.</p>
+  <div class="cookie-banner-actions">
+    <button type="button" id="cookieDecline" class="btn btn-ghost">Rifiuta</button>
+    <button type="button" id="cookieAccept" class="btn btn-primary">Accetta</button>
+  </div>
+</div>
+
+<script src="../../assets/js/main.js?v=20"></script>
+<script src="../../assets/js/analytics.js?v=1"></script>
+</body>
+</html>

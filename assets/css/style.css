@@ -567,6 +567,26 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .article-prose th{ color:var(--ink); font-weight:600; font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; }
 .article-prose td{ color:var(--ink-dim); line-height:1.6; }
 .article-prose table tr:last-child td{ border-bottom:none; }
+/* code in articles: system mono stack (same as .agent-flow, no extra web-font request), no highlighter.
+   A <pre> scrolls on its own (body has overflow-x:hidden, so overflowing lines would otherwise be clipped);
+   in the HTML each <pre> carries tabindex="0" role="region" aria-label="…" so keyboards can scroll it. */
+.article-prose pre, .article-prose code{ font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace; }
+.article-prose pre{
+  margin:0 0 26px; padding:16px 18px;
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius-sm);
+  color:var(--ink); font-size:.875rem; line-height:1.55;
+  white-space:pre; overflow-wrap:normal; tab-size:4; -moz-tab-size:4;
+  overflow-x:auto; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain;
+  scrollbar-width:thin; scrollbar-color:var(--line-strong) transparent;
+}
+.article-prose pre:focus-visible{ outline:2px solid var(--accent-strong); outline-offset:2px; }
+.article-prose pre code{ font-size:inherit; color:inherit; background:none; padding:0; border-radius:0; }
+/* inline code in running text: subtle pill */
+.article-prose :not(pre) > code{
+  font-size:.88em; color:var(--ink); background:var(--accent-soft);
+  padding:.12em .4em; border-radius:6px; overflow-wrap:anywhere;
+}
+@media (max-width:560px){ .article-prose pre{ padding:14px 16px; font-size:.8125rem; } }
 /* .agent-flow: agent-toolkit diagram inside an article (figure > ul.af-stages of stages > ul of nodes).
    Every selector is scoped under .agent-flow (specificity >= 0,2,0) so it never depends on its position
    in this file to beat .article-prose ul/ol/li/strong. */
@@ -586,7 +606,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .agent-flow .af-grid--2{ grid-template-columns:1fr 1fr; }
 .agent-flow .af-node{ min-width:0; overflow-wrap:anywhere; background:var(--bg-soft); border:1px solid var(--line); border-radius:var(--radius-sm); padding:11px 13px; line-height:1.35; }
 .agent-flow .af-node strong{ display:block; color:var(--ink); font-size:14.5px; font-weight:600; }
-.agent-flow .af-node code{ display:block; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:11.5px; color:var(--ink-dim); margin-top:2px; }
+.agent-flow .af-node code{ display:block; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:11.5px; color:var(--ink-dim); margin-top:2px; background:none; padding:0; border-radius:0; }
 .agent-flow .af-node span{ display:block; font-size:12.5px; color:var(--ink-dim); margin-top:6px; }
 /* same small mono line as an agent id, for text that isn't code */
 .agent-flow .af-node .af-sub{ font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:11.5px; color:var(--ink-dim); margin-top:2px; }
@@ -611,6 +631,94 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 @keyframes af-pulse{ 50%{ box-shadow:0 0 0 6px rgba(91,132,255,.12), 0 0 40px rgba(91,132,255,.42); } }
 @media (prefers-reduced-motion:no-preference){
   .agent-flow .af-node--spark{ animation:af-pulse 6s ease-in-out infinite; }
+}
+/* .kf-arch: knowledge-factory architecture (figure > ul.kf-bands of li.kf-band / li.kf-link, in flow order).
+   Scoped like .agent-flow (specificity >= 0,2,0 beats .article-prose ul/li/strong/code). Text is real text;
+   arrows, rail and stubs are decorative pseudo-elements. The return rail exists only above 640px: on phones
+   each return output names its destination in text. */
+.kf-arch{ margin:34px 0 38px; padding:clamp(16px,4vw,30px); border:1px solid var(--line); border-radius:var(--radius-md);
+  background:radial-gradient(circle at 1px 1px, rgba(243,241,234,.06) 1px, transparent 0) 0 0/18px 18px, linear-gradient(180deg,var(--surface),var(--panel)); }
+.kf-arch .kf-bands{ position:relative; list-style:none; margin:0; padding:0 30px 0 0; display:block; }
+.kf-arch .kf-bands ul{ list-style:none; margin:0; padding:0; }
+.kf-arch .kf-bands code{ font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace; font-size:12px; color:inherit; background:none; padding:0; border-radius:0; overflow-wrap:anywhere; }
+.kf-arch .kf-band{ position:relative; padding:16px 18px; border:1px solid var(--line); border-radius:var(--radius-sm); background:rgba(243,241,234,.02); }
+.kf-arch .kf-band--agents{ border-color:rgba(91,132,255,.35); background:rgba(91,132,255,.04); }
+.kf-arch .kf-band--operator{ border-color:rgba(224,138,78,.45); background:rgba(224,138,78,.05); }
+.kf-arch .kf-label{ text-align:center; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; line-height:1.4; color:var(--ink-dim); margin:0 0 12px; }
+.kf-arch .kf-label b{ color:var(--accent-strong); font-weight:600; }
+.kf-arch .kf-band--operator .kf-label b{ color:#f1b184; }
+.kf-arch .kf-strip{ display:block; width:fit-content; max-width:100%; margin:0 auto 12px; text-align:center; font-size:12.5px; line-height:1.4; color:var(--ink-dim); border:1px solid var(--line); border-radius:999px; padding:4px 14px; }
+.kf-arch .kf-note, .kf-arch .kf-loop{ text-align:center; font-size:12.5px; line-height:1.45; color:var(--ink-dim); margin:10px 0 0; }
+.kf-arch .kf-loop::before{ content:"\21BB\00a0"; content:"\21BB\00a0" / ""; color:#f1b184; }
+/* node groups */
+.kf-arch .kf-grid{ display:grid; gap:10px; }
+.kf-arch .kf-grid--4{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+.kf-arch .kf-bands .kf-grid--2{ grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:22px; } /* .kf-bands ul resets margins at 0,2,1 */
+/* nodes */
+.kf-arch .kf-node{ min-width:0; overflow-wrap:anywhere; background:var(--bg-soft); border:1px solid var(--line); border-radius:var(--radius-sm); padding:11px 13px; line-height:1.4; font-size:13px; color:var(--ink-dim); }
+.kf-arch .kf-node strong{ display:block; color:var(--ink); font-size:14.5px; font-weight:600; line-height:1.3; }
+.kf-arch .kf-node > code{ display:block; margin-top:3px; color:var(--ink-dim); }
+.kf-arch .kf-node > code.kf-title-code, .kf-arch .kf-node strong .kf-title-code{ display:block; margin:0; font-size:13.5px; font-weight:600; color:var(--ink); }
+.kf-arch .kf-node > span{ display:block; margin-top:6px; }
+.kf-arch .kf-node--chip{ padding:9px 12px; text-align:center; color:var(--ink); font-size:13.5px; font-weight:500; display:flex; flex-direction:column; justify-content:center; }
+.kf-arch .kf-node--chip > span{ margin-top:2px; font-size:12.5px; font-weight:400; color:var(--ink-dim); }
+.kf-arch .kf-node--center{ max-width:440px; margin:0 auto; text-align:center; }
+.kf-arch .kf-out{ color:var(--ink); font-weight:500; }
+/* the update agent is the "spark" node */
+.kf-arch .kf-node--spark{ max-width:440px; margin:0 auto; text-align:center; border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 4px rgba(91,132,255,.08), 0 0 28px rgba(91,132,255,.28); }
+.kf-arch .kf-node--spark strong{ font-size:16px; }
+.kf-arch .kf-node--spark > code{ color:var(--accent-strong); }
+.kf-arch .kf-node--spark .kf-out{ color:var(--accent-strong); }
+/* the operator's approval is the warm "gate" */
+.kf-arch .kf-node--gate{ text-align:center; border-color:var(--accent-2); background:rgba(224,138,78,.1); }
+.kf-arch .kf-node--gate strong{ color:#f1b184; }
+/* a plain function, not a model: dashed */
+.kf-arch .kf-node--fn{ margin-top:10px; background:transparent; border-style:dashed; border-color:var(--line-strong); padding:9px 11px; font-size:12.5px; }
+.kf-arch .kf-node--fn > code:first-child{ display:block; margin:0; font-size:12.5px; font-weight:600; color:var(--ink); }
+.kf-arch .kf-node--fn > span{ margin-top:3px; }
+/* operator band: proposals/ -> approval, side by side */
+.kf-arch .kf-pair{ display:grid; grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr); align-items:center; }
+/* arrows: dashed shaft (::before) + triangular head (::after) */
+.kf-arch .kf-arrow{ position:relative; height:24px; }
+.kf-arch .kf-arrow::before{ content:""; position:absolute; left:50%; top:2px; bottom:8px; border-left:2px dashed var(--line-strong); transform:translateX(-1px); }
+.kf-arch .kf-arrow::after{ content:""; position:absolute; left:50%; bottom:1px; margin-left:-5px; border:5px solid transparent; border-bottom:0; border-top:7px solid var(--line-strong); }
+.kf-arch .kf-arrow--side{ height:auto; align-self:stretch; }
+.kf-arch .kf-arrow--side::before{ left:6px; right:12px; top:50%; bottom:auto; border-left:0; border-top:2px dashed var(--line-strong); transform:translateY(-1px); }
+.kf-arch .kf-arrow--side::after{ left:auto; right:5px; bottom:auto; top:50%; margin:-5px 0 0; border:5px solid transparent; border-right:0; border-left:7px solid var(--line-strong); }
+/* connectors between bands, in normal flow so long labels wrap */
+.kf-arch .kf-link{ position:relative; padding:22px 0 30px; text-align:center; }
+.kf-arch .kf-link::before{ content:""; position:absolute; left:50%; top:0; bottom:8px; border-left:2px dashed var(--line-strong); transform:translateX(-1px); }
+.kf-arch .kf-link::after{ content:""; position:absolute; left:50%; bottom:1px; margin-left:-5px; border:5px solid transparent; border-bottom:0; border-top:7px solid var(--line-strong); }
+.kf-arch .kf-link > span{ position:relative; z-index:1; display:inline-block; max-width:100%; font-size:12.5px; line-height:1.45; color:var(--ink-dim); background:var(--bg-soft); border:1px solid var(--line); border-radius:999px; padding:4px 12px; }
+.kf-arch .kf-link code{ color:var(--ink); }
+/* usage band: what flows back, with its destination named in text */
+.kf-arch .kf-returns{ display:grid; gap:8px; margin-top:12px; }
+.kf-arch .kf-returns li{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:4px 14px; font-size:13px; line-height:1.4; color:var(--ink-dim); border-top:1px dashed var(--line); padding:8px 0 0; }
+.kf-arch .kf-returns b{ color:var(--ink); font-weight:600; white-space:nowrap; text-align:right; }
+.kf-arch figcaption{ margin-top:22px; font-size:13.5px; line-height:1.55; color:var(--ink-dim); text-align:center; }
+/* return rail (wide screens): right gutter of .kf-bands, from the usage band back up to bands 1 and 3 */
+.kf-arch .kf-bands::before{ content:""; position:absolute; right:8px; top:25px; bottom:25px; border-right:2px dashed var(--line-strong); }
+.kf-arch .kf-band--sources::after, .kf-arch .kf-band--agents::after, .kf-arch .kf-band--use::after{ content:""; position:absolute; right:-31px; width:23px; border-top:2px dashed var(--line-strong); }
+.kf-arch .kf-band--sources::after, .kf-arch .kf-band--agents::after{ top:24px; }
+.kf-arch .kf-band--use::after{ bottom:24px; }
+.kf-arch .kf-band--sources::before, .kf-arch .kf-band--agents::before{ content:""; position:absolute; right:-9px; top:20px; border:5px solid transparent; border-left:0; border-right:7px solid var(--line-strong); }
+@media (max-width:640px){
+  .kf-arch .kf-bands{ padding-right:0; }
+  .kf-arch .kf-bands::before, .kf-arch .kf-band::before, .kf-arch .kf-band::after{ display:none; }
+  .kf-arch .kf-grid--4{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .kf-arch .kf-bands .kf-grid--2{ grid-template-columns:minmax(0,1fr); }
+  .kf-arch .kf-pair{ grid-template-columns:minmax(0,1fr); }
+  .kf-arch .kf-returns li{ grid-template-columns:minmax(0,1fr); }
+  .kf-arch .kf-returns b{ text-align:left; white-space:normal; }
+  .kf-arch .kf-arrow--side{ height:24px; }
+  .kf-arch .kf-arrow--side::before{ left:50%; right:auto; top:2px; bottom:8px; border-top:0; border-left:2px dashed var(--line-strong); transform:translateX(-1px); }
+  .kf-arch .kf-arrow--side::after{ left:50%; right:auto; top:auto; bottom:1px; margin:0 0 0 -5px; border:5px solid transparent; border-bottom:0; border-top:7px solid var(--line-strong); }
+}
+@media (max-width:400px){
+  .kf-arch .kf-band{ padding:14px; }
+}
+@media (prefers-reduced-motion:no-preference){
+  .kf-arch .kf-node--spark{ animation:af-pulse 6s ease-in-out infinite; }
 }
 .article-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:40px; padding-top:30px; border-top:1.5px solid var(--line); }
 .article-copyright{ font-size:13.5px; color:var(--ink-faint); margin-top:20px; }

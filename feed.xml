@@ -6,7 +6,15 @@
   <atom:link href="https://nicolagrillo1984.github.io/personalsite/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Data, AI &amp; CRM Systems: note, casi e riflessioni su come portare l'intelligenza artificiale dalla sperimentazione al valore misurabile in azienda.</description>
   <language>it</language>
-  <lastBuildDate>Thu, 17 Dec 2026 10:00:00 +0100</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 10:00:00 +0100</lastBuildDate>
+
+  <item>
+    <title>Knowledge factory: una knowledge base che si aggiorna da sola</title>
+    <link>https://nicolagrillo1984.github.io/personalsite/blog/knowledge-factory/</link>
+    <guid>https://nicolagrillo1984.github.io/personalsite/blog/knowledge-factory/</guid>
+    <description>Una knowledge base statica invecchia. Una knowledge factory la affianca con agenti che la monitorano, la misurano e la aggiornano dai casi risolti.</description>
+    <pubDate>Sun, 20 Dec 2026 10:00:00 +0100</pubDate>
+  </item>
 
   <item>
     <title>Dal software as a service all'outcome as a service</title>

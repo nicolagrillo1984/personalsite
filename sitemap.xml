@@ -26,9 +26,15 @@
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nicolagrillo1984.github.io/personalsite/blog/knowledge-factory/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/dal-saas-all-outcome-as-a-service/</loc>
@@ -50,13 +56,13 @@
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/rag-pesi-o-entrambe/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicolagrillo1984.github.io/personalsite/blog/prima-degli-agenti-le-basi/</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

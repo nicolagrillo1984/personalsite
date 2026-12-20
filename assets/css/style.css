@@ -834,3 +834,117 @@ details.collapsible-section .summary-toggle{ display:flex; align-items:center; g
 details.collapsible-section .summary-toggle svg{ transition:transform .25s var(--ease); }
 details.collapsible-section[open] .summary-toggle svg{ transform:rotate(180deg); }
 details.collapsible-section .section-head{ margin-top:14px; }
+
+/* ============================================================
+   Bento / modular grid (Dec 2026): sharp radii, hairline boxes,
+   accent top strip, ruled section heads, bento grids.
+   Same palette, fonts and starfield. Layered last on purpose.
+   ============================================================ */
+:root{
+  --radius-lg:6px;
+  --radius-md:4px;
+  --radius-sm:2px;
+  --maxw:1240px;
+  --box:rgba(28,28,32,.72);          /* --surface, translucent over the starfield */
+  --box-line:var(--line);
+  --shadow:none;
+  --shadow-sm:none;
+}
+
+/* ---------- boxes: one visual primitive everywhere ---------- */
+.stat-cell,.project-card,.pub-card,.blog-card,.related-card,.tl-item,
+.news-grid > *,.numbered-item,.article-cover,.hero-photo-wrap{
+  background:var(--box);
+  border:1px solid var(--box-line);
+  border-radius:var(--radius-md);
+  box-shadow:none;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+.stat-cell:hover,.project-card:hover,.blog-card:hover,.related-card:hover,.pub-card:hover{
+  transform:none; box-shadow:none; border-color:var(--accent);
+}
+/* LCP elements: no blur */
+.hero-photo-wrap,.article-cover{ -webkit-backdrop-filter:none; backdrop-filter:none; }
+/* accent top rule — the "label strip" of every module */
+.project-card,.pub-card,.blog-card,.related-card,.stat-cell{ border-top:3px solid var(--accent); }
+.stat-cell:nth-child(even),.blog-card:nth-child(3n+2){ border-top-color:var(--accent-2); }
+
+.btn{ border-radius:var(--radius-sm); min-height:50px; letter-spacing:.01em; }
+.btn-primary:hover,.btn-ghost:hover{ transform:none; }
+.tag,.status-pill,.blog-category,.related-card-cat{ border-radius:2px; }
+
+/* ---------- section rhythm: numbered, ruled headers ---------- */
+main{ counter-reset:sec; }
+.section{ padding-block:clamp(56px,8vw,96px); }
+.section-head{
+  max-width:none; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:8px 48px; align-items:end; padding-top:18px; border-top:1px solid var(--line-strong);
+  margin-bottom:clamp(28px,4vw,44px);
+}
+.section-head > *{ grid-column:1; }
+.section-head > .eyebrow{ grid-column:1 / -1; grid-row:1; }
+.section-head h2{ grid-row:2; }
+.section-head p{ grid-column:2; grid-row:2; margin:0; align-self:end; }
+.section-head h2{ font-size:clamp(30px,4.6vw,54px); letter-spacing:-.02em; margin-top:6px; }
+.eyebrow{ text-transform:uppercase; letter-spacing:.14em; font-size:12px; }
+
+/* ---------- nav: a flat bar with a hairline ---------- */
+.nav{ border-bottom:1px solid var(--line); }
+.nav.is-scrolled{ background:rgba(18,18,20,.9); }
+
+/* ---------- home hero: two boxes side by side ---------- */
+.hero-grid{ grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:16px; align-items:stretch; }
+.hero-grid > :first-child{
+  background:var(--box); border:1px solid var(--line); border-radius:var(--radius-md);
+  padding:clamp(24px,4vw,48px); display:flex; flex-direction:column; justify-content:center;
+}
+.hero-title{ letter-spacing:-.03em; }
+.hero-photo-wrap{ width:100%; justify-self:stretch; display:flex; align-items:flex-end; justify-content:center;
+  padding:24px 24px 0; aspect-ratio:1; overflow:hidden; border-top:3px solid var(--accent-2); }
+.hero-photo{ border-radius:0; background:none; box-shadow:none; }
+
+/* ---------- bento grids ---------- */
+.stat-grid,.stats,.news-grid,.project-grid,.related-grid{ gap:12px; }
+.news-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+.project-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.project-card{ padding:clamp(22px,3vw,34px); }
+.timeline{ gap:8px; }
+.tl-item.is-open{ box-shadow:none; border-color:var(--accent); }
+.tl-plus{ border-radius:2px; }
+.numbered-list{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.numbered-item,.numbered-item:last-child{ padding:26px; border-bottom:1px solid var(--line); }
+.numbered-item:hover{ padding-left:26px; border-color:var(--accent); }
+.numbered-item .num{ font-size:44px; line-height:1; display:block; margin-bottom:10px; }
+
+/* ---------- blog index: square-ish cards, first one large ---------- */
+.blog-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.blog-grid .blog-card:first-child{ grid-column:span 2; grid-row:span 2; }
+.blog-grid .blog-card:first-child h2,.blog-grid .blog-card:first-child h3{ font-size:clamp(22px,2.6vw,32px); }
+.blog-card{ overflow:hidden; }
+.blog-cover,.blog-cover img{ border-radius:0; }
+.blog-card-body{ padding:20px; }
+.blog-card h2,.blog-card h3{ font-size:18px; }
+.blog-meta{ border-top:1px solid var(--line); padding-top:10px; }
+
+/* ---------- article: framed header, ruled prose ---------- */
+.article-header .container{ border-bottom:1px solid var(--line-strong); padding-bottom:28px; }
+.article-header h1{ letter-spacing:-.025em; max-width:20ch; }
+.article-cover{ border-radius:var(--radius-md); }
+.article-prose h2{ padding-top:18px; border-top:1px solid var(--line); }
+.article-prose blockquote,.article-prose pre,.article-prose table,.article-prose figure{ border-radius:var(--radius-sm); }
+.related-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.share-btn{ border-radius:2px; }
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .blog-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .news-grid{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:760px){
+  .hero-grid,.project-grid,.numbered-list,.related-grid,.news-grid,.blog-grid{ grid-template-columns:minmax(0,1fr); }
+  .blog-grid .blog-card:first-child{ grid-column:auto; grid-row:auto; }
+  .section-head{ grid-template-columns:minmax(0,1fr); }
+  .section-head h2,.section-head p{ grid-column:1; grid-row:auto; }
+  .hero-photo-wrap{ aspect-ratio:auto; }
+  .stat-cell,.project-card,.pub-card,.blog-card,.related-card,.tl-item,.news-grid > *,.numbered-item{ -webkit-backdrop-filter:none; backdrop-filter:none; background:var(--surface); }
+}

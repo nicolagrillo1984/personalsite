@@ -114,8 +114,16 @@ CSS custom properties, defined in `assets/css/style.css` `:root`:
 --line: rgba(243,241,234,0.1)  --line-strong: rgba(243,241,234,0.4)
 --accent:#5b84ff  --accent-strong:#8aa6ff  --accent-soft:rgba(91,132,255,0.14)
 --accent-2:#e08a4e (warm, secondary accent)
---radius-lg:28px  --radius-md:18px  --radius-sm:12px
+--radius-lg:28px  --radius-md:18px  --radius-sm:12px   (base values)
 ```
+
+- **Bento redesign (Dec 2026):** a block at the end of `style.css` overrides
+  the radii to 6/4/2px, replaces shadows with hairline borders (accent on
+  hover), gives cards a 3px top strip alternating `--accent`/`--accent-2`,
+  rules section heads (title left, text right), and lays out bento grids
+  (blog: 3 columns, newest card 2×2). One column and no blur under 760px.
+  The home has no Competenze/Skills section any more, and Esperienza/
+  Experience is always open (a plain `.experience-open` div, not `<details>`).
 
 - Fonts: **Bricolage Grotesque** (headings/display, weight 700–800) and
   **Inter** (body), both via Google Fonts `@import` in `style.css`.
@@ -262,8 +270,8 @@ CSS custom properties, defined in `assets/css/style.css` `:root`:
   never `display:none`/`visibility:hidden`/off-screen tricks. Google's spam
   policies explicitly flag hidden text as a penalizable technique;
   `<details>` content is fully present in the HTML and Google-documented as
-  crawlable even when collapsed. See `index.html#competenze` /
-  `#esperienza` for the working pattern.
+  crawlable even when collapsed. No page uses it since the Dec 2026
+  redesign (the CSS is kept for future use).
 
 ## Verification workflow (before calling anything done)
 

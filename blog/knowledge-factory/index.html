@@ -49,7 +49,7 @@
   "description": "Una knowledge base statica invecchia. Una knowledge factory la affianca con agenti che la monitorano, la misurano e la aggiornano dai casi risolti.",
   "author": {"@type": "Person", "@id": "https://nicolagrillo1984.github.io/personalsite/#person", "name": "Nicola Grillo", "url": "https://nicolagrillo1984.github.io/personalsite/", "sameAs": ["https://www.linkedin.com/in/nicola-grillo-2277b113", "https://github.com/nicolagrillo1984", "https://nicolagrillo.blogspot.com/"]},
   "datePublished": "2026-12-20",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-21",
   "copyrightHolder": { "@type": "Person", "name": "Nicola Grillo" },
   "copyrightYear": 2026,
   "mainEntityOfPage": "https://nicolagrillo1984.github.io/personalsite/blog/knowledge-factory/",
@@ -191,8 +191,8 @@
 </ol>
 <p>L'ultimo è il compito più importante. Senza aggiornamento, monitorare e misurare serve solo a sapere quanto la base è vecchia.</p>
 
-<h2>L'esempio: un e-commerce durante la Coppa del Mondo</h2>
-<p>Prendiamo un e-commerce durante la Coppa del Mondo di calcio. Qui la knowledge è un'alimentazione fondamentale del sistema.</p>
+<h2>L'esempio: un e-commerce durante il Black Friday</h2>
+<p>Prendiamo un e-commerce durante il Black Friday, la campagna promozionale più importante dell'anno. Qui la knowledge è un'alimentazione fondamentale del sistema.</p>
 <p>Immaginiamo tutto quello che arriva giorno dopo giorno:</p>
 <ul>
   <li>i problemi cambiano;</li>
@@ -356,7 +356,7 @@
 <h3>4. Il ciclo con l'operatore</h3>
 <p>Il loop si chiude sull'operatore. L'agente di aggiornamento propone una modifica come diff sulla pagina. In una prima fase l'operatore la approva. Quando le modifiche su un certo tipo di argomento si dimostrano affidabili, quel tipo di aggiornamento può diventare automatico.</p>
 <p>Questo passaggio è la mia aggiunta rispetto alla proposta di LangChain, dove il curator agent aggiorna la base senza un passaggio formale di approvazione.</p>
-<p>Nell'esempio della Coppa del Mondo: in mattinata un operatore risolve un problema nuovo su una promozione, seguendo la procedura. L'agente di monitoraggio vede che altre domande sullo stesso tema non trovano risposte nella base. L'agente di aggiornamento genera la pagina dalla risoluzione. Al caso successivo il sistema ha già la risposta. Quando la promozione scade, la pagina viene marcata come non più valida.</p>
+<p>Nell'esempio del Black Friday: in mattinata un operatore risolve un problema nuovo su una promozione, seguendo la procedura. L'agente di monitoraggio vede che altre domande sullo stesso tema non trovano risposte nella base. L'agente di aggiornamento genera la pagina dalla risoluzione. Al caso successivo il sistema ha già la risposta. Quando la promozione scade, la pagina viene marcata come non più valida.</p>
 
 <h2>Un esempio concreto: LLM wiki e agenti con LangChain</h2>
 <p>Qui sotto trovate un'implementazione minima di LLM wiki con l'agente di aggiornamento e un controllo di monitoraggio. È pensata per essere ripresa e verticalizzata sul proprio contesto. Le API di LangChain cambiano spesso: il codice fa riferimento a <a href="https://pypi.org/project/langchain/" target="_blank" rel="noopener">LangChain 1.7<span class="sr-only"> (si apre in una nuova scheda)</span></a> (dicembre 2026), che richiede Python 3.11 o successivo, con i pacchetti <code>langchain-anthropic</code> e <code>pyyaml</code>.</p>
@@ -372,11 +372,11 @@
 <p>Conviene tenere la cartella <code>wiki/</code> in un repository git. Così il versionamento è gratis.</p>
 <p>Ogni pagina ha un frontmatter con i metadati descritti sopra:</p>
 <pre tabindex="0" role="region" aria-label="Codice Markdown: frontmatter di una pagina"><code class="language-markdown">---
-title: Rimborso su ordini con promo Mondiali
+title: Rimborso su ordini con promo Black Friday
 topic: rimborso_promo
-created: 2026-06-12
-last_verified: 2026-06-14
-valid_until: 2026-07-20
+created: 2026-11-27
+last_verified: 2026-11-28
+valid_until: 2026-12-31
 sources: [T-10423]
 status: active
 ---
@@ -506,7 +506,7 @@ def propose_expirations():
         m, body = parse(read(PAGES / f"{topic}.md"))
         propose_update.invoke({"topic": topic, "title": m["title"], "body": body,
                                "source_id": "scadenza", "status": "obsolete"})</code></pre>
-<p>Questa parte del monitoraggio non ha bisogno di un modello: è una funzione (<code>propose_expirations</code>) che gira una volta al giorno. Per ogni topic scaduto genera una proposta di obsolescenza con lo stesso <code>propose_update</code>, che passa dall'approvazione come tutte le altre. È il caso della promozione dei Mondiali che finisce.</p>
+<p>Questa parte del monitoraggio non ha bisogno di un modello: è una funzione (<code>propose_expirations</code>) che gira una volta al giorno. Per ogni topic scaduto genera una proposta di obsolescenza con lo stesso <code>propose_update</code>, che passa dall'approvazione come tutte le altre. È il caso della promozione del Black Friday che finisce.</p>
 
 <h3>Come verticalizzarlo</h3>
 <p>Per adattarlo al proprio contesto si toccano quattro punti:</p>

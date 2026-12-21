@@ -216,19 +216,143 @@
     bars.forEach(function (b) { barObs.observe(b); });
   }
 
-  /* ---------- Timeline accordion ---------- */
-  var tlItems = document.querySelectorAll(".tl-item");
-  tlItems.forEach(function (item, idx) {
-    var head = item.querySelector(".tl-head");
-    if (!head) return;
-    head.setAttribute("aria-expanded", idx === 0 ? "true" : "false");
-    if (idx === 0) item.classList.add("is-open");
-    head.addEventListener("click", function () {
-      var willOpen = !item.classList.contains("is-open");
-      item.classList.toggle("is-open", willOpen);
-      head.setAttribute("aria-expanded", String(willOpen));
+  /* ---------- Career timeline (progressive enhancement of [data-career]) ----------
+     Without JS the roles are a plain nested list. Here: a proportional year
+     axis (2009 -> today), LinkedIn-style durations, a readout, and selectable
+     rows (hover = preview, click/tap/focus/Enter = select, arrows move). */
+  (function () {
+    var root = document.querySelector("[data-career]");
+    if (!root) return;
+    var list = root.querySelector(".career-list");
+    var stepEls = Array.prototype.slice.call(root.querySelectorAll(".career-step"));
+    if (!list || !stepEls.length) return;
+    var en = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+    var today = new Date();
+    var nowM = today.getFullYear() * 12 + today.getMonth();
+    function parse(v) {
+      if (!v || v === "now") return { m: nowM, exact: true };
+      var p = v.split("-");
+      var y = parseInt(p[0], 10);
+      return p.length > 1 ? { m: y * 12 + parseInt(p[1], 10) - 1, exact: true } : { m: y * 12, exact: false };
+    }
+    function unit(n, one, many) { return n + " " + (n === 1 ? one : many); }
+    function duration(a, b) {
+      var n = b - a + 1, y = Math.floor(n / 12), mo = n % 12, out = [];
+      if (y) out.push(en ? unit(y, "yr", "yrs") : unit(y, "anno", "anni"));
+      if (mo) out.push(en ? unit(mo, "mo", "mos") : unit(mo, "mese", "mesi"));
+      return out.join(" ");
+    }
+    function text(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
+
+    var items = stepEls.map(function (el) {
+      var from = parse(el.getAttribute("data-from"));
+      var to = parse(el.getAttribute("data-to"));
+      var co = el.closest(".career-co");
+      var it = {
+        el: el, from: from.m, to: to.m, end: to.exact ? to.m + 1 : to.m,
+        role: text(el.querySelector(".career-role")),
+        company: text(co && co.querySelector(".career-co-name")),
+        period: text(el.querySelector(".career-period")),
+        curCo: !!(co && co.classList.contains("career-co--current")),
+        dur: from.exact && to.exact ? duration(from.m, to.m) : ""
+      };
+      var meta = el.querySelector(".career-step-meta");
+      if (it.dur && meta) {
+        var d = document.createElement("span");
+        d.className = "career-dur";
+        d.textContent = " · " + it.dur;
+        meta.appendChild(d);
+      }
+      var h = el.querySelector(".career-role");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "career-pick";
+      btn.setAttribute("aria-pressed", "false");
+      while (h.firstChild) btn.appendChild(h.firstChild);
+      h.appendChild(btn);
+      it.btn = btn;
+      return it;
     });
-  });
+
+    var startM = Math.floor(Math.min.apply(null, items.map(function (i) { return i.from; })) / 12) * 12;
+    var endM = nowM + 1;
+    function pct(m) { return Math.max(0, Math.min(100, (m - startM) / (endM - startM) * 100)); }
+
+    var axis = document.createElement("div");
+    axis.className = "career-axis";
+    axis.setAttribute("aria-hidden", "true");
+    var track = document.createElement("div");
+    track.className = "career-track";
+    items.forEach(function (it, i) {
+      var seg = document.createElement("span");
+      seg.className = "career-seg" + (it.curCo ? " is-co-current" : "");
+      seg.style.left = pct(it.from) + "%";
+      seg.style.width = (pct(it.end) - pct(it.from)) + "%";
+      seg.addEventListener("mouseenter", function () { show(i); });
+      seg.addEventListener("click", function () { select(i); });
+      track.appendChild(seg);
+      it.seg = seg;
+    });
+    var dot = document.createElement("span");
+    dot.className = "career-now";
+    dot.style.left = pct(nowM + 1) + "%";
+    track.appendChild(dot);
+    var years = document.createElement("div");
+    years.className = "career-years";
+    for (var y = startM / 12 + 1; y <= today.getFullYear(); y++) {
+      var lab = document.createElement("span");
+      lab.className = "career-year" + (y % 4 === 2 ? "" : y % 2 === 0 ? " is-mid" : " is-mid is-minor");
+      lab.style.left = pct(y * 12) + "%";
+      lab.textContent = String(y);
+      years.appendChild(lab);
+    }
+    axis.appendChild(track);
+    axis.appendChild(years);
+    var readout = document.createElement("p");
+    readout.className = "career-readout";
+    readout.setAttribute("aria-hidden", "true");
+    root.insertBefore(axis, list);
+    root.insertBefore(readout, list);
+
+    var selected = 0;
+    items.forEach(function (it, i) { if (it.el.classList.contains("is-current")) selected = i; });
+    function show(i) {
+      items.forEach(function (it, j) {
+        it.el.classList.toggle("is-active", i === j);
+        it.seg.classList.toggle("is-active", i === j);
+      });
+      var it = items[i];
+      readout.textContent = "";
+      var strong = document.createElement("strong");
+      strong.textContent = it.role;
+      readout.appendChild(strong);
+      readout.appendChild(document.createTextNode(" — " + [it.company, it.period, it.dur].filter(Boolean).join(" · ")));
+    }
+    function select(i) {
+      selected = i;
+      items.forEach(function (it, j) { it.btn.setAttribute("aria-pressed", String(i === j)); });
+      show(i);
+    }
+    items.forEach(function (it, i) {
+      it.el.addEventListener("mouseenter", function () { show(i); });
+      it.btn.addEventListener("click", function () { select(i); });
+      it.btn.addEventListener("focus", function () { select(i); });
+      it.btn.addEventListener("keydown", function (e) {
+        var k = e.key, n = items.length, t = -1;
+        if (k === "ArrowDown" || k === "ArrowRight") t = (i + 1) % n;
+        else if (k === "ArrowUp" || k === "ArrowLeft") t = (i - 1 + n) % n;
+        else if (k === "Home") t = 0;
+        else if (k === "End") t = n - 1;
+        if (t < 0) return;
+        e.preventDefault();
+        select(t);
+        items[t].btn.focus();
+      });
+    });
+    root.addEventListener("mouseleave", function () { show(selected); });
+    root.classList.add("is-enhanced");
+    select(selected);
+  })();
 
   /* ---------- Social share ---------- */
   var shareRow = document.querySelector("[data-share]");
@@ -528,7 +652,7 @@
       ring.style.transform = "translate(" + rx + "px," + ry + "px) translate(-50%,-50%)";
       requestAnimationFrame(raf);
     })();
-    document.querySelectorAll("a, button, .tl-head").forEach(function (el) {
+    document.querySelectorAll("a, button, .career-seg").forEach(function (el) {
       el.addEventListener("mouseenter", function () { ring.classList.add("is-active"); });
       el.addEventListener("mouseleave", function () { ring.classList.remove("is-active"); });
     });

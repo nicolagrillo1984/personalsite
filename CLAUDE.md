@@ -131,6 +131,17 @@ CSS custom properties, defined in `assets/css/style.css` `:root`:
   (blog: 3 columns, newest card 2×2). One column and no blur under 760px.
   The home has no Competenze/Skills section any more, and Esperienza/
   Experience is always open (a plain `.experience-open` div, not `<details>`).
+- **Esperienza = interactive career timeline, roles only** (user, Dec 2026:
+  "metti solo il passaggio nei vari ruoli, come in linkedin" + "crea una
+  timeline interattiva"): no activity bullets anywhere. `div.career[data-career]`
+  holds nested lists (company `h3` → roles `h4` with `data-from`/`data-to`
+  as `YYYY-MM`, `YYYY` or `now`) on a dashed rail, current role = accent
+  spark, Sisal's 3 roles joined by a solid accent "promotion path". `main.js`
+  enhances it (no JS = plain list): proportional year axis 2009→today,
+  LinkedIn-style durations (only when both ends have a month), a readout,
+  and each role title becomes a `button[aria-pressed]` (hover = preview;
+  click/focus/arrows/Home/End = select). The old `.timeline`/`.tl-*`
+  accordion is gone. To add a role: add an `li.career-step` (IT and EN).
 - **Navigation:** only Chi sono / Blog / Contatti (EN About / Blog /
   Contact), in that order, in both `.nav-links` and `.mobile-panel` on every
   page (user's pick, Dec 2026; the Pubblicazioni/Progetti/News sections stay

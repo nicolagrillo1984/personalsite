@@ -161,12 +161,14 @@ CSS custom properties, defined in `assets/css/style.css` `:root`:
   `html{scroll-behavior:smooth}` anchor jumps stay at the top there — an
   artefact, not a site bug; set `scrollBehavior='auto'` before testing.
 - **Hero photo is square, not round** (user: "la foto tienila quadrata, non
-  mi piace rotonda"): `assets/img/nicola-square.jpg`, a 190×190 crop of
-  `nicola.png` (the old round cutout with a baked-in ring, kept on disk; no
-  higher-res original exists). Shown inset at max 300px, no shadow, never
-  edge-to-edge — more would visibly upscale a 190px source. It is also the
-  JSON-LD Person `image` and the sitemap `image:loc`. If the user provides a
-  higher-res square original (≥800px), replace only the file.
+  mi piace rotonda"): `assets/img/nicola-square.jpg`, 900×900, a plain
+  full-frame resize (no crop, no retouching) of the 1440×1440 black and white
+  portrait the user supplied in Dec 2026 (original not in the repo). Shown
+  inset at max 300px, no shadow, never edge-to-edge: now a design choice, no
+  longer a resolution limit (900px = 3x). It is also the JSON-LD Person
+  `image` and the sitemap `image:loc`. To change the photo, replace only the
+  file (square, ≥800px) and keep the `<img>` width/height matching it.
+  `nicola.png` is the old round cutout, unused but kept on disk.
 
 - Fonts: **Bricolage Grotesque** (headings/display, weight 700–800) and
   **Inter** (body), both via Google Fonts `@import` in `style.css`.

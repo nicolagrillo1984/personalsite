@@ -4,7 +4,7 @@
 
 ## Articoli
 
-- [Ray-Ban Meta e app Android: diario di un'integrazione](https://nicolagrillo1984.github.io/personalsite/blog/ray-ban-meta-app-android/): Ho collegato la mia app Android agli occhiali Ray-Ban Meta: registrazione, Developer Mode, Voice Invocation e una race condition vista solo sul campo.
+- [Ray-Ban Meta e app Android: un'integrazione reale](https://nicolagrillo1984.github.io/personalsite/blog/ray-ban-meta-app-android/): Ho collegato la mia app Android agli occhiali Ray-Ban Meta: registrazione, Developer Mode, Voice Invocation e una race condition vista solo sul campo.
 - [Knowledge base aggiornata da agenti AI: la knowledge factory](https://nicolagrillo1984.github.io/personalsite/blog/knowledge-factory/): Una knowledge base statica invecchia. Una knowledge factory la affianca con agenti che la monitorano, la misurano e la aggiornano dai casi risolti.
 - [Outcome as a service: cosa cambia dopo il SaaS](https://nicolagrillo1984.github.io/personalsite/blog/dal-saas-all-outcome-as-a-service/): Se costruire software è alla portata di molti, il valore si sposta sul risultato. Un sito rifatto in meno di quattro ore mostra dove serve competenza.
 - [Ultimo modello di AI? Conta più sapere cosa chiedere](https://nicolagrillo1984.github.io/personalsite/blog/contro-ansia-ultimo-modello/): Gli strumenti di AI sono di tutti: il valore si sposta su basi, dominio e giudizio. Perché “funziona” non vuol dire “è sicuro”, e cosa fare in pratica.

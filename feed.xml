@@ -6,7 +6,15 @@
   <atom:link href="https://nicolagrillo1984.github.io/personalsite/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Data, AI &amp; CRM Systems: note, casi e riflessioni su come portare l'intelligenza artificiale dalla sperimentazione al valore misurabile in azienda.</description>
   <language>it</language>
-  <lastBuildDate>Sun, 20 Dec 2026 10:00:00 +0100</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 10:00:00 +0100</lastBuildDate>
+
+  <item>
+    <title>Ho provato a far parlare la mia app con le Ray-Ban Meta</title>
+    <link>https://nicolagrillo1984.github.io/personalsite/blog/ray-ban-meta-app-android/</link>
+    <guid>https://nicolagrillo1984.github.io/personalsite/blog/ray-ban-meta-app-android/</guid>
+    <description>Ho collegato la mia app Android agli occhiali Ray-Ban Meta: registrazione, Developer Mode, Voice Invocation e una race condition vista solo sul campo.</description>
+    <pubDate>Thu, 24 Dec 2026 10:00:00 +0100</pubDate>
+  </item>
 
   <item>
     <title>Knowledge factory: una knowledge base che si aggiorna da sola</title>

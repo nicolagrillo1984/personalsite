@@ -3,7 +3,10 @@
 Personal site of Nicola Grillo. Live at
 `https://nicolagrillo1984.github.io/personalsite/` via GitHub Pages (project
 site on the default domain — no custom domain is owned, never reference
-`nicolagrillo.dev` anywhere).
+`nicolagrillo.dev` anywhere). A custom domain was considered and **declined
+by Nicola on 24 December 2026** ("Dominio no, credo dia più enfasi che sono
+un tech": the github.io address itself says he works in tech). Don't propose
+it again, even where an agent file calls it the biggest SEO lever.
 
 ## Agents & the publish pipeline
 
@@ -161,14 +164,28 @@ CSS custom properties, defined in `assets/css/style.css` `:root`:
   `html{scroll-behavior:smooth}` anchor jumps stay at the top there — an
   artefact, not a site bug; set `scrollBehavior='auto'` before testing.
 - **Hero photo is square, not round** (user: "la foto tienila quadrata, non
-  mi piace rotonda"): `assets/img/nicola-square.jpg`, 900×900, a plain
-  full-frame resize (no crop, no retouching) of the 1440×1440 black and white
-  portrait the user supplied in Dec 2026 (original not in the repo). Shown
+  mi piace rotonda"): `assets/img/nicola-square.jpg`, 900×900, a wider
+  framing of the 1440×1440 black and white portrait the user supplied in Dec
+  2026 (original not in the repo), because "si vede troppo in primo piano":
+  the face is untouched, only the backdrop is extended and the lower sweater
+  completed from the older, wider `nicola.png`. Shown
   inset at max 300px, no shadow, never edge-to-edge: now a design choice, no
   longer a resolution limit (900px = 3x). It is also the JSON-LD Person
   `image` and the sitemap `image:loc`. To change the photo, replace only the
   file (square, ≥800px) and keep the `<img>` width/height matching it.
   `nicola.png` is the old round cutout, unused but kept on disk.
+
+- **Home "Blog" section** (`#articoli` / EN `#articles`, between Progetti
+  and News, not in the nav; Dec 2026, so the home links articles directly):
+  the 3 newest articles, newest first, in the existing `.blog-card`
+  component as three equal cards (`.blog-grid--home`). Static HTML,
+  **updated by hand in both homes at every publication**. On EN the title stays Italian (`lang="it"`, links
+  `hreflang="it"`), summary/date are English, plus an "In Italian" label.
+  Cards carry `data-teaser`, which makes `main.js` skip the listen button
+  (its audio path only resolves one folder deep, and its labels are Italian).
+- **Article byline**: the author name in `.article-meta` is
+  `<span><a href="../../#chi-sono" rel="author">Nicola Grillo</a></span>`,
+  on every article; its tap area is extended by `::after`.
 
 - Fonts: **Bricolage Grotesque** (headings/display, weight 700–800) and
   **Inter** (body), both via Google Fonts `@import` in `style.css`.
@@ -344,7 +361,16 @@ small to matter (a cache-bust version bump, a one-line tag tweak) — a
 production: it was made after `qa-tester`/`compliance` had already passed
 the rest of the change, and never got checked itself.
 
-## Analytics, SEO & distribution (state as of 2026-10-31)
+## Analytics, SEO & distribution (state as of 2026-12-24)
+
+- **Name visibility** (Dec 2026): several homonyms rank for "Nicola Grillo",
+  so the first paragraph of Chi sono / About is one self-contained
+  third-person sentence (who, role, topics) that search and AI engines can
+  quote. The Italian wording is approved by Nicola. The JSON-LD Person
+  `description` on each home must stay identical to it, and both homes share
+  the same Person `@id` (`…/personalsite/#person`) and `url`. Bump the
+  ProfilePage `dateModified` when the profile content changes. No separate
+  bio page: it would compete with the home for the name.
 
 - **Google Analytics 4** (`G-EZW7PYTDT3`) via `gtag.js` with **Consent Mode
   v2**, default `analytics_storage: denied`. A cookie banner

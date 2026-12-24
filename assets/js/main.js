@@ -623,7 +623,8 @@
     });
   }
 
-  document.querySelectorAll(".blog-card, .blog-carousel-slide").forEach(function (card) {
+  // [data-teaser]: cards on the homepages, plain links without a player
+  document.querySelectorAll(".blog-card:not([data-teaser]), .blog-carousel-slide").forEach(function (card) {
     var titleLink = card.querySelector("h2 a, h3 a");
     var metaRow = card.querySelector(".blog-meta");
     if (!titleLink || !metaRow) return;

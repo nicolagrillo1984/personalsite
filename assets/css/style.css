@@ -509,6 +509,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .article-header h1{ font-size:clamp(32px,5.4vw,56px); margin-top:16px; }
 .article-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; color:var(--ink-faint); font-size:13.5px; margin-top:20px; }
 .article-meta span + span::before{ content:"\00b7"; margin-right:10px; }
+/* byline link: ::after extends the tap area to ~44px without moving the row */
+.article-meta a{ position:relative; color:var(--ink); font-weight:600; text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px; }
+.article-meta a:hover{ color:var(--accent-strong); }
+.article-meta a::after{ content:""; position:absolute; inset:-13px -8px; }
 .article-cover{ aspect-ratio:21/9; border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow); margin-top:30px; }
 .article-cover svg{ width:100%; height:100%; display:block; }
 .article-cover--tech{ aspect-ratio:1200/630; background:var(--bg); }
@@ -905,6 +909,12 @@ main{ counter-reset:sec; }
 .blog-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
 .blog-grid .blog-card:first-child{ grid-column:span 2; grid-row:span 2; }
 .blog-grid .blog-card:first-child h2,.blog-grid .blog-card:first-child h3{ font-size:clamp(22px,2.6vw,32px); }
+/* homepages: three equal cards in one row (a 2x2 lead card leaves a void with only three) */
+@media (min-width:761px){
+  .blog-grid.blog-grid--home{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .blog-grid--home .blog-card:first-child{ grid-column:auto; grid-row:auto; }
+}
+.blog-grid--home .blog-card:first-child h3{ font-size:18px; }
 .blog-card{ overflow:hidden; }
 .blog-cover,.blog-cover img{ border-radius:0; }
 .blog-card-body{ padding:20px; }

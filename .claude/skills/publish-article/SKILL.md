@@ -15,7 +15,7 @@ If the user gave a topic, a brief, or an artifact link, use it as-is. If they ju
 
 ## 2. Draft — `content-writer`
 
-Spawn `content-writer` with the source material and a direction to produce (not commit): the article HTML following the template, a cover SVG, the required `.article-copyright` notice + JSON-LD `copyrightHolder`/`copyrightYear` (see `CLAUDE.md` content policy), and the planned diffs to `blog/index.html`, `sitemap.xml`, `feed.xml`. Tell it which existing articles are plausible "Continua a leggere" matches, or ask it to pick.
+Spawn `content-writer` with the source material and a direction to produce (not commit): the article HTML following the template, a cover SVG, the required `.article-copyright` notice + JSON-LD `copyrightHolder`/`copyrightYear` (see `CLAUDE.md` content policy), and the planned diffs to `blog/index.html`, `sitemap.xml`, `feed.xml`, `llms.txt` and the "Blog" section of both homes (step 5d). Tell it which existing articles are plausible "Continua a leggere" matches, or ask it to pick.
 
 ## 3. Technical review — `ai-data-expert`
 
@@ -43,9 +43,13 @@ It writes `assets/audio/<slug>.mp3`. Re-run it if the body text changes later.
 
 Every article gets a bespoke animated technical cover. Start from the cover concept `content-writer` proposed in step 2. Spawn `ux-ui-designer` to design the composition and the motion, then `site-developer` to build it as `scripts/covers/<slug_with_underscores>.py` and run `python scripts/render_cover.py <slug>`: that writes `assets/img/covers/<slug>.jpg` (2400×1260 still, the social share preview) and `.mp4` (silent loop), plus `assets/img/covers/thumbs/<slug>.jpg` (the visual without the title, 16:9), puts the looping video at the top of the article, points `og:image`/`twitter:image` at the still and puts the thumbnail in the article's card in `blog/index.html`. Then `ai-data-expert` checks every formula, number and snippet on it against a real source and the article, and `ux-ui-designer` reviews the still and a few video frames (including at phone size). Loop until both pass. Re-run the script if the title or eyebrow changes (they're baked into the image). `scripts/covers/riemann_il_viaggio_conta_piu_del_risultato.py` is the reference example.
 
+## 5d. Latest articles on the two homes (always, every article)
+
+`index.html` (`#articoli`) and `en/index.html` (`#articles`) show the 3 newest articles as static cards. By hand, in both files: add the new article as the first `<article class="blog-card" data-teaser>` (thumbnail from step 5c) and delete the last one, so there are always 3, newest first. IT: same category, title, summary, date and reading time as the card in `blog/index.html`, but with an `h3`. EN: title in Italian (`lang="it"`), links with `hreflang="it"`, category/summary/date in English, "In Italian" as the last meta item. Then update the `lastmod` of both homes in `sitemap.xml`.
+
 ## 6. Verification — `qa-tester`
 
-Spawn `qa-tester` to run its full checklist against the draft: console errors, mobile overflow, the cover renders, the new "Continua a leggere" links resolve both ways, RSS/sitemap entries are well-formed, the `.article-copyright` notice + JSON-LD copyright fields are present, and the step-5b/5c outputs exist and work (mp3; cover jpg at 2400×1260 + mp4 + card thumbnail; the looping video plays at the top of the article; the card in `blog/index.html` shows the thumbnail; og/twitter image tags point at the cover jpg). Get a pass/fail report, not a vibe check.
+Spawn `qa-tester` to run its full checklist against the draft: console errors, mobile overflow, the cover renders, the new "Continua a leggere" links resolve both ways, RSS/sitemap entries are well-formed, the `.article-copyright` notice + JSON-LD copyright fields are present, the author name in `.article-meta` links to `../../#chi-sono` with `rel="author"`, both homes show the 3 newest articles (step 5d), and the step-5b/5c outputs exist and work (mp3; cover jpg at 2400×1260 + mp4 + card thumbnail; the looping video plays at the top of the article; the card in `blog/index.html` shows the thumbnail; og/twitter image tags point at the cover jpg). Get a pass/fail report, not a vibe check.
 
 ## 7. Compliance pass — `compliance`
 
